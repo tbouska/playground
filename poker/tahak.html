@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Hold'em tahák</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap">
+<style>
+@page{size:A4;margin:11mm 12mm}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:186mm;font:9.6pt/1.35 Barlow,system-ui,sans-serif;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:22pt}
+h2{font-size:13pt;margin:9pt 0 4pt;padding-bottom:2pt;border-bottom:1.5pt solid #0b6b3a;color:#0b6b3a}
+p{margin:0 0 4pt}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;border-bottom:3pt solid #0b6b3a;padding-bottom:4pt}
+.head span{font-size:9pt;color:#444}
+table{width:100%;border-collapse:collapse}
+td,th{padding:2.6pt 4pt;border-bottom:.5pt solid #bbb;vertical-align:top;text-align:left}
+th{font-size:8.5pt;color:#444;font-weight:600}
+.n{font:700 13pt "Barlow Condensed",sans-serif;color:#c8102e;text-align:right;width:1.6em}
+.nm b{display:block;font:700 11.5pt "Barlow Condensed",sans-serif}
+.nm small{color:#555}
+.h{white-space:nowrap;font:700 11pt "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.h .r{color:#c8102e}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}
+ol,ul{margin:0;padding-left:1.2em}
+li{margin-bottom:2.5pt}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:1pt 6pt;margin:3pt 0 5pt;padding:4pt 6pt;background:#eef5f0;border-radius:3pt}
+.ex .w{color:#0b6b3a;font-weight:700}
+.page2{break-before:page}
+.small td{font-size:9pt}
+td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="head"><h1>Texas Hold'em: tahák</h1><span>Nejlepších 5 karet ze 7 · barvy nikdy nerozhodují</span></div>
+
+<h2>Kombinace od nejsilnější</h2>
+<table>
+  <tr><th></th><th>Kombinace</th><th>Příklad</th><th>Při shodě rozhoduje</th></tr>
+  <tr><td class="n">1</td><td class="nm"><b>Královská postupka</b><small>Royal Flush</small></td><td class="h" data-h="Ts Js Qs Ks As"></td><td>Nikdo ji nepřekoná. Leží-li na stole, všichni se dělí.</td></tr>
+  <tr><td class="n">2</td><td class="nm"><b>Postupka v barvě</b><small>Straight Flush</small></td><td class="h" data-h="5h 6h 7h 8h 9h"></td><td>Nejvyšší karta postupky (u A-2-3-4-5 je to pětka).</td></tr>
+  <tr><td class="n">3</td><td class="nm"><b>Čtveřice</b><small>Four of a Kind</small></td><td class="h" data-h="Ks Kh Kd Kc 3s"></td><td>Hodnota čtveřice, pak kicker.</td></tr>
+  <tr><td class="n">4</td><td class="nm"><b>Full House</b><small>trojice + pár</small></td><td class="h" data-h="Qs Qh Qd 8c 8s"></td><td>Nejprve trojice, pak pár.</td></tr>
+  <tr><td class="n">5</td><td class="nm"><b>Barva</b><small>Flush</small></td><td class="h" data-h="2d 5d 7d Jd Kd"></td><td>Karta po kartě od nejvyšší (všech pět).</td></tr>
+  <tr><td class="n">6</td><td class="nm"><b>Postupka</b><small>Straight</small></td><td class="h" data-h="4s 5h 6c 7d 8s"></td><td>Nejvyšší karta postupky.</td></tr>
+  <tr><td class="n">7</td><td class="nm"><b>Trojice</b><small>Three of a Kind</small></td><td class="h" data-h="9s 9h 9d 3c 5s"></td><td>Trojice, pak 2 kickery.</td></tr>
+  <tr><td class="n">8</td><td class="nm"><b>Dva páry</b><small>Two Pair</small></td><td class="h" data-h="Js Jh 5d 5c As"></td><td>Vyšší pár, nižší pár, pak kicker.</td></tr>
+  <tr><td class="n">9</td><td class="nm"><b>Jeden pár</b><small>One Pair</small></td><td class="h" data-h="As Ah 4d 7c 9s"></td><td>Pár, pak 3 kickery.</td></tr>
+  <tr><td class="n">10</td><td class="nm"><b>Nejvyšší karta</b><small>High Card</small></td><td class="h" data-h="As Jh 8d 5c 2s"></td><td>Karta po kartě od nejvyšší.</td></tr>
+</table>
+<p style="margin-top:4pt">Hodnoty: 2 3 4 5 6 7 8 9 10 J (kluk) Q (dáma) K (král) A (eso). Barvy ♠ piky, <span style="color:#c8102e">♥ srdce, ♦ kára</span>, ♣ kříže jsou rovnocenné.</p>
+
+<div class="cols">
+  <div>
+    <h2>Eso v postupce</h2>
+    <p>Eso je nejvyšší i nejnižší karta, ale nespojuje oba konce.</p>
+    <div class="ex">
+      <span>Nejnižší</span><span class="h" data-h="As 2h 3c 4d 5s"></span>
+      <span>Nejvyšší</span><span class="h" data-h="Ts Jh Qc Kd As"></span>
+      <span>Neplatí</span><span class="h" data-h="Qs Kh Ac 2d 3s"></span>
+    </div>
+    <p>A-2-3-4-5 končí pětkou a je nejslabší postupka. 2-3-4-5-6 ji poráží.</p>
+    <h2>Kdy se bank dělí</h2>
+    <ul>
+      <li>Počítá se jen nejlepších pět karet. Šestá a sedmá karta nikdy nerozhoduje.</li>
+      <li>Je-li nejlepší pětice celá na stole („hraje stůl“), dělí se všichni, kdo ji nepřekonají.</li>
+      <li>Barva karet (♠♥♦♣) nikdy nerozhoduje.</li>
+      <li>Lichý žeton dostane z vítězů ten, kdo sedí nejblíž vlevo od dealera.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Shoda kombinací: skutečné rozdávky</h2>
+    <div class="ex"><span>Stůl</span><span class="h" data-h="Kc Jd 7c 4s 2h"></span><span class="w">Vyhrává</span><span><span class="h" data-h="Ks 8h"></span> pár králů</span><span>Prohrává</span><span><span class="h" data-h="Ad Js"></span> pár kluků, eso nepomůže</span></div>
+    <div class="ex"><span>Stůl</span><span class="h" data-h="Kc 9d 7c 4s 2h"></span><span class="w">Vyhrává</span><span><span class="h" data-h="Ad Ks"></span> pár králů, kicker eso</span><span>Prohrává</span><span><span class="h" data-h="Qd Kh"></span> pár králů, kicker dáma</span></div>
+    <div class="ex"><span>Stůl</span><span class="h" data-h="6s 7h 8d 9c 2h"></span><span class="w">Vyhrává</span><span><span class="h" data-h="Ts 3d"></span> postupka do desítky</span><span>Prohrává</span><span><span class="h" data-h="5s 3c"></span> postupka do devítky</span></div>
+    <div class="ex"><span>Stůl</span><span class="h" data-h="Ac Ad Kh Ks Qd"></span><span class="w">Dělí se</span><span><span class="h" data-h="Jh 9h"></span> a <span class="h" data-h="2c 3c"></span> oba A-A-K-K-Q</span></div>
+  </div>
+</div>
+
+<div class="page2">
+<div class="cols">
+  <div>
+    <h2>Průběh hry</h2>
+    <ol>
+      <li><b>Blindy:</b> vlevo od dealera malý blind, další vlevo velký blind.</li>
+      <li><b>Pre-flop:</b> každý dostane 2 zakryté karty. Začíná hráč vlevo od velkého blindu.</li>
+      <li><b>Flop:</b> 3 společné karty. Od teď začíná první aktivní hráč vlevo od dealera.</li>
+      <li><b>Turn:</b> 4. společná karta, kolo sázek.</li>
+      <li><b>River:</b> 5. společná karta, poslední kolo sázek.</li>
+      <li><b>Showdown:</b> zbývající hráči ukážou karty. Když všichni ostatní zahodí dřív, poslední hráč vyhrává a nic neukazuje.</li>
+      <li>Dealer button se posune o místo doleva (po směru hodinových ručiček).</li>
+    </ol>
+    <h2>Herní rozhodnutí</h2>
+    <table class="small">
+      <tr><td><b>Check</b> (ček)</td><td>Bez sázky. Jen když v kole ještě nikdo nevsadil.</td></tr>
+      <tr><td><b>Bet</b> (sázka)</td><td>První sázka v kole.</td></tr>
+      <tr><td><b>Call</b> (dorovnání)</td><td>Dorovnám aktuální sázku.</td></tr>
+      <tr><td><b>Raise</b> (navýšení)</td><td>Zvýším sázku, nejméně o předchozí sázku nebo navýšení.</td></tr>
+      <tr><td><b>Fold</b> (zahození)</td><td>Vzdám rozehrávku. Zahozené karty nemohou vyhrát.</td></tr>
+      <tr><td><b>All-in</b></td><td>Vsadím všechny své zbývající žetony.</td></tr>
+    </table>
+    <p style="margin-top:3pt">„Pas“ je dvojznačné (check i fold). Říkejte anglicky.</p>
+    <h2>Pojmy</h2>
+    <table class="small">
+      <tr><td><b>Pot</b></td><td>Bank, všechny žetony ve hře.</td></tr>
+      <tr><td><b>Side pot</b></td><td>Vedlejší bank, o který nehraje hráč all-in.</td></tr>
+      <tr><td><b>SB / BB</b></td><td>Malý a velký blind (povinné sázky).</td></tr>
+      <tr><td><b>Button</b></td><td>Žeton dealera.</td></tr>
+      <tr><td><b>Hole cards</b></td><td>Dvě vlastní zakryté karty.</td></tr>
+      <tr><td><b>Board</b></td><td>Vyložené společné karty.</td></tr>
+      <tr><td><b>Kicker</b></td><td>Doplňková karta, rozhoduje při shodě.</td></tr>
+      <tr><td><b>Split pot</b></td><td>Dělený bank při stejné pětici.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Sporné situace (pravidla TDA)</h2>
+    <ol>
+      <li><b>Karty mluví samy.</b> Rozhoduje, co leží na stole, ne co hráč ohlásí.</li>
+      <li><b>Tři páry:</b> platí dva nejvyšší, kicker je nejvyšší zbylá karta.</li>
+      <li><b>Dvě trojice:</b> full house (vyšší trojice + pár z nižší).</li>
+      <li><b>Kdo ukazuje první:</b> když na riveru někdo vsadil, ten, kdo vsadil nebo navýšil poslední. Jinak první hráč vlevo od dealera.</li>
+      <li><b>Minimální navýšení:</b> o předchozí sázku nebo navýšení. BB 10 → nejméně na 20. Navýšení na 30 (o 20) → další nejméně na 50.</li>
+      <li><b>Velký blind</b> má před flopem slovo: když všichni jen dorovnali, může checknout nebo navýšit.</li>
+      <li><b>All-in:</b> hráč vyhraje od každého jen tolik, kolik sám vložil. Zbytek je side pot pro ostatní.</li>
+      <li><b>Krátké all-in</b> (menší než minimální navýšení) nedává hráčům, kteří už jednali, právo znovu navýšit.</li>
+      <li><b>Dva hráči:</b> dealer dává malý blind, před flopem jedná první, od flopu poslední.</li>
+    </ol>
+    <h2>Zlatá pravidla</h2>
+    <ul>
+      <li>Vždy se počítá nejlepších pět karet ze sedmi.</li>
+      <li>Nemusíš použít žádnou ze svých karet.</li>
+      <li>Žádná barva není silnější než ostatní.</li>
+      <li>Nemusíš hrát každou rozehrávku. Zahodit slabé karty je běžné.</li>
+      <li>Nemusíš mít nejlepší karty, abys vyhrál. Blufování ale není povinnost.</li>
+      <li>Žetony nejsou měřítkem toho, jak dobře se bavíš.</li>
+    </ul>
+  </div>
+</div>
+</div>
+<script>
+{
+  const SU = { s: '♠', h: '♥', d: '♦', c: '♣' };
+  document.querySelectorAll('[data-h]').forEach(e => {
+    e.innerHTML = e.dataset.h.split(' ').map(c =>
+      `<span class="${'hd'.includes(c[1]) ? 'r' : ''}">${c[0] === 'T' ? '10' : c[0]}${SU[c[1]]}</span>`).join(' ');
+  });
+}
+</script>
+</body>
+</html>

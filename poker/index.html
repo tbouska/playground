@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Hold'em přehled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday reference for a home game: calm, exact, settles arguments
+   IDEA the card table itself: green felt, white cards, chips as the accent
+   PICTURE the live table at the top: board, players, deck; the verdict says who wins and why
+   COLOUR felt green ground on top, white below, chip red for the winner; same felt at night
+   TYPE Barlow Condensed 700 for headings and card ranks + Barlow for text
+   LAYOUT laptop: table left, deck right; phone: table, verdict, deck stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1511);--ink:light-dark(#13201a,#e6eee8);--mut:light-dark(#4f5f56,#a3b2a8);--line:light-dark(#d9e2dc,#26352c);--soft:light-dark(#f2f6f3,#142019);--felt:light-dark(#0b6b3a,#0a3d24);--felt2:light-dark(#095a31,#072e1b);--ok:light-dark(#0b7a40,#5fd394);--chip:#e0313f;--red:#c8102e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+h3{font-size:22px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.felt{background:radial-gradient(ellipse at 30% 20%,var(--felt),var(--felt2));color:#f4faf6}
+.felt .lead{color:#cfe6d7}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.lbl{font:600 14px Barlow,sans-serif;color:#cfe6d7;margin:14px 0 6px}
+.cd{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:2.6em;height:3.6em;margin:2px;border-radius:.35em;background:#fff;color:#111;box-shadow:0 1px 0 rgba(0,0,0,.25),inset 0 0 0 1px #d6d6d6;font:700 1em/1 "Barlow Condensed",sans-serif;vertical-align:middle}
+.cd i{font-style:normal;font-size:1.15em}
+.cd b{font-size:1.1em;font-weight:400}
+.cd.red{color:var(--red)}
+.cd.empty{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.cd.dim{opacity:.35}
+.h{white-space:nowrap;font-size:15px}
+.slot{all:unset;cursor:pointer;border-radius:.45em;font-size:20px;line-height:0}
+.slot:focus-visible,.slot.sel{outline:3px solid #ffd84d;outline-offset:2px}
+.board{display:flex;flex-wrap:wrap;gap:4px}
+.pl{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.18);margin-top:8px}
+.pl.win{background:rgba(224,49,63,.28);box-shadow:inset 0 0 0 2px var(--chip)}
+.pl .nm{font:700 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.pl .res{font-size:15px;color:#e5f1e9}
+.pl .res .h{font-size:12px;white-space:normal}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:#cfe6d7;font-size:22px}
+.x:hover,.x:focus-visible{background:rgba(0,0,0,.25)}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:10px;background:#fff;color:#13201a;font-size:17px;min-height:56px}
+.verdict strong{color:var(--chip)}
+.deck{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}
+.dk{all:unset;cursor:pointer;height:46px;display:grid;place-items:center;align-content:center;border-radius:5px;background:#fff;color:#111;font:700 15px/1 "Barlow Condensed",sans-serif;text-align:center}
+.dk.red{color:var(--red)}
+.dk:hover{transform:translateY(-2px)}
+.dk:focus-visible{outline:3px solid #ffd84d}
+.dk[disabled]{opacity:.18;cursor:default;transform:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+button.b,select{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:#fff;color:#13201a;cursor:pointer}
+button.b.ghost{background:rgba(0,0,0,.22);color:#f4faf6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+button.b[disabled]{opacity:.4;cursor:default}
+button.b:focus-visible,select:focus-visible{outline:3px solid #ffd84d}
+select{max-width:100%}
+.hint{font-size:14px;color:#cfe6d7;margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+section.band+section.band{border-top:1px solid var(--line)}
+.rank{display:grid;grid-template-columns:2.2em minmax(0,13em) auto minmax(0,1fr);gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .n{font:700 28px "Barlow Condensed",sans-serif;color:var(--chip);text-align:right}
+.rank .en{color:var(--mut);font-size:14px}
+.rank p{margin:0;font-size:15px}
+@media(max-width:760px){.rank{grid-template-columns:2.2em minmax(0,1fr)}.rank>.h,.rank>p{grid-column:2}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 32px}
+.box{background:var(--soft);border-radius:12px;padding:16px 18px}
+.box p:last-child{margin-bottom:0}
+.vs{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 12px;align-items:center;margin:8px 0;font-size:15px}
+.ok{color:var(--ok);font-weight:700}
+.try{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:6px}
+.try:focus-visible{outline:3px solid var(--chip)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.steps .box h3{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td:first-child{font-weight:600;white-space:nowrap}
+ol.rules,ul.rules{padding-left:1.2em;margin:0}
+ol.rules li,ul.rules li{margin-bottom:10px;max-width:72ch}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.deck{gap:2px}.dk{font-size:14px;height:44px}.pl .res{grid-column:1/-1}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.dk:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band felt">
+  <div class="wrap">
+    <h1>Texas Hold'em: kdo vyhrál?</h1>
+    <p class="lead">Rozdejte karty jako u stolu. Stránka najde nejlepší pětici každého hráče a řekne, co rozhodlo.</p>
+    <div class="top">
+      <div>
+        <div class="lbl">Společné karty (stůl)</div>
+        <div class="board" id="board"></div>
+        <div id="players"></div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="lbl">Balíček: vyberte místo vlevo, pak kartu</div>
+        <div class="deck" id="deck"></div>
+        <div class="btns">
+          <button class="b" id="deal" type="button">Rozdat náhodně</button>
+          <button class="b ghost" id="add" type="button">Přidat hráče</button>
+          <button class="b ghost" id="clear" type="button">Vyčistit</button>
+        </div>
+        <div class="btns">
+          <label class="lbl" for="preset" style="margin:0">Sporná situace:</label>
+          <select id="preset"></select>
+        </div>
+        <p class="hint">Druhé klepnutí na vybranou kartu ji vrátí do balíčku. Výsledek se ukáže už po flopu (3 karty na stole).</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Obsah"><div class="scroll">
+  <a href="#kombinace">Kombinace</a><a href="#eso">Eso</a><a href="#shoda">Shoda</a><a href="#prubeh">Průběh hry</a><a href="#sazeni">Sázení</a><a href="#spory">Sporné situace</a><a href="#pojmy">Pojmy</a><a href="#pravidla">Zlatá pravidla</a>
+</div></nav>
+
+<main>
+<section class="band" id="zaklad"><div class="wrap grid2">
+  <div>
+    <h2>Základní princip</h2>
+    <p>Každý hráč dostane dvě vlastní karty. Na stůl se postupně vyloží pět společných karet.</p>
+    <p>Cílem je sestavit nejsilnější kombinaci pěti karet ze sedmi dostupných. Hráč může použít obě své karty, jen jednu, nebo žádnou (pak „hraje stůl“).</p>
+    <p>Vyhrát lze dvěma způsoby: mít nejsilnější kombinaci, nebo přimět všechny ostatní hráče zahodit karty.</p>
+  </div>
+  <div>
+    <h2>Hodnoty a barvy</h2>
+    <p>Od nejslabší: 2, 3, 4, 5, 6, 7, 8, 9, 10, J (kluk), Q (dáma), K (král), A (eso). Eso je nejvyšší, v postupce může být i nejnižší.</p>
+    <p>♠ piky (spades), <span style="color:var(--red)">♥ srdce</span> (hearts), <span style="color:var(--red)">♦ kára</span> (diamonds), ♣ kříže (clubs).</p>
+    <p>Všechny čtyři barvy jsou rovnocenné a nikdy nerozhodují, ani při shodě. Stejná barva znamená stejný symbol, ne jen červená nebo černá.</p>
+  </div>
+</div></section>
+
+<section class="band" id="kombinace"><div class="wrap">
+  <h2>Pokerové kombinace, od nejsilnější</h2>
+  <div id="ranks"></div>
+</div></section>
+
+<section class="band" id="eso"><div class="wrap grid2">
+  <div>
+    <h2>Zvláštní postavení esa</h2>
+    <p>Eso může být v postupce nejvyšší i nejnižší kartou, ale nikdy nespojuje oba konce řady.</p>
+    <div class="vs"><span class="ok">Nejnižší</span><span class="h" data-h="As 2h 3c 4d 5s"></span></div>
+    <div class="vs"><span class="ok">Nejvyšší</span><span class="h" data-h="Ts Jh Qc Kd As"></span></div>
+    <div class="vs"><span>Neplatí</span><span class="h" data-h="Qs Kh Ac 2d 3s"></span></div>
+  </div>
+  <div class="box">
+    <h3>Na co se často zapomíná</h3>
+    <p>V postupce A-2-3-4-5 má eso hodnotu 1. Postupka končí pětkou a je to nejslabší postupka. Postupka 2-3-4-5-6 ji poráží.</p>
+    <p>Totéž platí pro postupku v barvě: A-2-3-4-5 v jedné barvě je nejslabší postupka v barvě.</p>
+    <button class="try" type="button" data-p="2">Vyzkoušet na stole</button>
+  </div>
+</div></section>
+
+<section class="band" id="shoda"><div class="wrap">
+  <h2>Co když mají dva hráči stejnou kombinaci?</h2>
+  <p>Nejprve se porovná druh kombinace, potom hodnota karet, které ji tvoří, a nakonec doplňkové karty (kicker). Vždy jen v rámci nejlepší pětice. Příklady jsou skutečné rozdávky: dvě karty hráče a pět karet na stole.</p>
+  <div class="grid2" id="ties"></div>
+</div></section>
+
+<section class="band" id="prubeh"><div class="wrap">
+  <h2>Průběh hry</h2>
+  <p>Před rozdáním hráč vlevo od dealera vloží malý blind a další hráč vlevo velký blind. Po každé hře se dealer button posune o jedno místo doleva (po směru hodinových ručiček).</p>
+  <div class="steps">
+    <div class="box"><h3>1. Pre-flop</h3><p>Každý dostane dvě zakryté karty. Sázky začíná hráč vlevo od velkého blindu.</p></div>
+    <div class="box"><h3>2. Flop</h3><p>Na stůl přijdou tři společné karty. Od flopu začíná první aktivní hráč vlevo od dealera.</p><span class="h" data-h="As 7h Kc"></span></div>
+    <div class="box"><h3>3. Turn</h3><p>Čtvrtá společná karta, třetí kolo sázek.</p><span class="h" data-h="As 7h Kc 4d"></span></div>
+    <div class="box"><h3>4. River</h3><p>Pátá a poslední společná karta, poslední kolo sázek.</p><span class="h" data-h="As 7h Kc 4d 9s"></span></div>
+    <div class="box"><h3>5. Showdown</h3><p>Zbývající hráči ukážou karty, vyhrává nejlepší pětice. Když všichni soupeři zahodí dřív, poslední hráč vyhrává a karty ukazovat nemusí.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="sazeni"><div class="wrap">
+  <h2>Herní rozhodnutí</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Anglicky</th><th>Česky</th><th>Význam</th></tr></thead>
+    <tbody>
+      <tr><td>Check</td><td>Ček</td><td>Pokračuji bez sázky. Jde jen tehdy, když v tomto kole ještě nikdo nevsadil.</td></tr>
+      <tr><td>Bet</td><td>Sázka</td><td>Vsadím jako první v tomto kole sázek.</td></tr>
+      <tr><td>Call</td><td>Dorovnání</td><td>Dorovnám aktuální sázku.</td></tr>
+      <tr><td>Raise</td><td>Navýšení</td><td>Zvýším aktuální sázku, nejméně o velikost předchozí sázky nebo navýšení.</td></tr>
+      <tr><td>Fold</td><td>Zahození</td><td>Vzdám tuto rozehrávku. Zahozené karty už nemohou vyhrát.</td></tr>
+      <tr><td>All-in</td><td>Všechno</td><td>Vsadím všechny své zbývající žetony.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Pozor na slovo „pas“: někdo jím myslí check, jiný fold. U stolu používejte anglické výrazy.</p>
+</div></section>
+
+<section class="band" id="spory"><div class="wrap">
+  <h2>Sporné situace a jak je rozhodnout</h2>
+  <p>Podle běžných turnajových pravidel (Poker TDA). Domácí hra je může upravit, ale domluvte se předem.</p>
+  <ol class="rules">
+    <li><strong>Počítá se jen nejlepších pět karet.</strong> Šestá a sedmá karta nikdy nerozhoduje. Když je pětice stejná, bank se dělí.</li>
+    <li><strong>Hraje stůl.</strong> Když je nejlepší pětice celá na stole, dělí se všichni, kdo ji nepřekonají.</li>
+    <li><strong>Tři páry:</strong> počítají se dva nejvyšší, kicker je nejvyšší zbylá karta. <strong>Dvě trojice:</strong> je to full house (vyšší trojice a pár z nižší).</li>
+    <li><strong>Karty mluví samy.</strong> Rozhoduje to, co leží na stole, ne co hráč ohlásí. Kdo ale karty zahodí, nemůže vyhrát.</li>
+    <li><strong>Kdo ukazuje první:</strong> když na riveru někdo vsadil, ukazuje první poslední hráč, který vsadil nebo navýšil. Jinak první hráč vlevo od dealera.</li>
+    <li><strong>Minimální navýšení:</strong> aspoň o tolik, o kolik byla předchozí sázka nebo navýšení. Velký blind 10, navýšení nejméně na 20. Když někdo navýšil na 30 (o 20), další navýšení je nejméně na 50.</li>
+    <li><strong>Velký blind má před flopem slovo.</strong> Když všichni jen dorovnali, může checknout, nebo navýšit.</li>
+    <li><strong>All-in a vedlejší bank:</strong> hráč all-in vyhraje od každého soupeře jen tolik, kolik sám vložil. Zbytek tvoří vedlejší bank (side pot) a hrají o něj jen ostatní.</li>
+    <li><strong>Krátké all-in:</strong> all-in menší než minimální navýšení nedává hráčům, kteří už jednali, právo znovu navýšit. Mohou jen dorovnat, nebo zahodit.</li>
+    <li><strong>Lichý žeton</strong> při dělení banku dostane z vítězů ten, kdo sedí nejblíž vlevo od dealera.</li>
+    <li><strong>Dva hráči (heads-up):</strong> dealer dává malý blind, před flopem jedná první a od flopu poslední.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="pojmy"><div class="wrap">
+  <h2>Další pojmy</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Pojem</th><th>Význam</th></tr></thead>
+    <tbody>
+      <tr><td>Pot</td><td>Bank: všechny žetony, o které se právě hraje.</td></tr>
+      <tr><td>Side pot</td><td>Vedlejší bank, o který nehraje hráč all-in.</td></tr>
+      <tr><td>Small Blind (SB)</td><td>Malá povinná sázka, vlevo od dealera.</td></tr>
+      <tr><td>Big Blind (BB)</td><td>Velká povinná sázka, vlevo od malého blindu. Obvykle dvojnásobek malého.</td></tr>
+      <tr><td>Dealer Button</td><td>Žeton označující pozici rozdávajícího.</td></tr>
+      <tr><td>Hole Cards</td><td>Dvě vlastní zakryté karty hráče.</td></tr>
+      <tr><td>Community Cards</td><td>Společné karty na stole.</td></tr>
+      <tr><td>Board</td><td>Všechny dosud vyložené společné karty.</td></tr>
+      <tr><td>Kicker</td><td>Doplňková karta, která rozhoduje při shodě kombinací.</td></tr>
+      <tr><td>Bluff</td><td>Blufování: předstírání silnější kombinace.</td></tr>
+      <tr><td>Split Pot</td><td>Rozdělení banku mezi hráče se stejně silnou kombinací.</td></tr>
+      <tr><td>Showdown</td><td>Odkrytí karet na konci hry.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="pravidla"><div class="wrap">
+  <h2>Zlatá pravidla pro začátečníky</h2>
+  <ul class="rules grid2">
+    <li>Vždy se počítá nejlepších pět karet ze sedmi dostupných.</li>
+    <li>Nemusíš použít žádnou ze svých vlastních karet.</li>
+    <li>Žádná karetní barva není silnější než ostatní.</li>
+    <li>Nemusíš hrát každou rozehrávku.</li>
+    <li>Zahodit slabé karty je naprosto běžné rozhodnutí.</li>
+    <li>Nemusíš mít nejlepší karty, abys vyhrál.</li>
+    <li>Blufování není povinnost.</li>
+    <li>Žetony nejsou měřítkem toho, jak dobře se bavíš.</li>
+  </ul>
+</div></section>
+</main>
+
+<script src="poker.js"></script>
+<script>
+{
+  const P = window.Poker;
+  const SU = { s: '♠', h: '♥', d: '♦', c: '♣' };
+  const lab = r => (r === 'T' ? '10' : r);
+  const rk = n => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' })[n] || String(n);
+  const card = (c, cls = '') => c
+    ? `<span class="cd ${'hd'.includes(c[1]) ? 'red' : ''} ${cls}"><i>${lab(c[0])}</i><b>${SU[c[1]]}</b></span>`
+    : `<span class="cd empty ${cls}"></span>`;
+  const hand = s => s.split(' ').map(c => card(c)).join('');
+  const best = rs => rs.reduce((m, s) => (P.cmp(s, m) > 0 ? s : m));
+
+  const RANKS = [
+    ['Královská postupka', 'Royal Flush', 'Ts Js Qs Ks As', 'Pět nejvyšších karet stejné barvy. Nejsilnější možná kombinace.'],
+    ['Postupka v barvě', 'Straight Flush', '5h 6h 7h 8h 9h', 'Pět po sobě jdoucích karet stejné barvy. Rozhoduje nejvyšší karta postupky.'],
+    ['Čtveřice', 'Four of a Kind', 'Ks Kh Kd Kc 3s', 'Čtyři karty stejné hodnoty. Rozhoduje hodnota čtveřice, pak kicker.'],
+    ['Full House', 'Full House', 'Qs Qh Qd 8c 8s', 'Trojice a pár. Nejprve rozhoduje trojice, pak pár.'],
+    ['Barva', 'Flush', '2d 5d 7d Jd Kd', 'Pět karet stejné barvy, ne v postupce. Porovnává se karta po kartě od nejvyšší.'],
+    ['Postupka', 'Straight', '4s 5h 6c 7d 8s', 'Pět po sobě jdoucích karet, ne všechny stejné barvy. Rozhoduje nejvyšší karta postupky.'],
+    ['Trojice', 'Three of a Kind', '9s 9h 9d 3c 5s', 'Tři karty stejné hodnoty. Rozhoduje trojice, pak kickery.'],
+    ['Dva páry', 'Two Pair', 'Js Jh 5d 5c As', 'Rozhoduje vyšší pár, pak nižší pár, pak kicker.'],
+    ['Jeden pár', 'One Pair', 'As Ah 4d 7c 9s', 'Rozhoduje hodnota páru, pak kickery od nejvyššího.'],
+    ['Nejvyšší karta', 'High Card', 'As Jh 8d 5c 2s', 'Nic z výše uvedeného. Porovnává se karta po kartě od nejvyšší.'],
+  ];
+  document.getElementById('ranks').innerHTML = RANKS.map((r, i) =>
+    `<div class="rank"><span class="n">${i + 1}</span><div><h3>${r[0]}</h3><span class="en">${r[1]}</span></div><span class="h">${hand(r[2])}</span><p>${r[3]}</p></div>`).join('');
+
+  // Debate presets: real deals, each one asserted in poker.test.js.
+  const PRESETS = [
+    ['Vyšší pár poráží eso', 'Kc Jd 7c 4s 2h', [['Ks', '8h'], ['Ad', 'Js']], 'Pár králů poráží pár kluků, přestože druhý hráč má eso.'],
+    ['Rozhoduje kicker', 'Kc 9d 7c 4s 2h', [['Ad', 'Ks'], ['Qd', 'Kh']], 'Oba mají pár králů. Eso jako kicker poráží dámu.'],
+    ['Nejnižší postupka', '3c 4d 5h 9s Kc', [['As', '2d'], ['6h', '2c']], 'Postupka A až 5 končí pětkou. Postupka do šestky je vyšší.'],
+    ['Vyšší postupka', '6s 7h 8d 9c 2h', [['Ts', '3d'], ['5s', '3c']], 'Postupka do desítky poráží postupku do devítky.'],
+    ['Hraje stůl, dělí se', 'Ts Jh Qc Kd As', [['2c', '3d'], ['Ah', 'Kh']], 'Nejlepší pětice leží na stole. Eso a král v ruce nic nepřidají.'],
+    ['Šestá karta nerozhoduje', 'Ac Ad Kh Ks Qd', [['Jh', '9h'], ['2c', '3c']], 'Oba mají esa a krále s kickerem dámou ze stolu. Kluk v ruce by byl až šestá karta, bank se dělí.'],
+  ];
+  document.getElementById('ties').innerHTML = PRESETS.map((p, i) =>
+    `<div class="box"><h3>${p[0]}</h3><div class="vs"><span>Stůl</span><span class="h">${hand(p[1])}</span></div>` +
+    p[2].map((h, j) => `<div class="vs"><span>Hráč ${j + 1}</span><span class="h">${hand(h.join(' '))}</span></div>`).join('') +
+    `<p>${p[3]}</p><button class="try" type="button" data-p="${i}">Vyzkoušet na stole</button></div>`).join('');
+  document.querySelectorAll('[data-h]').forEach(e => { e.innerHTML = hand(e.dataset.h); });
+
+  const DECK = [...'shdc'].flatMap(s => [...'AKQJT98765432'].map(r => r + s));
+  // sel = [owner, index]; owner -1 is the board, 0.. are players.
+  let st = { board: Array(5).fill(null), pl: [[null, null], [null, null]], sel: [0, 0] };
+  const get = ([o, i]) => (o < 0 ? st.board[i] : st.pl[o][i]);
+  const set = ([o, i], v) => { if (o < 0) st.board[i] = v; else st.pl[o][i] = v; };
+  const keys = () => [...st.pl.flatMap((_, o) => [[o, 0], [o, 1]]), ...[0, 1, 2, 3, 4].map(i => [-1, i])];
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const slot = k => `<button class="slot${same(k, st.sel) ? ' sel' : ''}" type="button" data-k="${k}" aria-label="${k[0] < 0 ? 'Stůl ' + (k[1] + 1) : 'Hráč ' + (k[0] + 1) + ', karta ' + (k[1] + 1)}">${card(get(k))}</button>`;
+
+  function verdict(res, b) {
+    if (!res) return 'Doplňte všem hráčům dvě karty a na stůl aspoň tři karty.';
+    const stage = b.length === 3 ? 'Po flopu (průběžně): ' : b.length === 4 ? 'Po turnu (průběžně): ' : '';
+    const top = best(res.map(r => r.score));
+    const win = res.map((_, i) => i).filter(i => P.cmp(res[i].score, top) === 0);
+    const name = P.handName(top);
+    if (win.length > 1) {
+      const onBoard = b.length === 5 && res[win[0]].five.every(c => b.includes(c)) ? ' Nejlepší pětice leží celá na stole.' : '';
+      return `${stage}<strong>Dělená výhra (split pot)</strong> mezi hráče ${win.map(i => i + 1).join(', ')}: ${name}.${onBoard} Barvy ani šestá a sedmá karta nerozhodují.`;
+    }
+    const w = win[0];
+    const rest = best(res.filter((_, i) => i !== w).map(r => r.score));
+    let why;
+    if (rest[0] !== top[0]) why = `${name} je silnější než ${P.handName(rest).toLowerCase()}.`;
+    else {
+      const i = top.findIndex((v, j) => v !== rest[j]);
+      why = `Stejná kombinace (${P.NAMES[top[0]].toLowerCase()}). Rozhoduje ${P.ROLES[top[0]][i - 1]}: ${rk(top[i])} proti ${rk(rest[i])}.`;
+    }
+    return `${stage}<strong>Vyhrává hráč ${w + 1}.</strong> ${why}`;
+  }
+
+  function render() {
+    const b = st.board.filter(Boolean);
+    const ready = b.length >= 3 && st.pl.every(p => p[0] && p[1]);
+    const res = ready ? st.pl.map(p => P.best([...p, ...b])) : null;
+    const top = res && best(res.map(r => r.score));
+    document.getElementById('board').innerHTML = [0, 1, 2, 3, 4].map(i => slot([-1, i])).join('');
+    document.getElementById('players').innerHTML = st.pl.map((p, o) => {
+      const r = res && res[o];
+      const out = r ? `${P.handName(r.score)}<br><span class="h">${[...p, ...b].map(c => card(c, r.five.includes(c) ? '' : 'dim')).join('')}</span>` : '';
+      return `<div class="pl${r && P.cmp(r.score, top) === 0 ? ' win' : ''}"><span class="nm">Hráč ${o + 1}</span><span>${slot([o, 0])}${slot([o, 1])}</span><span class="res">${out}</span>` +
+        (st.pl.length > 2 ? `<button class="x" type="button" data-rm="${o}" aria-label="Odebrat hráče ${o + 1}">×</button>` : '<span></span>') + '</div>';
+    }).join('');
+    document.getElementById('verdict').innerHTML = verdict(res, b);
+    const used = new Set(keys().map(get).filter(Boolean));
+    document.getElementById('deck').innerHTML = DECK.map(c =>
+      `<button class="dk${'hd'.includes(c[1]) ? ' red' : ''}" type="button" data-c="${c}" aria-label="${lab(c[0])} ${SU[c[1]]}"${used.has(c) ? ' disabled' : ''}>${lab(c[0])}<br>${SU[c[1]]}</button>`).join('');
+    document.getElementById('add').disabled = st.pl.length >= 9;
+  }
+
+  const next = () => keys().find(k => !get(k)) || st.sel;
+  const load = i => {
+    const p = PRESETS[i];
+    st = { board: p[1].split(' '), pl: p[2].map(h => [...h]), sel: [0, 0] };
+    render();
+    document.getElementById('preset').value = String(i);
+  };
+
+  const sel = document.getElementById('preset');
+  sel.innerHTML = '<option value="">Vyberte příklad…</option>' + PRESETS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('');
+  sel.addEventListener('change', e => { if (e.target.value !== '') load(+e.target.value); });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-k],[data-c],[data-rm],[data-p]');
+    if (!t) return;
+    if (t.dataset.k) {
+      const k = t.dataset.k.split(',').map(Number);
+      if (same(k, st.sel) && get(k)) set(k, null); else st.sel = k;
+    } else if (t.dataset.c) {
+      set(st.sel, t.dataset.c);
+      st.sel = next();
+    } else if (t.dataset.rm) {
+      st.pl.splice(+t.dataset.rm, 1);
+      st.sel = [0, 0];
+      st.sel = next();
+    } else {
+      load(+t.dataset.p);
+      document.querySelector('header').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return;
+    }
+    sel.value = '';
+    render();
+  });
+  document.getElementById('add').addEventListener('click', () => { st.pl.push([null, null]); st.sel = next(); render(); });
+  document.getElementById('clear').addEventListener('click', () => { st = { board: Array(5).fill(null), pl: st.pl.map(() => [null, null]), sel: [0, 0] }; sel.value = ''; render(); });
+  document.getElementById('deal').addEventListener('click', () => {
+    const d = [...DECK];
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    st = { board: d.splice(0, 5), pl: st.pl.map(() => d.splice(0, 2)), sel: [0, 0] };
+    sel.value = '';
+    render();
+  });
+  load(1);
+}
+</script>
+</body>
+</html>
