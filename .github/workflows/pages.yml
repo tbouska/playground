@@ -1,0 +1,49 @@
+# Publishes the listed folders to https://tbouska.github.io/playground/<folder>/
+# Add a folder to SITES to publish it. Nothing else in the repo goes public.
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  SITES: poker
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir _site
+          links=""
+          for s in $SITES; do
+            cp -r "$s" "_site/$s"
+            links="$links<li><a href=\"$s/\">$s</a></li>"
+          done
+          printf '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Playground</title><body style="font:18px/1.6 system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 1em"><h1>Playground</h1><ul>%s</ul></body></html>\n' "$links" > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
