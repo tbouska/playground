@@ -1,0 +1,52 @@
+/* Values from design-tokens.json. */
+:root {
+  --color-paper: #FFF9EC;
+  --color-surface: #FFFFFF;
+  --color-text: #172C28;
+  --color-text-muted: #4E635C;
+  --color-action: #075B51;
+  --color-action-hover: #03483F;
+  --color-on-action: #FFFFFF;
+  --color-border: #6B7E76;
+  --color-focus: #075B51;
+  --color-focus-gap: #FFFFFF;
+  --color-daylight: #F8C66B;
+  --color-twilight-civil: #E7A995;
+  --color-twilight-nautical: #9BADC4;
+  --color-twilight-astronomical: #617190;
+  --color-night: #263943;
+  --color-chart-boundary: #172C28;
+  --color-warning: #783113;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --font-reading: 'Source Sans 3', system-ui, sans-serif;
+  --font-editorial: Baskervville, Georgia, serif;
+  --text-label: 0.875rem;
+  --text-base: 1rem;
+  --text-lead: 1.25rem;
+  --text-heading: 1.5625rem;
+  --text-title: 1.953125rem;
+  --text-display: 2.44140625rem;
+  --leading-body: 1.5;
+  --leading-heading: 1.2;
+  --radius-input: 4px;
+  --radius-activity: 12px;
+  --size-target: 44px;
+  --size-measure: 68ch;
+  --size-focus-width: 2px;
+  --motion-short: 140ms;
+  --motion-none: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-short: var(--motion-none);
+  }
+}

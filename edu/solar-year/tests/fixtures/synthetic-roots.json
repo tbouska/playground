@@ -1,0 +1,198 @@
+{
+ "schemaVersion": 1,
+ "id": "synthetic-roots",
+ "source": {
+  "name": "analytic construction (sine and parabola altitude functions)",
+  "version": "1",
+  "url": "not applicable"
+ },
+ "recipe": "node scripts/fixtures/usno-eot-seasons.mjs",
+ "generatedAt": "2026-12-22T21:41:33.593Z",
+ "units": {
+  "instantUtcMs": "UTC epoch milliseconds",
+  "altitude": "degrees",
+  "curvatureDegPerMin2": "degrees per minute squared"
+ },
+ "coordinateType": "not applicable",
+ "datum": "not applicable",
+ "frames": "not applicable; the function is the altitude itself",
+ "correctionMode": "none",
+ "thresholds": {
+  "touch-band-deg": 0.005
+ },
+ "toleranceMinutes": 0.016666666666666666,
+ "checksum": "5bb1fbb55d52474cd5f8520ce6806ed44d672a3cae9b1dfaddb3281a46e3c535",
+ "cases": [
+  {
+   "id": "sine-two-days",
+   "rule": "two crossings a day for two days: four roots, alternating direction",
+   "fn": {
+    "type": "sine",
+    "A": 40,
+    "B": -10,
+    "periodMs": 86400000,
+    "phase0Rad": 1,
+    "originMs": 1780272000000
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780444800000,
+   "expected": {
+    "roots": [
+     {
+      "instantUtcMs": 1780297974409.9922,
+      "direction": "descending"
+     },
+     {
+      "instantUtcMs": 1780348123615.8416,
+      "direction": "ascending"
+     },
+     {
+      "instantUtcMs": 1780384374409.9922,
+      "direction": "descending"
+     },
+     {
+      "instantUtcMs": 1780434523615.8416,
+      "direction": "ascending"
+     }
+    ],
+    "touches": []
+   }
+  },
+  {
+   "id": "sine-shallow-crossing",
+   "rule": "threshold just under the maximum: two roots close to the extremum",
+   "fn": {
+    "type": "sine",
+    "A": 40,
+    "B": -39.9,
+    "periodMs": 86400000,
+    "phase0Rad": 1.3,
+    "originMs": 1780272000000
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780358400000,
+   "expected": {
+    "roots": [
+     {
+      "instantUtcMs": 1780274751172.4854,
+      "direction": "ascending"
+     },
+     {
+      "instantUtcMs": 1780276696261.0986,
+      "direction": "descending"
+     }
+    ],
+    "touches": []
+   }
+  },
+  {
+   "id": "parabola-narrow-pair",
+   "rule": "pair narrower than the 10 minute sample step, peak well above the touch band",
+   "fn": {
+    "type": "parabola",
+    "centerMs": 1780275723456,
+    "peakOverThresholdDeg": 0.1,
+    "curvatureDegPerMin2": 0.01
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780279200000,
+   "expected": {
+    "roots": [
+     {
+      "instantUtcMs": 1780275533719.3403,
+      "direction": "ascending"
+     },
+     {
+      "instantUtcMs": 1780275913192.6597,
+      "direction": "descending"
+     }
+    ],
+    "touches": []
+   }
+  },
+  {
+   "id": "parabola-wide-pair",
+   "rule": "pair wider than the sample step",
+   "fn": {
+    "type": "parabola",
+    "centerMs": 1780275723456,
+    "peakOverThresholdDeg": 0.02,
+    "curvatureDegPerMin2": 0.0001
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780279200000,
+   "expected": {
+    "roots": [
+     {
+      "instantUtcMs": 1780274874927.8625,
+      "direction": "ascending"
+     },
+     {
+      "instantUtcMs": 1780276571984.1375,
+      "direction": "descending"
+     }
+    ],
+    "touches": []
+   }
+  },
+  {
+   "id": "parabola-tangent",
+   "rule": "exact tangent: one touch, no crossing",
+   "fn": {
+    "type": "parabola",
+    "centerMs": 1780275723456,
+    "peakOverThresholdDeg": 0,
+    "curvatureDegPerMin2": 0.01
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780279200000,
+   "expected": {
+    "roots": [],
+    "touches": [
+     1780275723456
+    ]
+   }
+  },
+  {
+   "id": "parabola-inside-touch-band",
+   "rule": "peak 0.003 degrees above the threshold: a touch, never a pair",
+   "fn": {
+    "type": "parabola",
+    "centerMs": 1780275723456,
+    "peakOverThresholdDeg": 0.003,
+    "curvatureDegPerMin2": 0.01
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780279200000,
+   "expected": {
+    "roots": [],
+    "touches": [
+     1780275723456
+    ]
+   }
+  },
+  {
+   "id": "parabola-near-miss",
+   "rule": "peak 0.1 degrees below the threshold: nothing",
+   "fn": {
+    "type": "parabola",
+    "centerMs": 1780275723456,
+    "peakOverThresholdDeg": -0.1,
+    "curvatureDegPerMin2": 0.01
+   },
+   "thresholdDeg": 0,
+   "windowStartMs": 1780272000000,
+   "windowEndMs": 1780279200000,
+   "expected": {
+    "roots": [],
+    "touches": []
+   }
+  }
+ ]
+}

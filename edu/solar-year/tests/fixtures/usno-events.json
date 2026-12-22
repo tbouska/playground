@@ -1,0 +1,4776 @@
+{
+ "schemaVersion": 1,
+ "id": "usno-events",
+ "source": {
+  "name": "USNO Astronomical Applications API, rstt/oneday",
+  "version": "4.0.1",
+  "url": "https://aa.usno.navy.mil/api/rstt/oneday"
+ },
+ "recipe": "node scripts/fixtures/usno-events.mjs",
+ "generatedAt": "2026-12-22T21:38:03.339Z",
+ "units": {
+  "time": "HH:MM UTC, minute resolution, as returned",
+  "latitudeDeg": "degrees north",
+  "longitudeEastDeg": "degrees east"
+ },
+ "coordinateType": "geodetic latitude and east longitude as sent",
+ "datum": "WGS84 as sent; the service states no datum",
+ "frames": "topocentric observer on the surface, apparent Sun",
+ "correctionMode": "service standard: 34 arcminute refraction and upper limb for rise and set",
+ "thresholds": {
+  "rise-set": -0.8333,
+  "civil": -6
+ },
+ "toleranceMinutes": 2,
+ "checksum": "c51a29076866c58c6c1c7a24dc973a96530034663a4123695430d7c0e077881f",
+ "cases": [
+  {
+   "id": "pribram:2000-03-20",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:34"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:06"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:11"
+    },
+    {
+     "phen": "Set",
+     "time": "17:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:49"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2000-06-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:12"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:56"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:06"
+    },
+    {
+     "phen": "Set",
+     "time": "19:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:59"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2000-09-22",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:51"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:57"
+    },
+    {
+     "phen": "Set",
+     "time": "17:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:34"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2000-12-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:44"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-03-20",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:35"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:07"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:11"
+    },
+    {
+     "phen": "Set",
+     "time": "17:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:49"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-06-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:12"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:56"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:06"
+    },
+    {
+     "phen": "Set",
+     "time": "19:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:59"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-09-23",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:52"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:56"
+    },
+    {
+     "phen": "Set",
+     "time": "17:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:32"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:44"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2050-03-20",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:35"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:07"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:11"
+    },
+    {
+     "phen": "Set",
+     "time": "17:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:49"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2050-06-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:12"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:56"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:06"
+    },
+    {
+     "phen": "Set",
+     "time": "19:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:59"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2050-09-23",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:52"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:56"
+    },
+    {
+     "phen": "Set",
+     "time": "17:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:32"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2050-12-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:44"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-13",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:15"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "15:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-03-29",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:15"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:48"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "17:31"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:03"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-10-25",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:41"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:48"
+    },
+    {
+     "phen": "Set",
+     "time": "15:54"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:27"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2007-11-05",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:24"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:48"
+    },
+    {
+     "phen": "Set",
+     "time": "15:36"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:10"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2013-01-15",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:19"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:55"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:13"
+    },
+    {
+     "phen": "Set",
+     "time": "15:32"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:09"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2019-02-14",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:43"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:16"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:18"
+    },
+    {
+     "phen": "Set",
+     "time": "16:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:54"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2038-05-01",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:05"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:41"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:01"
+    },
+    {
+     "phen": "Set",
+     "time": "18:22"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:58"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2044-08-10",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:11"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:48"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "18:30"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:06"
+    }
+   ]
+  },
+  {
+   "id": "praha:2000-03-20",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:32"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:05"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:10"
+    },
+    {
+     "phen": "Set",
+     "time": "17:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:48"
+    }
+   ]
+  },
+  {
+   "id": "praha:2000-06-21",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:04"
+    },
+    {
+     "phen": "Set",
+     "time": "19:16"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "praha:2000-09-22",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:16"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:49"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "17:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:32"
+    }
+   ]
+  },
+  {
+   "id": "praha:2000-12-21",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:00"
+    },
+    {
+     "phen": "Set",
+     "time": "15:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-03-20",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:33"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:05"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:10"
+    },
+    {
+     "phen": "Set",
+     "time": "17:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:47"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-06-21",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:04"
+    },
+    {
+     "phen": "Set",
+     "time": "19:16"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-09-23",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "16:58"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:31"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-12-21",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:00"
+    },
+    {
+     "phen": "Set",
+     "time": "15:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "praha:2050-03-20",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:33"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:05"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:10"
+    },
+    {
+     "phen": "Set",
+     "time": "17:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:48"
+    }
+   ]
+  },
+  {
+   "id": "praha:2050-06-21",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:04"
+    },
+    {
+     "phen": "Set",
+     "time": "19:16"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "praha:2050-09-23",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "16:58"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:30"
+    }
+   ]
+  },
+  {
+   "id": "praha:2050-12-21",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:00"
+    },
+    {
+     "phen": "Set",
+     "time": "15:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-12-13",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:14"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:56"
+    },
+    {
+     "phen": "Set",
+     "time": "15:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:38"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-03-29",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:13"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:46"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:07"
+    },
+    {
+     "phen": "Set",
+     "time": "17:29"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:02"
+    }
+   ]
+  },
+  {
+   "id": "praha:2026-10-25",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:07"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:40"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:46"
+    },
+    {
+     "phen": "Set",
+     "time": "15:52"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:25"
+    }
+   ]
+  },
+  {
+   "id": "praha:2007-11-05",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:24"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:46"
+    },
+    {
+     "phen": "Set",
+     "time": "15:33"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:07"
+    }
+   ]
+  },
+  {
+   "id": "praha:2013-01-15",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:55"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:12"
+    },
+    {
+     "phen": "Set",
+     "time": "15:29"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:06"
+    }
+   ]
+  },
+  {
+   "id": "praha:2019-02-14",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:42"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:15"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:16"
+    },
+    {
+     "phen": "Set",
+     "time": "16:18"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:52"
+    }
+   ]
+  },
+  {
+   "id": "praha:2038-05-01",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:02"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:59"
+    },
+    {
+     "phen": "Set",
+     "time": "18:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:58"
+    }
+   ]
+  },
+  {
+   "id": "praha:2044-08-10",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:45"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:08"
+    },
+    {
+     "phen": "Set",
+     "time": "18:29"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:06"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2000-03-20",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:17"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "17:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:32"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2000-06-21",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "01:54"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:49"
+    },
+    {
+     "phen": "Set",
+     "time": "18:59"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:43"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2000-09-22",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:01"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:34"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:40"
+    },
+    {
+     "phen": "Set",
+     "time": "16:45"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:17"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2000-12-21",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:04"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:42"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:45"
+    },
+    {
+     "phen": "Set",
+     "time": "14:48"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:27"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-03-20",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "17:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:32"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-06-21",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "01:54"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:49"
+    },
+    {
+     "phen": "Set",
+     "time": "18:59"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:43"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-09-23",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:02"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:35"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:39"
+    },
+    {
+     "phen": "Set",
+     "time": "16:43"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:15"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-12-21",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:04"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:42"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:45"
+    },
+    {
+     "phen": "Set",
+     "time": "14:48"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:26"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2050-03-20",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "17:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:32"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2050-06-21",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "01:54"
+    },
+    {
+     "phen": "Rise",
+     "time": "02:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:49"
+    },
+    {
+     "phen": "Set",
+     "time": "18:59"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:43"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2050-09-23",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:03"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:35"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:39"
+    },
+    {
+     "phen": "Set",
+     "time": "16:43"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:15"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2050-12-21",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:04"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:42"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:45"
+    },
+    {
+     "phen": "Set",
+     "time": "14:48"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:26"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-12-13",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:58"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:36"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:41"
+    },
+    {
+     "phen": "Set",
+     "time": "14:46"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:24"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-03-29",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:58"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:31"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "17:14"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:46"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2026-10-25",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:51"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:24"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:31"
+    },
+    {
+     "phen": "Set",
+     "time": "15:37"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:10"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2007-11-05",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:42"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:31"
+    },
+    {
+     "phen": "Set",
+     "time": "15:18"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:53"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2013-01-15",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:02"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:56"
+    },
+    {
+     "phen": "Set",
+     "time": "15:14"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:51"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2019-02-14",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:26"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:01"
+    },
+    {
+     "phen": "Set",
+     "time": "16:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:37"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2038-05-01",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:48"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:24"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:44"
+    },
+    {
+     "phen": "Set",
+     "time": "18:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:42"
+    }
+   ]
+  },
+  {
+   "id": "ostrava:2044-08-10",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:54"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:31"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "18:13"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:49"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2000-03-20",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:41"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:13"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:18"
+    },
+    {
+     "phen": "Set",
+     "time": "17:24"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:56"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2000-06-21",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:16"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:12"
+    },
+    {
+     "phen": "Set",
+     "time": "19:24"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:09"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2000-09-22",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:25"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:57"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:03"
+    },
+    {
+     "phen": "Set",
+     "time": "17:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:40"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2000-12-21",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:07"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "15:11"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:49"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-03-20",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:41"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:14"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:18"
+    },
+    {
+     "phen": "Set",
+     "time": "17:23"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:56"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-06-21",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:16"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:12"
+    },
+    {
+     "phen": "Set",
+     "time": "19:24"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:09"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-09-23",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:26"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:03"
+    },
+    {
+     "phen": "Set",
+     "time": "17:07"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:39"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-12-21",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:07"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "15:10"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:49"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2050-03-20",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:41"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:13"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:18"
+    },
+    {
+     "phen": "Set",
+     "time": "17:24"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:56"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2050-06-21",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:16"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:12"
+    },
+    {
+     "phen": "Set",
+     "time": "19:24"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:09"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2050-09-23",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:26"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:03"
+    },
+    {
+     "phen": "Set",
+     "time": "17:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:39"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2050-12-21",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:07"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "15:10"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:49"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-12-13",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:05"
+    },
+    {
+     "phen": "Set",
+     "time": "15:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:47"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-03-29",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:21"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:15"
+    },
+    {
+     "phen": "Set",
+     "time": "17:38"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:10"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2026-10-25",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:15"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:49"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "16:00"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:33"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2007-11-05",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:32"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:06"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "15:41"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:16"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2013-01-15",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:26"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:03"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:20"
+    },
+    {
+     "phen": "Set",
+     "time": "15:37"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:14"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2019-02-14",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:50"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:24"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:25"
+    },
+    {
+     "phen": "Set",
+     "time": "16:26"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:00"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2038-05-01",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:10"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:47"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:08"
+    },
+    {
+     "phen": "Set",
+     "time": "18:29"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:06"
+    }
+   ]
+  },
+  {
+   "id": "cheb:2044-08-10",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:16"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:16"
+    },
+    {
+     "phen": "Set",
+     "time": "18:37"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:14"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2000-03-20",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:29"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:02"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:07"
+    },
+    {
+     "phen": "Set",
+     "time": "18:14"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:47"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2000-06-21",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:55"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:43"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:02"
+    },
+    {
+     "phen": "Set",
+     "time": "20:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "21:09"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2000-09-22",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:13"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:46"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:53"
+    },
+    {
+     "phen": "Set",
+     "time": "17:58"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:31"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2000-12-21",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "07:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "08:03"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:58"
+    },
+    {
+     "phen": "Set",
+     "time": "15:53"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:34"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-03-20",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:30"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:03"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:07"
+    },
+    {
+     "phen": "Set",
+     "time": "18:13"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:46"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-06-21",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:55"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:43"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:02"
+    },
+    {
+     "phen": "Set",
+     "time": "20:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "21:09"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-09-23",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:14"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:48"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:52"
+    },
+    {
+     "phen": "Set",
+     "time": "17:56"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:29"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-12-21",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "07:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "08:03"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:58"
+    },
+    {
+     "phen": "Set",
+     "time": "15:53"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:33"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2050-03-20",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:29"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:02"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:07"
+    },
+    {
+     "phen": "Set",
+     "time": "18:13"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:47"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2050-06-21",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "02:55"
+    },
+    {
+     "phen": "Rise",
+     "time": "03:43"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:02"
+    },
+    {
+     "phen": "Set",
+     "time": "20:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "21:09"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2050-09-23",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:15"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:48"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:52"
+    },
+    {
+     "phen": "Set",
+     "time": "17:56"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:29"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2050-12-21",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "07:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "08:03"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:58"
+    },
+    {
+     "phen": "Set",
+     "time": "15:53"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:33"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-12-13",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "07:17"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:57"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:54"
+    },
+    {
+     "phen": "Set",
+     "time": "15:51"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:31"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-03-29",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:09"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:42"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:05"
+    },
+    {
+     "phen": "Set",
+     "time": "18:28"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "19:02"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2026-10-25",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:07"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:41"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:44"
+    },
+    {
+     "phen": "Set",
+     "time": "16:46"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:21"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2007-11-05",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:24"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:44"
+    },
+    {
+     "phen": "Set",
+     "time": "16:27"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:02"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2013-01-15",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "07:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:09"
+    },
+    {
+     "phen": "Set",
+     "time": "16:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "16:59"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2019-02-14",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:42"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:16"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:14"
+    },
+    {
+     "phen": "Set",
+     "time": "17:13"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:47"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2038-05-01",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:54"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:32"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:57"
+    },
+    {
+     "phen": "Set",
+     "time": "19:23"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:02"
+    }
+   ]
+  },
+  {
+   "id": "greenwich:2044-08-10",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:00"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "12:05"
+    },
+    {
+     "phen": "Set",
+     "time": "19:31"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "20:09"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2000-03-20",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:42"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:43"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "17:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:03"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2000-06-21",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously above the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Object continuously above the Twilight Limit",
+     "time": null
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:46"
+    },
+    {
+     "phen": "Lower Transit",
+     "time": "22:46"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2000-09-22",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:24"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:25"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:37"
+    },
+    {
+     "phen": "Set",
+     "time": "16:46"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:47"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2000-12-21",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously below the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "08:31"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "12:53"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-03-20",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:44"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:44"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "17:01"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:02"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-06-21",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously above the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Object continuously above the Twilight Limit",
+     "time": null
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:46"
+    },
+    {
+     "phen": "Lower Transit",
+     "time": "22:46"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-09-23",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:27"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:28"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:37"
+    },
+    {
+     "phen": "Set",
+     "time": "16:43"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:43"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-12-21",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously below the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "08:31"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "12:53"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2050-03-20",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:43"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:43"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "17:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:03"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2050-06-21",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously above the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Object continuously above the Twilight Limit",
+     "time": null
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:46"
+    },
+    {
+     "phen": "Lower Transit",
+     "time": "22:46"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2050-09-23",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:29"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:37"
+    },
+    {
+     "phen": "Set",
+     "time": "16:42"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:42"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2050-12-21",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously below the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "08:31"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "12:53"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-12-13",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously below the Horizon",
+     "time": null
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "08:21"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "12:55"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-03-29",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "03:00"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:03"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:49"
+    },
+    {
+     "phen": "Set",
+     "time": "17:37"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "18:41"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2026-10-25",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "05:31"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:38"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:28"
+    },
+    {
+     "phen": "Set",
+     "time": "14:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:24"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2007-11-05",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:12"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:28"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:28"
+    },
+    {
+     "phen": "Set",
+     "time": "13:26"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "14:42"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2013-01-15",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "07:57"
+    },
+    {
+     "phen": "Rise",
+     "time": "10:26"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "11:22"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "13:51"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2019-02-14",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:13"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:21"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "14:37"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:46"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2038-05-01",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously above the Twilight Limit",
+     "time": null
+    },
+    {
+     "phen": "Rise",
+     "time": "01:20"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:41"
+    },
+    {
+     "phen": "Set",
+     "time": "20:06"
+    }
+   ]
+  },
+  {
+   "id": "norway-tromso:2044-08-10",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Object continuously above the Twilight Limit",
+     "time": null
+    },
+    {
+     "phen": "Rise",
+     "time": "01:22"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:49"
+    },
+    {
+     "phen": "Set",
+     "time": "20:12"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2000-03-20",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:28"
+    },
+    {
+     "phen": "Set",
+     "time": "08:32"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:58"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:58"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:24"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2000-06-21",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:22"
+    },
+    {
+     "phen": "Set",
+     "time": "07:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "07:38"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "21:06"
+    },
+    {
+     "phen": "Rise",
+     "time": "21:36"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2000-09-22",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:13"
+    },
+    {
+     "phen": "Set",
+     "time": "08:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:43"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:42"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:08"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2000-12-21",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:18"
+    },
+    {
+     "phen": "Set",
+     "time": "09:42"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "10:13"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:24"
+    },
+    {
+     "phen": "Rise",
+     "time": "18:55"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-03-20",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:28"
+    },
+    {
+     "phen": "Set",
+     "time": "08:32"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:58"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:57"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:24"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-06-21",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:22"
+    },
+    {
+     "phen": "Set",
+     "time": "07:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "07:38"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "21:06"
+    },
+    {
+     "phen": "Rise",
+     "time": "21:36"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-09-23",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:13"
+    },
+    {
+     "phen": "Set",
+     "time": "08:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:43"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:41"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:07"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-12-21",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:18"
+    },
+    {
+     "phen": "Set",
+     "time": "09:42"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "10:13"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "18:55"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2050-03-20",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:28"
+    },
+    {
+     "phen": "Set",
+     "time": "08:32"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:58"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:58"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:24"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2050-06-21",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:22"
+    },
+    {
+     "phen": "Set",
+     "time": "07:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "07:38"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "21:06"
+    },
+    {
+     "phen": "Rise",
+     "time": "21:36"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2050-09-23",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:13"
+    },
+    {
+     "phen": "Set",
+     "time": "08:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:44"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:41"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:07"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2050-12-21",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:18"
+    },
+    {
+     "phen": "Set",
+     "time": "09:42"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "10:13"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:24"
+    },
+    {
+     "phen": "Rise",
+     "time": "18:55"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-12-13",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:14"
+    },
+    {
+     "phen": "Set",
+     "time": "09:37"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "10:08"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:21"
+    },
+    {
+     "phen": "Rise",
+     "time": "18:52"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-03-29",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:25"
+    },
+    {
+     "phen": "Set",
+     "time": "08:18"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:45"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "20:06"
+    },
+    {
+     "phen": "Rise",
+     "time": "20:32"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2026-10-25",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:04"
+    },
+    {
+     "phen": "Set",
+     "time": "08:47"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "09:15"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:53"
+    },
+    {
+     "phen": "Rise",
+     "time": "19:21"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2007-11-05",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:04"
+    },
+    {
+     "phen": "Set",
+     "time": "08:58"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "09:27"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:40"
+    },
+    {
+     "phen": "Rise",
+     "time": "19:09"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2013-01-15",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:30"
+    },
+    {
+     "phen": "Set",
+     "time": "09:44"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "10:14"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "18:46"
+    },
+    {
+     "phen": "Rise",
+     "time": "19:16"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2019-02-14",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:34"
+    },
+    {
+     "phen": "Set",
+     "time": "09:20"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "09:48"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "19:21"
+    },
+    {
+     "phen": "Rise",
+     "time": "19:49"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2038-05-01",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:17"
+    },
+    {
+     "phen": "Set",
+     "time": "07:33"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:01"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "20:34"
+    },
+    {
+     "phen": "Rise",
+     "time": "21:02"
+    }
+   ]
+  },
+  {
+   "id": "australia-melbourne:2044-08-10",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Upper Transit",
+     "time": "02:26"
+    },
+    {
+     "phen": "Set",
+     "time": "07:41"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "08:08"
+    },
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "20:42"
+    },
+    {
+     "phen": "Rise",
+     "time": "21:10"
+    }
+   ]
+  },
+  {
+   "id": "equator:2000-03-20",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2000-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:43"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:04"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:07"
+    },
+    {
+     "phen": "Set",
+     "time": "17:11"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:31"
+    }
+   ]
+  },
+  {
+   "id": "equator:2000-06-21",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2000-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:36"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "17:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:28"
+    }
+   ]
+  },
+  {
+   "id": "equator:2000-09-22",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2000-09-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:29"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:49"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:53"
+    },
+    {
+     "phen": "Set",
+     "time": "16:56"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:16"
+    }
+   ]
+  },
+  {
+   "id": "equator:2000-12-21",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2000-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:32"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "17:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:25"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-03-20",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:44"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:04"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:07"
+    },
+    {
+     "phen": "Set",
+     "time": "17:11"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:31"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-06-21",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:36"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "17:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:28"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-09-23",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:49"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "16:56"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:16"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-12-21",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:32"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "17:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:24"
+    }
+   ]
+  },
+  {
+   "id": "equator:2050-03-20",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2050-03-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:43"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:04"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:07"
+    },
+    {
+     "phen": "Set",
+     "time": "17:11"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:31"
+    }
+   ]
+  },
+  {
+   "id": "equator:2050-06-21",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2050-06-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:36"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "17:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:28"
+    }
+   ]
+  },
+  {
+   "id": "equator:2050-09-23",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2050-09-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:49"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:52"
+    },
+    {
+     "phen": "Set",
+     "time": "16:56"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:16"
+    }
+   ]
+  },
+  {
+   "id": "equator:2050-12-21",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2050-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:32"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "17:02"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:24"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-12-13",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:28"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "16:58"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:20"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-03-29",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-03-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:41"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:05"
+    },
+    {
+     "phen": "Set",
+     "time": "17:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:29"
+    }
+   ]
+  },
+  {
+   "id": "equator:2026-10-25",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2026-10-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:41"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:44"
+    },
+    {
+     "phen": "Set",
+     "time": "16:47"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:09"
+    }
+   ]
+  },
+  {
+   "id": "equator:2007-11-05",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2007-11-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:19"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:40"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:44"
+    },
+    {
+     "phen": "Set",
+     "time": "16:47"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:09"
+    }
+   ]
+  },
+  {
+   "id": "equator:2013-01-15",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2013-01-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:44"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:06"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "17:13"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:35"
+    }
+   ]
+  },
+  {
+   "id": "equator:2019-02-14",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2019-02-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:50"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:11"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:14"
+    },
+    {
+     "phen": "Set",
+     "time": "17:18"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:39"
+    }
+   ]
+  },
+  {
+   "id": "equator:2038-05-01",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2038-05-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:32"
+    },
+    {
+     "phen": "Rise",
+     "time": "04:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:57"
+    },
+    {
+     "phen": "Set",
+     "time": "17:01"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:22"
+    }
+   ]
+  },
+  {
+   "id": "equator:2044-08-10",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "date": "2044-08-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "04:40"
+    },
+    {
+     "phen": "Rise",
+     "time": "05:02"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:05"
+    },
+    {
+     "phen": "Set",
+     "time": "17:09"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "17:30"
+    }
+   ]
+  }
+ ]
+}

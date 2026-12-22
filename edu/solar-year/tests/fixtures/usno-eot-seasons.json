@@ -1,0 +1,3195 @@
+{
+ "schemaVersion": 1,
+ "id": "usno-eot-seasons",
+ "source": {
+  "name": "USNO seasons API (equinoxes and solstices, minute resolution) and JPL Horizons local apparent solar time (equation of time)",
+  "version": "usno 4.0.1; horizons 1.2",
+  "url": "https://aa.usno.navy.mil/api/seasons ; https://ssd.jpl.nasa.gov/api/horizons.api"
+ },
+ "recipe": "node scripts/fixtures/usno-eot-seasons.mjs",
+ "generatedAt": "2026-12-22T21:41:33.591Z",
+ "units": {
+  "instantUtcMs": "UTC epoch milliseconds",
+  "equationOfTimeMin": "minutes, positive when the sundial is ahead of mean time",
+  "lastApparentSolarTime": "HH MM SS.ffff at longitude 0, as returned"
+ },
+ "coordinateType": "eot: geodetic site at longitude 0, latitude 0 (E does not depend on the site)",
+ "datum": "not applicable to seasons; Horizons reference surface for eot",
+ "frames": "seasons: apparent solar ecliptic longitude of date 0, 90, 180, 270; eot: apparent solar time minus UT",
+ "correctionMode": "apparent; UT taken as UTC",
+ "thresholds": {
+  "season-target-longitude-deg": 0
+ },
+ "toleranceMinutes": 5,
+ "checksum": "eb914db0f0394755b6905ecb79acd044a35b4190176fb47c5354649f05473072",
+ "cases": [
+  {
+   "kind": "season",
+   "year": 2000,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "07:35"
+   },
+   "instantUtcMs": 953537700000
+  },
+  {
+   "kind": "season",
+   "year": 2000,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "01:48"
+   },
+   "instantUtcMs": 961552080000
+  },
+  {
+   "kind": "season",
+   "year": 2000,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "17:28"
+   },
+   "instantUtcMs": 969643680000
+  },
+  {
+   "kind": "season",
+   "year": 2000,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "13:37"
+   },
+   "instantUtcMs": 977405820000
+  },
+  {
+   "kind": "season",
+   "year": 2001,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "13:31"
+   },
+   "instantUtcMs": 985095060000
+  },
+  {
+   "kind": "season",
+   "year": 2001,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "07:38"
+   },
+   "instantUtcMs": 993109080000
+  },
+  {
+   "kind": "season",
+   "year": 2001,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "23:04"
+   },
+   "instantUtcMs": 1001199840000
+  },
+  {
+   "kind": "season",
+   "year": 2001,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "19:22"
+   },
+   "instantUtcMs": 1008962520000
+  },
+  {
+   "kind": "season",
+   "year": 2002,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "19:16"
+   },
+   "instantUtcMs": 1016651760000
+  },
+  {
+   "kind": "season",
+   "year": 2002,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "13:24"
+   },
+   "instantUtcMs": 1024665840000
+  },
+  {
+   "kind": "season",
+   "year": 2002,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "04:55"
+   },
+   "instantUtcMs": 1032756900000
+  },
+  {
+   "kind": "season",
+   "year": 2002,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "01:14"
+   },
+   "instantUtcMs": 1040519640000
+  },
+  {
+   "kind": "season",
+   "year": 2003,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 21,
+    "time": "01:00"
+   },
+   "instantUtcMs": 1048208400000
+  },
+  {
+   "kind": "season",
+   "year": 2003,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "19:10"
+   },
+   "instantUtcMs": 1056222600000
+  },
+  {
+   "kind": "season",
+   "year": 2003,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "10:47"
+   },
+   "instantUtcMs": 1064314020000
+  },
+  {
+   "kind": "season",
+   "year": 2003,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "07:04"
+   },
+   "instantUtcMs": 1072076640000
+  },
+  {
+   "kind": "season",
+   "year": 2004,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "06:49"
+   },
+   "instantUtcMs": 1079765340000
+  },
+  {
+   "kind": "season",
+   "year": 2004,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "00:57"
+   },
+   "instantUtcMs": 1087779420000
+  },
+  {
+   "kind": "season",
+   "year": 2004,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "16:30"
+   },
+   "instantUtcMs": 1095870600000
+  },
+  {
+   "kind": "season",
+   "year": 2004,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "12:42"
+   },
+   "instantUtcMs": 1103632920000
+  },
+  {
+   "kind": "season",
+   "year": 2005,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "12:33"
+   },
+   "instantUtcMs": 1111321980000
+  },
+  {
+   "kind": "season",
+   "year": 2005,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "06:46"
+   },
+   "instantUtcMs": 1119336360000
+  },
+  {
+   "kind": "season",
+   "year": 2005,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "22:23"
+   },
+   "instantUtcMs": 1127427780000
+  },
+  {
+   "kind": "season",
+   "year": 2005,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "18:35"
+   },
+   "instantUtcMs": 1135190100000
+  },
+  {
+   "kind": "season",
+   "year": 2006,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "18:26"
+   },
+   "instantUtcMs": 1142879160000
+  },
+  {
+   "kind": "season",
+   "year": 2006,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "12:26"
+   },
+   "instantUtcMs": 1150892760000
+  },
+  {
+   "kind": "season",
+   "year": 2006,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "04:03"
+   },
+   "instantUtcMs": 1158984180000
+  },
+  {
+   "kind": "season",
+   "year": 2006,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "00:22"
+   },
+   "instantUtcMs": 1166746920000
+  },
+  {
+   "kind": "season",
+   "year": 2007,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 21,
+    "time": "00:07"
+   },
+   "instantUtcMs": 1174435620000
+  },
+  {
+   "kind": "season",
+   "year": 2007,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "18:06"
+   },
+   "instantUtcMs": 1182449160000
+  },
+  {
+   "kind": "season",
+   "year": 2007,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "09:51"
+   },
+   "instantUtcMs": 1190541060000
+  },
+  {
+   "kind": "season",
+   "year": 2007,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "06:08"
+   },
+   "instantUtcMs": 1198303680000
+  },
+  {
+   "kind": "season",
+   "year": 2008,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "05:48"
+   },
+   "instantUtcMs": 1205992080000
+  },
+  {
+   "kind": "season",
+   "year": 2008,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "23:59"
+   },
+   "instantUtcMs": 1214006340000
+  },
+  {
+   "kind": "season",
+   "year": 2008,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "15:44"
+   },
+   "instantUtcMs": 1222098240000
+  },
+  {
+   "kind": "season",
+   "year": 2008,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "12:04"
+   },
+   "instantUtcMs": 1229861040000
+  },
+  {
+   "kind": "season",
+   "year": 2009,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "11:44"
+   },
+   "instantUtcMs": 1237549440000
+  },
+  {
+   "kind": "season",
+   "year": 2009,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "05:45"
+   },
+   "instantUtcMs": 1245563100000
+  },
+  {
+   "kind": "season",
+   "year": 2009,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "21:19"
+   },
+   "instantUtcMs": 1253654340000
+  },
+  {
+   "kind": "season",
+   "year": 2009,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "17:47"
+   },
+   "instantUtcMs": 1261417620000
+  },
+  {
+   "kind": "season",
+   "year": 2010,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "17:32"
+   },
+   "instantUtcMs": 1269106320000
+  },
+  {
+   "kind": "season",
+   "year": 2010,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "11:28"
+   },
+   "instantUtcMs": 1277119680000
+  },
+  {
+   "kind": "season",
+   "year": 2010,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "03:09"
+   },
+   "instantUtcMs": 1285211340000
+  },
+  {
+   "kind": "season",
+   "year": 2010,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "23:38"
+   },
+   "instantUtcMs": 1292974680000
+  },
+  {
+   "kind": "season",
+   "year": 2011,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "23:21"
+   },
+   "instantUtcMs": 1300663260000
+  },
+  {
+   "kind": "season",
+   "year": 2011,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "17:16"
+   },
+   "instantUtcMs": 1308676560000
+  },
+  {
+   "kind": "season",
+   "year": 2011,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "09:05"
+   },
+   "instantUtcMs": 1316768700000
+  },
+  {
+   "kind": "season",
+   "year": 2011,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "05:30"
+   },
+   "instantUtcMs": 1324531800000
+  },
+  {
+   "kind": "season",
+   "year": 2012,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "05:14"
+   },
+   "instantUtcMs": 1332220440000
+  },
+  {
+   "kind": "season",
+   "year": 2012,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "23:09"
+   },
+   "instantUtcMs": 1340233740000
+  },
+  {
+   "kind": "season",
+   "year": 2012,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "14:49"
+   },
+   "instantUtcMs": 1348325340000
+  },
+  {
+   "kind": "season",
+   "year": 2012,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "11:12"
+   },
+   "instantUtcMs": 1356088320000
+  },
+  {
+   "kind": "season",
+   "year": 2013,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "11:02"
+   },
+   "instantUtcMs": 1363777320000
+  },
+  {
+   "kind": "season",
+   "year": 2013,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "05:04"
+   },
+   "instantUtcMs": 1371791040000
+  },
+  {
+   "kind": "season",
+   "year": 2013,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "20:44"
+   },
+   "instantUtcMs": 1379882640000
+  },
+  {
+   "kind": "season",
+   "year": 2013,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "17:11"
+   },
+   "instantUtcMs": 1387645860000
+  },
+  {
+   "kind": "season",
+   "year": 2014,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "16:57"
+   },
+   "instantUtcMs": 1395334620000
+  },
+  {
+   "kind": "season",
+   "year": 2014,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "10:51"
+   },
+   "instantUtcMs": 1403347860000
+  },
+  {
+   "kind": "season",
+   "year": 2014,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "02:29"
+   },
+   "instantUtcMs": 1411439340000
+  },
+  {
+   "kind": "season",
+   "year": 2014,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "23:03"
+   },
+   "instantUtcMs": 1419202980000
+  },
+  {
+   "kind": "season",
+   "year": 2015,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "22:45"
+   },
+   "instantUtcMs": 1426891500000
+  },
+  {
+   "kind": "season",
+   "year": 2015,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "16:38"
+   },
+   "instantUtcMs": 1434904680000
+  },
+  {
+   "kind": "season",
+   "year": 2015,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "08:20"
+   },
+   "instantUtcMs": 1442996400000
+  },
+  {
+   "kind": "season",
+   "year": 2015,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "04:48"
+   },
+   "instantUtcMs": 1450759680000
+  },
+  {
+   "kind": "season",
+   "year": 2016,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "04:30"
+   },
+   "instantUtcMs": 1458448200000
+  },
+  {
+   "kind": "season",
+   "year": 2016,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "22:34"
+   },
+   "instantUtcMs": 1466462040000
+  },
+  {
+   "kind": "season",
+   "year": 2016,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "14:21"
+   },
+   "instantUtcMs": 1474554060000
+  },
+  {
+   "kind": "season",
+   "year": 2016,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "10:44"
+   },
+   "instantUtcMs": 1482317040000
+  },
+  {
+   "kind": "season",
+   "year": 2017,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "10:29"
+   },
+   "instantUtcMs": 1490005740000
+  },
+  {
+   "kind": "season",
+   "year": 2017,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "04:24"
+   },
+   "instantUtcMs": 1498019040000
+  },
+  {
+   "kind": "season",
+   "year": 2017,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "20:02"
+   },
+   "instantUtcMs": 1506110520000
+  },
+  {
+   "kind": "season",
+   "year": 2017,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "16:28"
+   },
+   "instantUtcMs": 1513873680000
+  },
+  {
+   "kind": "season",
+   "year": 2018,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "16:15"
+   },
+   "instantUtcMs": 1521562500000
+  },
+  {
+   "kind": "season",
+   "year": 2018,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "10:07"
+   },
+   "instantUtcMs": 1529575620000
+  },
+  {
+   "kind": "season",
+   "year": 2018,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "01:54"
+   },
+   "instantUtcMs": 1537667640000
+  },
+  {
+   "kind": "season",
+   "year": 2018,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "22:23"
+   },
+   "instantUtcMs": 1545430980000
+  },
+  {
+   "kind": "season",
+   "year": 2019,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "21:58"
+   },
+   "instantUtcMs": 1553119080000
+  },
+  {
+   "kind": "season",
+   "year": 2019,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "15:54"
+   },
+   "instantUtcMs": 1561132440000
+  },
+  {
+   "kind": "season",
+   "year": 2019,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "07:50"
+   },
+   "instantUtcMs": 1569225000000
+  },
+  {
+   "kind": "season",
+   "year": 2019,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "04:19"
+   },
+   "instantUtcMs": 1576988340000
+  },
+  {
+   "kind": "season",
+   "year": 2020,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "03:50"
+   },
+   "instantUtcMs": 1584676200000
+  },
+  {
+   "kind": "season",
+   "year": 2020,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "21:44"
+   },
+   "instantUtcMs": 1592689440000
+  },
+  {
+   "kind": "season",
+   "year": 2020,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "13:31"
+   },
+   "instantUtcMs": 1600781460000
+  },
+  {
+   "kind": "season",
+   "year": 2020,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "10:02"
+   },
+   "instantUtcMs": 1608544920000
+  },
+  {
+   "kind": "season",
+   "year": 2021,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "09:37"
+   },
+   "instantUtcMs": 1616233020000
+  },
+  {
+   "kind": "season",
+   "year": 2021,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "03:32"
+   },
+   "instantUtcMs": 1624246320000
+  },
+  {
+   "kind": "season",
+   "year": 2021,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "19:21"
+   },
+   "instantUtcMs": 1632338460000
+  },
+  {
+   "kind": "season",
+   "year": 2021,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "15:59"
+   },
+   "instantUtcMs": 1640102340000
+  },
+  {
+   "kind": "season",
+   "year": 2022,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "15:33"
+   },
+   "instantUtcMs": 1647790380000
+  },
+  {
+   "kind": "season",
+   "year": 2022,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "09:14"
+   },
+   "instantUtcMs": 1655802840000
+  },
+  {
+   "kind": "season",
+   "year": 2022,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "01:04"
+   },
+   "instantUtcMs": 1663895040000
+  },
+  {
+   "kind": "season",
+   "year": 2022,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "21:48"
+   },
+   "instantUtcMs": 1671659280000
+  },
+  {
+   "kind": "season",
+   "year": 2023,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "21:24"
+   },
+   "instantUtcMs": 1679347440000
+  },
+  {
+   "kind": "season",
+   "year": 2023,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "14:58"
+   },
+   "instantUtcMs": 1687359480000
+  },
+  {
+   "kind": "season",
+   "year": 2023,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "06:50"
+   },
+   "instantUtcMs": 1695451800000
+  },
+  {
+   "kind": "season",
+   "year": 2023,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "03:27"
+   },
+   "instantUtcMs": 1703215620000
+  },
+  {
+   "kind": "season",
+   "year": 2024,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "03:06"
+   },
+   "instantUtcMs": 1710903960000
+  },
+  {
+   "kind": "season",
+   "year": 2024,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "20:51"
+   },
+   "instantUtcMs": 1718916660000
+  },
+  {
+   "kind": "season",
+   "year": 2024,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "12:44"
+   },
+   "instantUtcMs": 1727009040000
+  },
+  {
+   "kind": "season",
+   "year": 2024,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "09:20"
+   },
+   "instantUtcMs": 1734772800000
+  },
+  {
+   "kind": "season",
+   "year": 2025,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "09:01"
+   },
+   "instantUtcMs": 1742461260000
+  },
+  {
+   "kind": "season",
+   "year": 2025,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "02:42"
+   },
+   "instantUtcMs": 1750473720000
+  },
+  {
+   "kind": "season",
+   "year": 2025,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "18:19"
+   },
+   "instantUtcMs": 1758565140000
+  },
+  {
+   "kind": "season",
+   "year": 2025,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "15:03"
+   },
+   "instantUtcMs": 1766329380000
+  },
+  {
+   "kind": "season",
+   "year": 2026,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "14:46"
+   },
+   "instantUtcMs": 1774017960000
+  },
+  {
+   "kind": "season",
+   "year": 2026,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "08:24"
+   },
+   "instantUtcMs": 1782030240000
+  },
+  {
+   "kind": "season",
+   "year": 2026,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "00:05"
+   },
+   "instantUtcMs": 1790121900000
+  },
+  {
+   "kind": "season",
+   "year": 2026,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "20:50"
+   },
+   "instantUtcMs": 1797886200000
+  },
+  {
+   "kind": "season",
+   "year": 2027,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "20:25"
+   },
+   "instantUtcMs": 1805574300000
+  },
+  {
+   "kind": "season",
+   "year": 2027,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "14:11"
+   },
+   "instantUtcMs": 1813587060000
+  },
+  {
+   "kind": "season",
+   "year": 2027,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "06:02"
+   },
+   "instantUtcMs": 1821679320000
+  },
+  {
+   "kind": "season",
+   "year": 2027,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "02:42"
+   },
+   "instantUtcMs": 1829443320000
+  },
+  {
+   "kind": "season",
+   "year": 2028,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "02:17"
+   },
+   "instantUtcMs": 1837131420000
+  },
+  {
+   "kind": "season",
+   "year": 2028,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "20:02"
+   },
+   "instantUtcMs": 1845144120000
+  },
+  {
+   "kind": "season",
+   "year": 2028,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "11:45"
+   },
+   "instantUtcMs": 1853235900000
+  },
+  {
+   "kind": "season",
+   "year": 2028,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "08:19"
+   },
+   "instantUtcMs": 1860999540000
+  },
+  {
+   "kind": "season",
+   "year": 2029,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "08:02"
+   },
+   "instantUtcMs": 1868688120000
+  },
+  {
+   "kind": "season",
+   "year": 2029,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "01:48"
+   },
+   "instantUtcMs": 1876700880000
+  },
+  {
+   "kind": "season",
+   "year": 2029,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "17:38"
+   },
+   "instantUtcMs": 1884793080000
+  },
+  {
+   "kind": "season",
+   "year": 2029,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "14:14"
+   },
+   "instantUtcMs": 1892556840000
+  },
+  {
+   "kind": "season",
+   "year": 2030,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "13:52"
+   },
+   "instantUtcMs": 1900245120000
+  },
+  {
+   "kind": "season",
+   "year": 2030,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "07:31"
+   },
+   "instantUtcMs": 1908257460000
+  },
+  {
+   "kind": "season",
+   "year": 2030,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "23:27"
+   },
+   "instantUtcMs": 1916350020000
+  },
+  {
+   "kind": "season",
+   "year": 2030,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "20:09"
+   },
+   "instantUtcMs": 1924114140000
+  },
+  {
+   "kind": "season",
+   "year": 2031,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "19:41"
+   },
+   "instantUtcMs": 1931802060000
+  },
+  {
+   "kind": "season",
+   "year": 2031,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "13:17"
+   },
+   "instantUtcMs": 1939814220000
+  },
+  {
+   "kind": "season",
+   "year": 2031,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "05:15"
+   },
+   "instantUtcMs": 1947906900000
+  },
+  {
+   "kind": "season",
+   "year": 2031,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "01:55"
+   },
+   "instantUtcMs": 1955670900000
+  },
+  {
+   "kind": "season",
+   "year": 2032,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "01:22"
+   },
+   "instantUtcMs": 1963358520000
+  },
+  {
+   "kind": "season",
+   "year": 2032,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "19:09"
+   },
+   "instantUtcMs": 1971371340000
+  },
+  {
+   "kind": "season",
+   "year": 2032,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "11:11"
+   },
+   "instantUtcMs": 1979464260000
+  },
+  {
+   "kind": "season",
+   "year": 2032,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "07:56"
+   },
+   "instantUtcMs": 1987228560000
+  },
+  {
+   "kind": "season",
+   "year": 2033,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "07:22"
+   },
+   "instantUtcMs": 1994916120000
+  },
+  {
+   "kind": "season",
+   "year": 2033,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "01:01"
+   },
+   "instantUtcMs": 2002928460000
+  },
+  {
+   "kind": "season",
+   "year": 2033,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "16:51"
+   },
+   "instantUtcMs": 2011020660000
+  },
+  {
+   "kind": "season",
+   "year": 2033,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "13:46"
+   },
+   "instantUtcMs": 2018785560000
+  },
+  {
+   "kind": "season",
+   "year": 2034,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "13:17"
+   },
+   "instantUtcMs": 2026473420000
+  },
+  {
+   "kind": "season",
+   "year": 2034,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "06:44"
+   },
+   "instantUtcMs": 2034485040000
+  },
+  {
+   "kind": "season",
+   "year": 2034,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "22:39"
+   },
+   "instantUtcMs": 2042577540000
+  },
+  {
+   "kind": "season",
+   "year": 2034,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "19:34"
+   },
+   "instantUtcMs": 2050342440000
+  },
+  {
+   "kind": "season",
+   "year": 2035,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "19:02"
+   },
+   "instantUtcMs": 2058030120000
+  },
+  {
+   "kind": "season",
+   "year": 2035,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "12:33"
+   },
+   "instantUtcMs": 2066041980000
+  },
+  {
+   "kind": "season",
+   "year": 2035,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "04:39"
+   },
+   "instantUtcMs": 2074135140000
+  },
+  {
+   "kind": "season",
+   "year": 2035,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "01:31"
+   },
+   "instantUtcMs": 2081899860000
+  },
+  {
+   "kind": "season",
+   "year": 2036,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "01:03"
+   },
+   "instantUtcMs": 2089587780000
+  },
+  {
+   "kind": "season",
+   "year": 2036,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "18:32"
+   },
+   "instantUtcMs": 2097599520000
+  },
+  {
+   "kind": "season",
+   "year": 2036,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "10:23"
+   },
+   "instantUtcMs": 2105691780000
+  },
+  {
+   "kind": "season",
+   "year": 2036,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "07:13"
+   },
+   "instantUtcMs": 2113456380000
+  },
+  {
+   "kind": "season",
+   "year": 2037,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "06:50"
+   },
+   "instantUtcMs": 2121144600000
+  },
+  {
+   "kind": "season",
+   "year": 2037,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "00:22"
+   },
+   "instantUtcMs": 2129156520000
+  },
+  {
+   "kind": "season",
+   "year": 2037,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "16:13"
+   },
+   "instantUtcMs": 2137248780000
+  },
+  {
+   "kind": "season",
+   "year": 2037,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "13:07"
+   },
+   "instantUtcMs": 2145013620000
+  },
+  {
+   "kind": "season",
+   "year": 2038,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "12:40"
+   },
+   "instantUtcMs": 2152701600000
+  },
+  {
+   "kind": "season",
+   "year": 2038,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "06:09"
+   },
+   "instantUtcMs": 2160713340000
+  },
+  {
+   "kind": "season",
+   "year": 2038,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "22:02"
+   },
+   "instantUtcMs": 2168805720000
+  },
+  {
+   "kind": "season",
+   "year": 2038,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "19:02"
+   },
+   "instantUtcMs": 2176570920000
+  },
+  {
+   "kind": "season",
+   "year": 2039,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "18:32"
+   },
+   "instantUtcMs": 2184258720000
+  },
+  {
+   "kind": "season",
+   "year": 2039,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "11:57"
+   },
+   "instantUtcMs": 2192270220000
+  },
+  {
+   "kind": "season",
+   "year": 2039,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "03:49"
+   },
+   "instantUtcMs": 2200362540000
+  },
+  {
+   "kind": "season",
+   "year": 2039,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "00:40"
+   },
+   "instantUtcMs": 2208127200000
+  },
+  {
+   "kind": "season",
+   "year": 2040,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "00:11"
+   },
+   "instantUtcMs": 2215815060000
+  },
+  {
+   "kind": "season",
+   "year": 2040,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "17:46"
+   },
+   "instantUtcMs": 2223827160000
+  },
+  {
+   "kind": "season",
+   "year": 2040,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "09:45"
+   },
+   "instantUtcMs": 2231919900000
+  },
+  {
+   "kind": "season",
+   "year": 2040,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "06:33"
+   },
+   "instantUtcMs": 2239684380000
+  },
+  {
+   "kind": "season",
+   "year": 2041,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "06:07"
+   },
+   "instantUtcMs": 2247372420000
+  },
+  {
+   "kind": "season",
+   "year": 2041,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "23:36"
+   },
+   "instantUtcMs": 2255384160000
+  },
+  {
+   "kind": "season",
+   "year": 2041,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "15:26"
+   },
+   "instantUtcMs": 2263476360000
+  },
+  {
+   "kind": "season",
+   "year": 2041,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "12:18"
+   },
+   "instantUtcMs": 2271241080000
+  },
+  {
+   "kind": "season",
+   "year": 2042,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "11:53"
+   },
+   "instantUtcMs": 2278929180000
+  },
+  {
+   "kind": "season",
+   "year": 2042,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "05:16"
+   },
+   "instantUtcMs": 2286940560000
+  },
+  {
+   "kind": "season",
+   "year": 2042,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "21:11"
+   },
+   "instantUtcMs": 2295033060000
+  },
+  {
+   "kind": "season",
+   "year": 2042,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "18:04"
+   },
+   "instantUtcMs": 2302797840000
+  },
+  {
+   "kind": "season",
+   "year": 2043,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "17:27"
+   },
+   "instantUtcMs": 2310485220000
+  },
+  {
+   "kind": "season",
+   "year": 2043,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "10:58"
+   },
+   "instantUtcMs": 2318497080000
+  },
+  {
+   "kind": "season",
+   "year": 2043,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "03:07"
+   },
+   "instantUtcMs": 2326590420000
+  },
+  {
+   "kind": "season",
+   "year": 2043,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 22,
+    "time": "00:01"
+   },
+   "instantUtcMs": 2334355260000
+  },
+  {
+   "kind": "season",
+   "year": 2044,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 19,
+    "time": "23:20"
+   },
+   "instantUtcMs": 2342042400000
+  },
+  {
+   "kind": "season",
+   "year": 2044,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "16:51"
+   },
+   "instantUtcMs": 2350054260000
+  },
+  {
+   "kind": "season",
+   "year": 2044,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "08:48"
+   },
+   "instantUtcMs": 2358146880000
+  },
+  {
+   "kind": "season",
+   "year": 2044,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "05:43"
+   },
+   "instantUtcMs": 2365911780000
+  },
+  {
+   "kind": "season",
+   "year": 2045,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "05:07"
+   },
+   "instantUtcMs": 2373599220000
+  },
+  {
+   "kind": "season",
+   "year": 2045,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "22:34"
+   },
+   "instantUtcMs": 2381610840000
+  },
+  {
+   "kind": "season",
+   "year": 2045,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "14:33"
+   },
+   "instantUtcMs": 2389703580000
+  },
+  {
+   "kind": "season",
+   "year": 2045,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "11:35"
+   },
+   "instantUtcMs": 2397468900000
+  },
+  {
+   "kind": "season",
+   "year": 2046,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "10:58"
+   },
+   "instantUtcMs": 2405156280000
+  },
+  {
+   "kind": "season",
+   "year": 2046,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "04:14"
+   },
+   "instantUtcMs": 2413167240000
+  },
+  {
+   "kind": "season",
+   "year": 2046,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "20:21"
+   },
+   "instantUtcMs": 2421260460000
+  },
+  {
+   "kind": "season",
+   "year": 2046,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "17:28"
+   },
+   "instantUtcMs": 2429026080000
+  },
+  {
+   "kind": "season",
+   "year": 2047,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "16:52"
+   },
+   "instantUtcMs": 2436713520000
+  },
+  {
+   "kind": "season",
+   "year": 2047,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "10:03"
+   },
+   "instantUtcMs": 2444724180000
+  },
+  {
+   "kind": "season",
+   "year": 2047,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 23,
+    "time": "02:08"
+   },
+   "instantUtcMs": 2452817280000
+  },
+  {
+   "kind": "season",
+   "year": 2047,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "23:07"
+   },
+   "instantUtcMs": 2460582420000
+  },
+  {
+   "kind": "season",
+   "year": 2048,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 19,
+    "time": "22:34"
+   },
+   "instantUtcMs": 2468270040000
+  },
+  {
+   "kind": "season",
+   "year": 2048,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "15:54"
+   },
+   "instantUtcMs": 2476281240000
+  },
+  {
+   "kind": "season",
+   "year": 2048,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "08:00"
+   },
+   "instantUtcMs": 2484374400000
+  },
+  {
+   "kind": "season",
+   "year": 2048,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "05:02"
+   },
+   "instantUtcMs": 2492139720000
+  },
+  {
+   "kind": "season",
+   "year": 2049,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "04:28"
+   },
+   "instantUtcMs": 2499827280000
+  },
+  {
+   "kind": "season",
+   "year": 2049,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 20,
+    "time": "21:47"
+   },
+   "instantUtcMs": 2507838420000
+  },
+  {
+   "kind": "season",
+   "year": 2049,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "13:42"
+   },
+   "instantUtcMs": 2515930920000
+  },
+  {
+   "kind": "season",
+   "year": 2049,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "10:52"
+   },
+   "instantUtcMs": 2523696720000
+  },
+  {
+   "kind": "season",
+   "year": 2050,
+   "event": "march-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 3,
+    "day": 20,
+    "time": "10:19"
+   },
+   "instantUtcMs": 2531384340000
+  },
+  {
+   "kind": "season",
+   "year": 2050,
+   "event": "june-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 6,
+    "day": 21,
+    "time": "03:33"
+   },
+   "instantUtcMs": 2539395180000
+  },
+  {
+   "kind": "season",
+   "year": 2050,
+   "event": "september-equinox",
+   "reference": {
+    "phenom": "Equinox",
+    "month": 9,
+    "day": 22,
+    "time": "19:28"
+   },
+   "instantUtcMs": 2547487680000
+  },
+  {
+   "kind": "season",
+   "year": 2050,
+   "event": "december-solstice",
+   "reference": {
+    "phenom": "Solstice",
+    "month": 12,
+    "day": 21,
+    "time": "16:38"
+   },
+   "instantUtcMs": 2555253480000
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 946900800000,
+   "lastApparentSolarTime": "11 55 46.8330",
+   "equationOfTimeMin": -4.219449999999938
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 948196800000,
+   "lastApparentSolarTime": "11 49 45.9448",
+   "equationOfTimeMin": -10.234253333333356
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 949579200000,
+   "lastApparentSolarTime": "11 46 14.8419",
+   "equationOfTimeMin": -13.752635000000026
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 950875200000,
+   "lastApparentSolarTime": "11 46 01.4673",
+   "equationOfTimeMin": -13.975544999999983
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 952084800000,
+   "lastApparentSolarTime": "11 48 08.7069",
+   "equationOfTimeMin": -11.85488499999991
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 953380800000,
+   "lastApparentSolarTime": "11 52 02.0236",
+   "equationOfTimeMin": -7.966273333333049
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 954763200000,
+   "lastApparentSolarTime": "11 56 49.5754",
+   "equationOfTimeMin": -3.1737433333334764
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 956059200000,
+   "lastApparentSolarTime": "12 00 44.7119",
+   "equationOfTimeMin": 0.7451983333331214
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 957355200000,
+   "lastApparentSolarTime": "12 03 10.8374",
+   "equationOfTimeMin": 3.1806233333335854
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 958651200000,
+   "lastApparentSolarTime": "12 03 35.3612",
+   "equationOfTimeMin": 3.5893533333333494
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 960033600000,
+   "lastApparentSolarTime": "12 01 49.5163",
+   "equationOfTimeMin": 1.8252716666665947
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 961329600000,
+   "lastApparentSolarTime": "11 58 50.1570",
+   "equationOfTimeMin": -1.1640500000001452
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 962625600000,
+   "lastApparentSolarTime": "11 55 44.0019",
+   "equationOfTimeMin": -4.2666350000001785
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 963921600000,
+   "lastApparentSolarTime": "11 53 46.4996",
+   "equationOfTimeMin": -6.225006666666673
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 965304000000,
+   "lastApparentSolarTime": "11 53 52.2878",
+   "equationOfTimeMin": -6.128536666666804
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 966600000000,
+   "lastApparentSolarTime": "11 56 15.8951",
+   "equationOfTimeMin": -3.735081666666531
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 967982400000,
+   "lastApparentSolarTime": "12 00 46.6970",
+   "equationOfTimeMin": 0.7782833333331496
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 969278400000,
+   "lastApparentSolarTime": "12 06 00.8790",
+   "equationOfTimeMin": 6.014650000000188
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 970574400000,
+   "lastApparentSolarTime": "12 11 05.5151",
+   "equationOfTimeMin": 11.091918333333268
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 971870400000,
+   "lastApparentSolarTime": "12 14 55.4909",
+   "equationOfTimeMin": 14.924848333333216
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 973252800000,
+   "lastApparentSolarTime": "12 16 25.9108",
+   "equationOfTimeMin": 16.43184666666656
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 974548800000,
+   "lastApparentSolarTime": "12 14 45.9357",
+   "equationOfTimeMin": 14.765595000000076
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 975844800000,
+   "lastApparentSolarTime": "12 10 03.2070",
+   "equationOfTimeMin": 10.053450000000055
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 977140800000,
+   "lastApparentSolarTime": "12 03 14.1379",
+   "equationOfTimeMin": 3.2356316666664497
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1357214400000,
+   "lastApparentSolarTime": "11 55 24.5914",
+   "equationOfTimeMin": -4.59014333333343
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1358510400000,
+   "lastApparentSolarTime": "11 49 30.7294",
+   "equationOfTimeMin": -10.487843333333444
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1359892800000,
+   "lastApparentSolarTime": "11 46 10.8707",
+   "equationOfTimeMin": -13.81882166666685
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1361188800000,
+   "lastApparentSolarTime": "11 46 06.6460",
+   "equationOfTimeMin": -13.889233333333237
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1362312000000,
+   "lastApparentSolarTime": "11 48 08.1096",
+   "equationOfTimeMin": -11.86483999999993
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1363608000000,
+   "lastApparentSolarTime": "11 52 00.1456",
+   "equationOfTimeMin": -7.997573333333321
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1364990400000,
+   "lastApparentSolarTime": "11 56 48.0409",
+   "equationOfTimeMin": -3.199318333333281
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1366286400000,
+   "lastApparentSolarTime": "12 00 42.8164",
+   "equationOfTimeMin": 0.7136066666667773
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1367582400000,
+   "lastApparentSolarTime": "12 03 10.4969",
+   "equationOfTimeMin": 3.1749483333334183
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1368878400000,
+   "lastApparentSolarTime": "12 03 35.0874",
+   "equationOfTimeMin": 3.5847900000001687
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1370260800000,
+   "lastApparentSolarTime": "12 01 50.9476",
+   "equationOfTimeMin": 1.8491266666669048
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1371556800000,
+   "lastApparentSolarTime": "11 58 50.6604",
+   "equationOfTimeMin": -1.1556600000000117
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1372852800000,
+   "lastApparentSolarTime": "11 55 45.0554",
+   "equationOfTimeMin": -4.249076666666554
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1374148800000,
+   "lastApparentSolarTime": "11 53 45.3494",
+   "equationOfTimeMin": -6.244176666666874
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1375531200000,
+   "lastApparentSolarTime": "11 53 50.8132",
+   "equationOfTimeMin": -6.15311333333338
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1376827200000,
+   "lastApparentSolarTime": "11 56 12.1081",
+   "equationOfTimeMin": -3.7981983333334313
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1378209600000,
+   "lastApparentSolarTime": "12 00 43.1574",
+   "equationOfTimeMin": 0.7192900000001146
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1379505600000,
+   "lastApparentSolarTime": "12 05 56.2402",
+   "equationOfTimeMin": 5.937336666666511
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1380801600000,
+   "lastApparentSolarTime": "12 11 02.4526",
+   "equationOfTimeMin": 11.040876666666577
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1382097600000,
+   "lastApparentSolarTime": "12 14 52.8413",
+   "equationOfTimeMin": 14.880688333333438
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1383480000000,
+   "lastApparentSolarTime": "12 16 26.2543",
+   "equationOfTimeMin": 16.4375716666666
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1384776000000,
+   "lastApparentSolarTime": "12 14 47.8324",
+   "equationOfTimeMin": 14.797206666666796
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1386072000000,
+   "lastApparentSolarTime": "12 10 08.0135",
+   "equationOfTimeMin": 10.133558333333497
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1387368000000,
+   "lastApparentSolarTime": "12 03 19.5024",
+   "equationOfTimeMin": 3.3250400000002855
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1767441600000,
+   "lastApparentSolarTime": "11 55 30.6233",
+   "equationOfTimeMin": -4.489611666666775
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1768737600000,
+   "lastApparentSolarTime": "11 49 36.3365",
+   "equationOfTimeMin": -10.39439166666682
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1770120000000,
+   "lastApparentSolarTime": "11 46 13.5300",
+   "equationOfTimeMin": -13.774499999999819
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1771416000000,
+   "lastApparentSolarTime": "11 46 07.8324",
+   "equationOfTimeMin": -13.869460000000089
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1772539200000,
+   "lastApparentSolarTime": "11 48 07.0770",
+   "equationOfTimeMin": -11.882049999999964
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1773835200000,
+   "lastApparentSolarTime": "11 51 58.7925",
+   "equationOfTimeMin": -8.020124999999894
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1775217600000,
+   "lastApparentSolarTime": "11 56 45.4294",
+   "equationOfTimeMin": -3.242843333333383
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1776513600000,
+   "lastApparentSolarTime": "12 00 41.0032",
+   "equationOfTimeMin": 0.6833866666667632
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1777809600000,
+   "lastApparentSolarTime": "12 03 08.6180",
+   "equationOfTimeMin": 3.1436333333331845
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1779105600000,
+   "lastApparentSolarTime": "12 03 34.5031",
+   "equationOfTimeMin": 3.5750516666668375
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1780488000000,
+   "lastApparentSolarTime": "12 01 50.4776",
+   "equationOfTimeMin": 1.8412933333334536
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1781784000000,
+   "lastApparentSolarTime": "11 58 50.3962",
+   "equationOfTimeMin": -1.16006333333317
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1783080000000,
+   "lastApparentSolarTime": "11 55 43.9899",
+   "equationOfTimeMin": -4.2668350000001
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1784376000000,
+   "lastApparentSolarTime": "11 53 43.2608",
+   "equationOfTimeMin": -6.27898666666681
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1785758400000,
+   "lastApparentSolarTime": "11 53 47.4459",
+   "equationOfTimeMin": -6.209235000000035
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1787054400000,
+   "lastApparentSolarTime": "11 56 07.4940",
+   "equationOfTimeMin": -3.87510000000006
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1788436800000,
+   "lastApparentSolarTime": "12 00 38.3339",
+   "equationOfTimeMin": 0.6388983333333442
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1789732800000,
+   "lastApparentSolarTime": "12 05 51.1095",
+   "equationOfTimeMin": 5.851824999999877
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1791028800000,
+   "lastApparentSolarTime": "12 10 58.7714",
+   "equationOfTimeMin": 10.979523333333532
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1792324800000,
+   "lastApparentSolarTime": "12 14 50.2150",
+   "equationOfTimeMin": 14.836916666666724
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1793707200000,
+   "lastApparentSolarTime": "12 16 26.7858",
+   "equationOfTimeMin": 16.44643000000002
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1795003200000,
+   "lastApparentSolarTime": "12 14 49.9210",
+   "equationOfTimeMin": 14.832016666666732
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1796299200000,
+   "lastApparentSolarTime": "12 10 13.2364",
+   "equationOfTimeMin": 10.22060666666647
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 1797595200000,
+   "lastApparentSolarTime": "12 03 24.8506",
+   "equationOfTimeMin": 3.4141766666667195
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2146132800000,
+   "lastApparentSolarTime": "11 55 30.3369",
+   "equationOfTimeMin": -4.494384999999852
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2147428800000,
+   "lastApparentSolarTime": "11 49 36.2555",
+   "equationOfTimeMin": -10.395741666666822
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2148811200000,
+   "lastApparentSolarTime": "11 46 14.4281",
+   "equationOfTimeMin": -13.759531666666476
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2150107200000,
+   "lastApparentSolarTime": "11 46 09.3136",
+   "equationOfTimeMin": -13.844773333333364
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2151230400000,
+   "lastApparentSolarTime": "11 48 08.9249",
+   "equationOfTimeMin": -11.851251666666514
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2152526400000,
+   "lastApparentSolarTime": "11 51 59.9892",
+   "equationOfTimeMin": -8.000179999999943
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2153908800000,
+   "lastApparentSolarTime": "11 56 46.2140",
+   "equationOfTimeMin": -3.2297666666667624
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2155204800000,
+   "lastApparentSolarTime": "12 00 40.8421",
+   "equationOfTimeMin": 0.6807016666667209
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2156500800000,
+   "lastApparentSolarTime": "12 03 07.2021",
+   "equationOfTimeMin": 3.1200349999998878
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2157796800000,
+   "lastApparentSolarTime": "12 03 32.1165",
+   "equationOfTimeMin": 3.5352749999998423
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2159179200000,
+   "lastApparentSolarTime": "12 01 46.7025",
+   "equationOfTimeMin": 1.7783750000000964
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2160475200000,
+   "lastApparentSolarTime": "11 58 47.0665",
+   "equationOfTimeMin": -1.2155583333333198
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2161771200000,
+   "lastApparentSolarTime": "11 55 40.1236",
+   "equationOfTimeMin": -4.331273333333456
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2163067200000,
+   "lastApparentSolarTime": "11 53 41.1883",
+   "equationOfTimeMin": -6.31352833333338
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2164449600000,
+   "lastApparentSolarTime": "11 53 45.4666",
+   "equationOfTimeMin": -6.242223333333499
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2165745600000,
+   "lastApparentSolarTime": "11 56 07.9044",
+   "equationOfTimeMin": -3.86825999999985
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2167128000000,
+   "lastApparentSolarTime": "12 00 38.3386",
+   "equationOfTimeMin": 0.638976666666764
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2168424000000,
+   "lastApparentSolarTime": "12 05 53.0853",
+   "equationOfTimeMin": 5.8847549999998705
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2169720000000,
+   "lastApparentSolarTime": "12 10 59.4440",
+   "equationOfTimeMin": 10.990733333333367
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2171016000000,
+   "lastApparentSolarTime": "12 14 52.1827",
+   "equationOfTimeMin": 14.869711666666632
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2172398400000,
+   "lastApparentSolarTime": "12 16 26.6626",
+   "equationOfTimeMin": 16.44437666666647
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2173694400000,
+   "lastApparentSolarTime": "12 14 50.9356",
+   "equationOfTimeMin": 14.84892666666667
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2174990400000,
+   "lastApparentSolarTime": "12 10 12.1113",
+   "equationOfTimeMin": 10.201855000000108
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2176286400000,
+   "lastApparentSolarTime": "12 03 25.5379",
+   "equationOfTimeMin": 3.4256316666667885
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2493288000000,
+   "lastApparentSolarTime": "11 55 22.4361",
+   "equationOfTimeMin": -4.626064999999926
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2494584000000,
+   "lastApparentSolarTime": "11 49 31.4407",
+   "equationOfTimeMin": -10.475988333333532
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2495966400000,
+   "lastApparentSolarTime": "11 46 13.3747",
+   "equationOfTimeMin": -13.777088333333296
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2497262400000,
+   "lastApparentSolarTime": "11 46 12.2341",
+   "equationOfTimeMin": -13.796098333333475
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2498385600000,
+   "lastApparentSolarTime": "11 48 13.9595",
+   "equationOfTimeMin": -11.767341666666482
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2499681600000,
+   "lastApparentSolarTime": "11 52 06.6683",
+   "equationOfTimeMin": -7.888861666666855
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2501064000000,
+   "lastApparentSolarTime": "11 56 52.3753",
+   "equationOfTimeMin": -3.127078333333202
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2502360000000,
+   "lastApparentSolarTime": "12 00 45.5221",
+   "equationOfTimeMin": 0.7587016666667523
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2503656000000,
+   "lastApparentSolarTime": "12 03 08.7624",
+   "equationOfTimeMin": 3.1460399999998856
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2504952000000,
+   "lastApparentSolarTime": "12 03 30.7673",
+   "equationOfTimeMin": 3.512788333333532
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2506334400000,
+   "lastApparentSolarTime": "12 01 42.1529",
+   "equationOfTimeMin": 1.7025483333333113
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2507630400000,
+   "lastApparentSolarTime": "11 58 41.6323",
+   "equationOfTimeMin": -1.306128333333163
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2508926400000,
+   "lastApparentSolarTime": "11 55 35.0304",
+   "equationOfTimeMin": -4.416159999999962
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2510222400000,
+   "lastApparentSolarTime": "11 53 38.6828",
+   "equationOfTimeMin": -6.355286666666871
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2511604800000,
+   "lastApparentSolarTime": "11 53 46.1003",
+   "equationOfTimeMin": -6.231661666666923
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2512900800000,
+   "lastApparentSolarTime": "11 56 11.7710",
+   "equationOfTimeMin": -3.8038166666665063
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2514283200000,
+   "lastApparentSolarTime": "12 00 44.3806",
+   "equationOfTimeMin": 0.739676666666611
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2515579200000,
+   "lastApparentSolarTime": "12 06 00.0226",
+   "equationOfTimeMin": 6.000376666666796
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2516875200000,
+   "lastApparentSolarTime": "12 11 05.5496",
+   "equationOfTimeMin": 11.092493333333096
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2518171200000,
+   "lastApparentSolarTime": "12 14 56.1498",
+   "equationOfTimeMin": 14.93583000000001
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2519553600000,
+   "lastApparentSolarTime": "12 16 26.8244",
+   "equationOfTimeMin": 16.447073333333293
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2520849600000,
+   "lastApparentSolarTime": "12 14 47.0972",
+   "equationOfTimeMin": 14.78495333333342
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2522145600000,
+   "lastApparentSolarTime": "12 10 04.7910",
+   "equationOfTimeMin": 10.079849999999908
+  },
+  {
+   "kind": "eot",
+   "instantUtcMs": 2523441600000,
+   "lastApparentSolarTime": "12 03 16.4805",
+   "equationOfTimeMin": 3.2746749999999736
+  }
+ ]
+}

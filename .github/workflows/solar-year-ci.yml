@@ -1,0 +1,41 @@
+# Checks the solar-year app on every pull request and push that touches it.
+# Later tasks add their own steps here: content check, size, axe, perf.
+name: Solar year CI
+
+on:
+  pull_request:
+    paths:
+      - "edu/solar-year/**"
+      - ".github/workflows/solar-year-ci.yml"
+  push:
+    branches: [master]
+    paths:
+      - "edu/solar-year/**"
+      - ".github/workflows/solar-year-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solar-year-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: edu/solar-year
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: edu/solar-year/.node-version
+          cache: npm
+          cache-dependency-path: edu/solar-year/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test

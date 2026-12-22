@@ -24,6 +24,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: edu/solar-year/.node-version
+          cache: npm
+          cache-dependency-path: edu/solar-year/package-lock.json
+      - name: Build solar-year
+        working-directory: edu/solar-year
+        env:
+          BASE_PATH: /playground/solar-year
+        run: |
+          npm ci
+          npm run build
       - name: Assemble site
         run: |
           mkdir _site
@@ -32,6 +44,8 @@ jobs:
             cp -r "$s" "_site/$s"
             links="$links<li><a href=\"$s/\">$s</a></li>"
           done
+          cp -r edu/solar-year/build _site/solar-year
+          links="$links<li><a href=\"solar-year/\">solar-year</a></li>"
           printf '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Playground</title><body style="font:18px/1.6 system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 1em"><h1>Playground</h1><ul>%s</ul></body></html>\n' "$links" > _site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -47,3 +61,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Smoke-test the published pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base="${PAGE_URL%/}"
+          for path in poker/ solar-year/ solar-year/calendar solar-year/light-time solar-year/world-lab solar-year/fieldwork; do
+            curl -fsS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null "$base/$path"
+            echo "ok $path"
+          done

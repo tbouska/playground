@@ -1,0 +1,5 @@
+{
+	"thresholds": { "rise-set": -0.8333, "center-geometric": 0, "civil": -6, "nautical": -12, "astronomical": -18 },
+	"modelErrorDeg": 0.0025,
+	"modelErrorNote": "Guess: UT1=UTC 0.005 degrees plus the fixed 34 arcminute refraction and semidiameter spread. T-012 replaces it with the measured 99th percentile of the altitude residuals."
+}

@@ -1,0 +1,10 @@
+{
+	"id": "earth",
+	"profileId": "earth-2000-2050",
+	"datum": "wgs84",
+	"equatorialRadiusKm": 6378.137,
+	"flattening": 0.0033528106647474805,
+	"coverage": { "from": "2000-01-01T00:00:00Z", "to": "2051-01-01T00:00:00Z" },
+	"sunSemiDiameterArcmin": 16,
+	"refractionArcmin": 34
+}

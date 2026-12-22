@@ -1,0 +1,1138 @@
+{
+ "schemaVersion": 1,
+ "id": "usno-st-lucy",
+ "source": {
+  "name": "USNO Astronomical Applications API, rstt/oneday",
+  "version": "4.0.1",
+  "url": "https://aa.usno.navy.mil/api/rstt/oneday"
+ },
+ "recipe": "node scripts/fixtures/usno-st-lucy.mjs",
+ "generatedAt": "2026-12-22T21:59:05.058Z",
+ "units": {
+  "time": "HH:MM UTC, minute resolution, as returned",
+  "latitudeDeg": "degrees north",
+  "longitudeEastDeg": "degrees east"
+ },
+ "coordinateType": "geodetic latitude and east longitude as sent",
+ "datum": "WGS84 as sent; the service states no datum",
+ "frames": "topocentric observer on the surface, apparent Sun",
+ "correctionMode": "service standard: 34 arcminute refraction and upper limb for rise and set",
+ "thresholds": {
+  "rise-set": -0.8333,
+  "civil": -6
+ },
+ "toleranceMinutes": 2,
+ "checksum": "28a354f11c2b01f44dceb589cf08428df20afb8d53b055d72a40502677ca19c5",
+ "cases": [
+  {
+   "id": "pribram:2026-12-01",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:02"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:39"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:53"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:43"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-02",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-02",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:03"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:41"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:53"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:43"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-03",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-03",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:05"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:42"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "15:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:43"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-04",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-04",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:06"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:43"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:54"
+    },
+    {
+     "phen": "Set",
+     "time": "15:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-05",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:07"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:44"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "15:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-06",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-06",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:08"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:45"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-07",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-07",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:09"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:47"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:55"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-08",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-08",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:10"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:48"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:56"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-09",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-09",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:11"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:49"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:56"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-10",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-10",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:12"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:50"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:57"
+    },
+    {
+     "phen": "Set",
+     "time": "15:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-11",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-11",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:13"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:51"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:57"
+    },
+    {
+     "phen": "Set",
+     "time": "15:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-12",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-12",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:14"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:52"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "15:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-13",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-13",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:15"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:53"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:58"
+    },
+    {
+     "phen": "Set",
+     "time": "15:03"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:41"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-14",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-14",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:15"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:59"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-15",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-15",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:16"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:54"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "10:59"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-16",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-16",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:17"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:55"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:00"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-17",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-17",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:56"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:00"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:42"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-18",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-18",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:18"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:57"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:01"
+    },
+    {
+     "phen": "Set",
+     "time": "15:04"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:43"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-19",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-19",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:19"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:57"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:01"
+    },
+    {
+     "phen": "Set",
+     "time": "15:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:43"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-20",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-20",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "15:05"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:43"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-21",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-21",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:20"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:58"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:02"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:44"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-22",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-22",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:21"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:03"
+    },
+    {
+     "phen": "Set",
+     "time": "15:06"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:44"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-23",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-23",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:21"
+    },
+    {
+     "phen": "Rise",
+     "time": "06:59"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:03"
+    },
+    {
+     "phen": "Set",
+     "time": "15:07"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:45"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-24",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-24",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:22"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:03"
+    },
+    {
+     "phen": "Set",
+     "time": "15:07"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:45"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-25",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-25",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:22"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:04"
+    },
+    {
+     "phen": "Set",
+     "time": "15:08"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:46"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-26",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-26",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:22"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:04"
+    },
+    {
+     "phen": "Set",
+     "time": "15:09"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:47"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-27",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-27",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:05"
+    },
+    {
+     "phen": "Set",
+     "time": "15:09"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:48"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-28",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-28",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:05"
+    },
+    {
+     "phen": "Set",
+     "time": "15:10"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:48"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-29",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-29",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:06"
+    },
+    {
+     "phen": "Set",
+     "time": "15:11"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:49"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-30",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-30",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:06"
+    },
+    {
+     "phen": "Set",
+     "time": "15:12"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:50"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2026-12-31",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2026-12-31",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:07"
+    },
+    {
+     "phen": "Set",
+     "time": "15:13"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:51"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2027-01-01",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2027-01-01",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:07"
+    },
+    {
+     "phen": "Set",
+     "time": "15:14"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:52"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2027-01-02",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2027-01-02",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:08"
+    },
+    {
+     "phen": "Set",
+     "time": "15:15"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:53"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2027-01-03",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2027-01-03",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:08"
+    },
+    {
+     "phen": "Set",
+     "time": "15:16"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:54"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2027-01-04",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2027-01-04",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:01"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "15:17"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:55"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2027-01-05",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2027-01-05",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:09"
+    },
+    {
+     "phen": "Set",
+     "time": "15:18"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:56"
+    }
+   ]
+  },
+  {
+   "id": "pribram:2027-01-06",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "date": "2027-01-06",
+   "tzHours": 0,
+   "reference": [
+    {
+     "phen": "Begin Civil Twilight",
+     "time": "06:23"
+    },
+    {
+     "phen": "Rise",
+     "time": "07:00"
+    },
+    {
+     "phen": "Upper Transit",
+     "time": "11:10"
+    },
+    {
+     "phen": "Set",
+     "time": "15:19"
+    },
+    {
+     "phen": "End Civil Twilight",
+     "time": "15:57"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4967 @@
+{
+ "schemaVersion": 1,
+ "id": "horizons-sun",
+ "source": {
+  "name": "JPL Horizons API, target Sun (10), DE441",
+  "version": "1.2",
+  "url": "https://ssd.jpl.nasa.gov/api/horizons.api"
+ },
+ "recipe": "node scripts/fixtures/horizons.mjs",
+ "generatedAt": "2026-12-22T21:38:21.646Z",
+ "units": {
+  "instantUtcMs": "UTC epoch milliseconds",
+  "raDeg": "degrees",
+  "decDeg": "degrees",
+  "azimuthDeg": "degrees clockwise from north",
+  "altitudeDeg": "degrees above the geodetic horizon plane"
+ },
+ "coordinateType": "radec: geocentric; altaz: geodetic latitude and east longitude, height 0",
+ "datum": "WGS84 reference surface of Horizons (Earth radii 6378.137 and 6356.752 km)",
+ "frames": "radec: equator and equinox of date, geocentric; altaz: topocentric horizon, airless",
+ "correctionMode": "airless apparent: light-time, gravitational deflection, stellar aberration, precession and nutation; no refraction; topocentric parallax in altaz",
+ "thresholds": {
+  "rise-set": -0.8333,
+  "civil": -6,
+  "nautical": -12,
+  "astronomical": -18
+ },
+ "toleranceMinutes": 2,
+ "checksum": "282a32cce562440cff760f2f6978c28842f2bfee720a6e6068b3589ff68af4b1",
+ "cases": [
+  {
+   "kind": "radec",
+   "instantUtcMs": 946684800000,
+   "raDeg": 280.72604,
+   "decDeg": -23.07112
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 986987087000,
+   "raDeg": 19.98172,
+   "decDeg": 8.42714
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1027289374000,
+   "raDeg": 121.09966,
+   "decDeg": 20.36701
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1067591661000,
+   "raDeg": 215.17606,
+   "decDeg": -14.02452
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1107893948000,
+   "raDeg": 322.58411,
+   "decDeg": -14.75911
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1148196235000,
+   "raDeg": 57.93835,
+   "decDeg": 20.17603
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1188498522000,
+   "raDeg": 158.73008,
+   "decDeg": 8.93881
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1228800809000,
+   "raDeg": 256.43568,
+   "decDeg": -22.85382
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1269103096000,
+   "raDeg": 359.96582,
+   "decDeg": -0.01476
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1309405383000,
+   "raDeg": 98.75951,
+   "decDeg": 23.19289
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1349707670000,
+   "raDeg": 194.48371,
+   "decDeg": -6.18795
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1389923557000,
+   "raDeg": 298.90112,
+   "decDeg": -20.78104
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1430225844000,
+   "raDeg": 35.56497,
+   "decDeg": 14.15
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1470528131000,
+   "raDeg": 137.38969,
+   "decDeg": 16.35469
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1510830418000,
+   "raDeg": 231.91412,
+   "decDeg": -18.83804
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1551132705000,
+   "raDeg": 338.73232,
+   "decDeg": -8.93549
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1591434992000,
+   "raDeg": 74.93538,
+   "decDeg": 22.71409
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1631737279000,
+   "raDeg": 173.76261,
+   "decDeg": 2.69655
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1672039566000,
+   "raDeg": 274.88642,
+   "decDeg": -23.36222
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1712341853000,
+   "raDeg": 15.16325,
+   "decDeg": 6.46961
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1752644140000,
+   "raDeg": 115.84212,
+   "decDeg": 21.31471
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1774004820000,
+   "raDeg": 359.86128,
+   "decDeg": -0.06004
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1774017960000,
+   "raDeg": 359.99998,
+   "decDeg": 0.00009
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1782043200000,
+   "raDeg": 90.15565,
+   "decDeg": 23.43785
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1782081960000,
+   "raDeg": 90.62228,
+   "decDeg": 23.43668
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1790160780000,
+   "raDeg": 180.40376,
+   "decDeg": -0.17503
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1792946427000,
+   "raDeg": 210.09851,
+   "decDeg": -12.26553
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1797159480000,
+   "raDeg": 260.68429,
+   "decDeg": -23.16131
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1797854400000,
+   "raDeg": 269.59144,
+   "decDeg": -23.43689
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1833162314000,
+   "raDeg": 316.2922,
+   "decDeg": -16.67508
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1873464601000,
+   "raDeg": 51.72116,
+   "decDeg": 18.79267
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1913766888000,
+   "raDeg": 153.02001,
+   "decDeg": 11.12516
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1954069175000,
+   "raDeg": 249.59077,
+   "decDeg": -22.10816
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 1994371462000,
+   "raDeg": 354.24,
+   "decDeg": -2.49093
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2034673749000,
+   "raDeg": 92.2713,
+   "decDeg": 23.41569
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2074976036000,
+   "raDeg": 188.77499,
+   "decDeg": -3.78269
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2115278323000,
+   "raDeg": 293.21915,
+   "decDeg": -21.71776
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2155580610000,
+   "raDeg": 30.59747,
+   "decDeg": 12.44147
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2195882897000,
+   "raDeg": 132.34516,
+   "decDeg": 17.76379
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2236185184000,
+   "raDeg": 226.52473,
+   "decDeg": -17.46155
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2276401071000,
+   "raDeg": 332.7533,
+   "decDeg": -11.22522
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2316703358000,
+   "raDeg": 68.51677,
+   "decDeg": 21.96751
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2357005645000,
+   "raDeg": 168.1544,
+   "decDeg": 5.08501
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2397307932000,
+   "raDeg": 267.93321,
+   "decDeg": -23.42128
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2437610219000,
+   "raDeg": 9.4553,
+   "decDeg": 4.07306
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2477912506000,
+   "raDeg": 109.50418,
+   "decDeg": 22.22224
+  },
+  {
+   "kind": "radec",
+   "instantUtcMs": 2518214793000,
+   "raDeg": 204.15769,
+   "decDeg": -10.05793
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 26.155555,
+   "altitudeDeg": -61.422707
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 179.931309,
+   "altitudeDeg": 48.735527
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 344.962423,
+   "altitudeDeg": -18.656968
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 155.333918,
+   "altitudeDeg": 23.051162
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 297.786347,
+   "altitudeDeg": -39.679505
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 104.45373,
+   "altitudeDeg": 38.216759
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 291.905007,
+   "altitudeDeg": -6.363095
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 111.84478,
+   "altitudeDeg": -11.540823
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 263.655466,
+   "altitudeDeg": 5.334109
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 59.391026,
+   "altitudeDeg": 4.936663
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 241.735007,
+   "altitudeDeg": 14.348117
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 61.869714,
+   "altitudeDeg": -47.396749
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 223.865682,
+   "altitudeDeg": 47.321589
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 13.674636,
+   "altitudeDeg": -22.946504
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 184.625196,
+   "altitudeDeg": 21.350839
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 335.984707,
+   "altitudeDeg": -47.039779
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 132.62486,
+   "altitudeDeg": 55.920631
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 314.302976,
+   "altitudeDeg": -27.608055
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 131.522814,
+   "altitudeDeg": 2.397967
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 290.461997,
+   "altitudeDeg": -8.377399
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 80.438911,
+   "altitudeDeg": 20.141777
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 178.556921,
+   "altitudeDeg": 40.239121
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 240.708575,
+   "altitudeDeg": 22.539372
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 206.957995,
+   "altitudeDeg": 61.680004
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 355.240135,
+   "altitudeDeg": -16.742123
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 178.90509,
+   "altitudeDeg": 40.127943
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 260.580361,
+   "altitudeDeg": -8.116044
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 179.974032,
+   "altitudeDeg": 17.146324
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 193.802368,
+   "altitudeDeg": 15.74307
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 83.457822,
+   "altitudeDeg": -27.51941
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 257.268267,
+   "altitudeDeg": 35.12381
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 44.042733,
+   "altitudeDeg": -18.901802
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 209.765957,
+   "altitudeDeg": 12.950211
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 17.197243,
+   "altitudeDeg": -41.562114
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 181.49816,
+   "altitudeDeg": 63.718519
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 346.466629,
+   "altitudeDeg": -43.344642
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 152.963139,
+   "altitudeDeg": 14.296601
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 318.772677,
+   "altitudeDeg": -18.763523
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 105.244526,
+   "altitudeDeg": 35.558354
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 278.506631,
+   "altitudeDeg": -30.136712
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 101.088651,
+   "altitudeDeg": -5.32843
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 281.211304,
+   "altitudeDeg": 19.579847
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 72.515486,
+   "altitudeDeg": -7.834931
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 230.899681,
+   "altitudeDeg": 0.784527
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 47.694801,
+   "altitudeDeg": -25.089662
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 229.070061,
+   "altitudeDeg": 54.753936
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pribram",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 14.01,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 28.794355,
+   "altitudeDeg": -47.222029
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 26.620486,
+   "altitudeDeg": -60.950224
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 180.571837,
+   "altitudeDeg": 48.344302
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 345.414265,
+   "altitudeDeg": -18.350761
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 155.837711,
+   "altitudeDeg": 22.81055
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 298.509306,
+   "altitudeDeg": -39.739817
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 105.136281,
+   "altitudeDeg": 38.38505
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 292.286207,
+   "altitudeDeg": -6.473109
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 112.079101,
+   "altitudeDeg": -11.429725
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 263.951889,
+   "altitudeDeg": 5.016571
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 59.737555,
+   "altitudeDeg": 5.373107
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 242.010127,
+   "altitudeDeg": 13.919913
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 61.96797,
+   "altitudeDeg": -46.968736
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 224.117573,
+   "altitudeDeg": 46.84856
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 14.076953,
+   "altitudeDeg": -22.50145
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 185.048114,
+   "altitudeDeg": 20.938862
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 336.752092,
+   "altitudeDeg": -46.793551
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 133.653579,
+   "altitudeDeg": 55.856127
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 314.878367,
+   "altitudeDeg": -27.531569
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 131.871375,
+   "altitudeDeg": 2.345416
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 290.859462,
+   "altitudeDeg": -8.499037
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 80.893575,
+   "altitudeDeg": 20.478428
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 179.125237,
+   "altitudeDeg": 39.854794
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 240.953032,
+   "altitudeDeg": 22.107358
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 207.412306,
+   "altitudeDeg": 61.20649
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 355.660286,
+   "altitudeDeg": -16.375336
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 179.470506,
+   "altitudeDeg": 39.7419
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 260.958772,
+   "altitudeDeg": -8.452074
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 180.386964,
+   "altitudeDeg": 16.755449
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 194.179699,
+   "altitudeDeg": 15.297652
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 83.602318,
+   "altitudeDeg": -27.200173
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 257.373709,
+   "altitudeDeg": 34.767894
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 44.346849,
+   "altitudeDeg": -18.429052
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 210.105067,
+   "altitudeDeg": 12.473979
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 17.655863,
+   "altitudeDeg": -41.107054
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 182.356554,
+   "altitudeDeg": 63.319404
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 347.132234,
+   "altitudeDeg": -43.028226
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 153.39898,
+   "altitudeDeg": 14.073552
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 319.25894,
+   "altitudeDeg": -18.650829
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 105.896076,
+   "altitudeDeg": 35.720569
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 279.08487,
+   "altitudeDeg": -30.350876
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 101.377558,
+   "altitudeDeg": -5.132649
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 281.385633,
+   "altitudeDeg": 19.38456
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 72.805462,
+   "altitudeDeg": -7.45423
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 231.227274,
+   "altitudeDeg": 0.323919
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 47.975895,
+   "altitudeDeg": -24.622516
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 229.239203,
+   "altitudeDeg": 54.289262
+  },
+  {
+   "kind": "altaz",
+   "siteId": "praha",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 14.44,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 29.180382,
+   "altitudeDeg": -46.746635
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 33.527047,
+   "altitudeDeg": -59.942807
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 186.278117,
+   "altitudeDeg": 48.456939
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 349.133176,
+   "altitudeDeg": -19.145796
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 159.704354,
+   "altitudeDeg": 23.981094
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 302.316524,
+   "altitudeDeg": -41.990987
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 108.44243,
+   "altitudeDeg": 40.813177
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 295.31207,
+   "altitudeDeg": -8.826747
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 114.869771,
+   "altitudeDeg": -9.071863
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 266.906746,
+   "altitudeDeg": 2.58734
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 62.503738,
+   "altitudeDeg": 7.399795
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 245.237666,
+   "altitudeDeg": 11.833364
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 66.242511,
+   "altitudeDeg": -44.871085
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 228.99131,
+   "altitudeDeg": 45.242458
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 17.99916,
+   "altitudeDeg": -22.072125
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 188.917521,
+   "altitudeDeg": 20.898009
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 342.075406,
+   "altitudeDeg": -47.901358
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 139.021606,
+   "altitudeDeg": 57.741584
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 318.677655,
+   "altitudeDeg": -29.404209
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 134.883223,
+   "altitudeDeg": 4.310411
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 293.90275,
+   "altitudeDeg": -10.870601
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 83.583815,
+   "altitudeDeg": 22.878615
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 184.114369,
+   "altitudeDeg": 40.045158
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 244.401494,
+   "altitudeDeg": 20.04295
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 214.333126,
+   "altitudeDeg": 60.167597
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 359.311579,
+   "altitudeDeg": -16.74283
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 184.451762,
+   "altitudeDeg": 39.917576
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 263.784084,
+   "altitudeDeg": -10.853567
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 184.058085,
+   "altitudeDeg": 16.919846
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 197.760651,
+   "altitudeDeg": 14.871206
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 86.753857,
+   "altitudeDeg": -24.773012
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 260.777164,
+   "altitudeDeg": 32.403841
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 47.872592,
+   "altitudeDeg": -16.837861
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 213.50036,
+   "altitudeDeg": 11.399466
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 22.650026,
+   "altitudeDeg": -40.504093
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 190.200546,
+   "altitudeDeg": 63.308928
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 352.298217,
+   "altitudeDeg": -43.722943
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 156.88045,
+   "altitudeDeg": 15.342767
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 322.803207,
+   "altitudeDeg": -20.398683
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 109.191377,
+   "altitudeDeg": 38.14241
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 282.130592,
+   "altitudeDeg": -32.814398
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 104.282204,
+   "altitudeDeg": -2.678572
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 284.21474,
+   "altitudeDeg": 16.930286
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 75.831099,
+   "altitudeDeg": -5.158183
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 234.134929,
+   "altitudeDeg": -1.473236
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 51.686125,
+   "altitudeDeg": -22.911934
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 234.483631,
+   "altitudeDeg": 52.51614
+  },
+  {
+   "kind": "altaz",
+   "siteId": "ostrava",
+   "latitudeDeg": 49.82,
+   "longitudeEastDeg": 18.26,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 34.427035,
+   "altitudeDeg": -45.671917
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 22.835537,
+   "altitudeDeg": -61.505974
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 177.491617,
+   "altitudeDeg": 48.321851
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 343.406686,
+   "altitudeDeg": -17.993771
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 153.751492,
+   "altitudeDeg": 22.244833
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 296.422891,
+   "altitudeDeg": -38.561236
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 103.296116,
+   "altitudeDeg": 37.097377
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 290.648732,
+   "altitudeDeg": -5.236943
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 110.594603,
+   "altitudeDeg": -12.666987
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 262.348496,
+   "altitudeDeg": 6.335409
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 58.20749,
+   "altitudeDeg": 4.234833
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 240.256587,
+   "altitudeDeg": 15.083204
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 59.672379,
+   "altitudeDeg": -48.128474
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 221.473553,
+   "altitudeDeg": 47.751083
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 11.94927,
+   "altitudeDeg": -22.800563
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 182.952131,
+   "altitudeDeg": 21.03153
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 333.891816,
+   "altitudeDeg": -46.238918
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 130.773783,
+   "altitudeDeg": 54.872203
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 312.82081,
+   "altitudeDeg": -26.573631
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 130.255596,
+   "altitudeDeg": 1.343872
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 289.208897,
+   "altitudeDeg": -7.251102
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 79.387944,
+   "altitudeDeg": 19.169713
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 176.430441,
+   "altitudeDeg": 39.803284
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 239.087933,
+   "altitudeDeg": 23.257984
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 203.617142,
+   "altitudeDeg": 61.778799
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 353.685595,
+   "altitudeDeg": -16.252009
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 176.779739,
+   "altitudeDeg": 39.698436
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 259.402145,
+   "altitudeDeg": -7.143226
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 178.399532,
+   "altitudeDeg": 16.741383
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 192.234583,
+   "altitudeDeg": 15.601153
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 81.926256,
+   "altitudeDeg": -28.517881
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 255.565072,
+   "altitudeDeg": 36.059377
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 42.429016,
+   "altitudeDeg": -19.341527
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 208.253922,
+   "altitudeDeg": 13.121625
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 14.948453,
+   "altitudeDeg": -41.479937
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 178.124855,
+   "altitudeDeg": 63.324986
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 344.349758,
+   "altitudeDeg": -42.701033
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 151.522709,
+   "altitudeDeg": 13.459371
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 317.345069,
+   "altitudeDeg": -17.767215
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 104.067265,
+   "altitudeDeg": 34.437371
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 277.388717,
+   "altitudeDeg": -29.036291
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 99.814659,
+   "altitudeDeg": -6.438305
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 279.887426,
+   "altitudeDeg": 20.690072
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 71.15947,
+   "altitudeDeg": -8.717401
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 229.62725,
+   "altitudeDeg": 1.347825
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 45.963527,
+   "altitudeDeg": -25.593512
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 226.38776,
+   "altitudeDeg": 55.273605
+  },
+  {
+   "kind": "altaz",
+   "siteId": "cheb",
+   "latitudeDeg": 50.08,
+   "longitudeEastDeg": 12.37,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 26.329712,
+   "altitudeDeg": -47.36526
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 358.530247,
+   "altitudeDeg": -61.586223
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 159.984219,
+   "altitudeDeg": 45.41895
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 331.902216,
+   "altitudeDeg": -13.729752
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 142.058305,
+   "altitudeDeg": 16.908101
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 285.776082,
+   "altitudeDeg": -30.770379
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 93.836864,
+   "altitudeDeg": 29.164249
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 281.031957,
+   "altitudeDeg": 2.659332
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 101.235564,
+   "altitudeDeg": -20.562132
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 252.205954,
+   "altitudeDeg": 13.651322
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 48.760857,
+   "altitudeDeg": -1.219852
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 228.82805,
+   "altitudeDeg": 20.644199
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 42.738906,
+   "altitudeDeg": -53.360171
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 203.327125,
+   "altitudeDeg": 50.773863
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 359.071406,
+   "altitudeDeg": -22.163012
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 170.520812,
+   "altitudeDeg": 19.192732
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 318.843567,
+   "altitudeDeg": -40.74143
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 117.16884,
+   "altitudeDeg": 47.608172
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 301.679759,
+   "altitudeDeg": -19.508785
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 120.790013,
+   "altitudeDeg": -5.826113
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 279.575815,
+   "altitudeDeg": 0.6626
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 70.727233,
+   "altitudeDeg": 11.978072
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 160.973546,
+   "altitudeDeg": 36.898874
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 226.647698,
+   "altitudeDeg": 28.652102
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 179.11363,
+   "altitudeDeg": 61.954542
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 342.149081,
+   "altitudeDeg": -13.250064
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 161.326164,
+   "altitudeDeg": 36.839446
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 250.015039,
+   "altitudeDeg": 0.027549
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 166.692579,
+   "altitudeDeg": 14.342787
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 180.459377,
+   "altitudeDeg": 15.079514
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 70.296041,
+   "altitudeDeg": -35.770595
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 242.592275,
+   "altitudeDeg": 42.865532
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 30.077921,
+   "altitudeDeg": -22.84377
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 196.722623,
+   "altitudeDeg": 14.825759
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 358.389788,
+   "altitudeDeg": -41.002127
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 154.949279,
+   "altitudeDeg": 60.124617
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 329.07863,
+   "altitudeDeg": -38.322993
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 140.841383,
+   "altitudeDeg": 7.949107
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 306.668166,
+   "altitudeDeg": -11.02651
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 94.534328,
+   "altitudeDeg": 26.502186
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 268.261806,
+   "altitudeDeg": -21.164391
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 90.084705,
+   "altitudeDeg": -14.341999
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 269.958876,
+   "altitudeDeg": 28.593676
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 60.610495,
+   "altitudeDeg": -15.282549
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 219.61614,
+   "altitudeDeg": 5.849078
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 32.748615,
+   "altitudeDeg": -29.477317
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 205.758023,
+   "altitudeDeg": 58.768703
+  },
+  {
+   "kind": "altaz",
+   "siteId": "greenwich",
+   "latitudeDeg": 51.48,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 8.006493,
+   "altitudeDeg": -48.344837
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 27.951283,
+   "altitudeDeg": -61.131414
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 181.416074,
+   "altitudeDeg": 48.727997
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 345.927611,
+   "altitudeDeg": -18.817919
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 156.339118,
+   "altitudeDeg": 23.313332
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 298.795624,
+   "altitudeDeg": -40.243441
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 105.339765,
+   "altitudeDeg": 38.8357
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 292.688306,
+   "altitudeDeg": -6.955658
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 112.551621,
+   "altitudeDeg": -10.947847
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 264.416247,
+   "altitudeDeg": 4.697124
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 60.116514,
+   "altitudeDeg": 5.489929
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 242.564917,
+   "altitudeDeg": 13.781841
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 62.944013,
+   "altitudeDeg": -46.82916
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 225.112275,
+   "altitudeDeg": 46.87276
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 14.69143,
+   "altitudeDeg": -22.789582
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 185.629153,
+   "altitudeDeg": 21.293602
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 337.373993,
+   "altitudeDeg": -47.293315
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 134.035172,
+   "altitudeDeg": 56.386528
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 315.296184,
+   "altitudeDeg": -28.062497
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 132.297467,
+   "altitudeDeg": 2.874587
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 291.251723,
+   "altitudeDeg": -8.975879
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 81.155634,
+   "altitudeDeg": 20.773992
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 179.853906,
+   "altitudeDeg": 40.248003
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 241.590014,
+   "altitudeDeg": 21.978404
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 208.757191,
+   "altitudeDeg": 61.380712
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 356.187457,
+   "altitudeDeg": -16.78999
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 180.199945,
+   "altitudeDeg": 40.132945
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 261.320371,
+   "altitudeDeg": -8.748518
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 180.926559,
+   "altitudeDeg": 17.14129
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 194.731387,
+   "altitudeDeg": 15.585235
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 84.248003,
+   "altitudeDeg": -26.882657
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 258.118129,
+   "altitudeDeg": 34.498062
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 44.952075,
+   "altitudeDeg": -18.45293
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 210.646559,
+   "altitudeDeg": 12.627986
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 18.490833,
+   "altitudeDeg": -41.365864
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 183.548045,
+   "altitudeDeg": 63.690323
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 347.812318,
+   "altitudeDeg": -43.487191
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 153.865582,
+   "altitudeDeg": 14.58323
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 319.694356,
+   "altitudeDeg": -19.181719
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 106.124652,
+   "altitudeDeg": 36.174971
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 279.319907,
+   "altitudeDeg": -30.769413
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 101.832427,
+   "altitudeDeg": -4.700753
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 281.921352,
+   "altitudeDeg": 18.952394
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 73.295297,
+   "altitudeDeg": -7.22278
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 231.658376,
+   "altitudeDeg": 0.284845
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 48.647539,
+   "altitudeDeg": -24.612443
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 230.405528,
+   "altitudeDeg": 54.265187
+  },
+  {
+   "kind": "altaz",
+   "siteId": "meridian-15e",
+   "latitudeDeg": 49.69,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 30.148543,
+   "altitudeDeg": -46.906938
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 22.812596,
+   "altitudeDeg": -42.173125
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 185.532555,
+   "altitudeDeg": 28.692715
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 350.395669,
+   "altitudeDeg": 0.312799
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 162.120318,
+   "altitudeDeg": 5.333284
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 314.475146,
+   "altitudeDeg": -29.815585
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 122.64259,
+   "altitudeDeg": 32.455698
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 297.366783,
+   "altitudeDeg": -0.275933
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 111.255205,
+   "altitudeDeg": -16.583059
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 266.869182,
+   "altitudeDeg": 1.142312
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 66.881908,
+   "altitudeDeg": 16.273024
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 243.540468,
+   "altitudeDeg": 2.86864
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 52.696851,
+   "altitudeDeg": -34.336914
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 218.956044,
+   "altitudeDeg": 30.595264
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 17.334726,
+   "altitudeDeg": -3.053584
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 188.990367,
+   "altitudeDeg": 1.250717
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 347.169543,
+   "altitudeDeg": -28.846782
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 153.120374,
+   "altitudeDeg": 41.320473
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 324.367479,
+   "altitudeDeg": -14.024579
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 134.843078,
+   "altitudeDeg": -9.498194
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 296.680837,
+   "altitudeDeg": -2.649775
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 92.853384,
+   "altitudeDeg": 23.862158
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 184.102457,
+   "altitudeDeg": 20.239765
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 240.226919,
+   "altitudeDeg": 10.43338
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 203.26223,
+   "altitudeDeg": 42.490573
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 359.983119,
+   "altitudeDeg": 3.084288
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 184.380854,
+   "altitudeDeg": 20.118031
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 268.533081,
+   "altitudeDeg": -12.553863
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 184.531251,
+   "altitudeDeg": -2.881449
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 197.831083,
+   "altitudeDeg": -4.134023
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 78.808656,
+   "altitudeDeg": -21.893285
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 250.349618,
+   "altitudeDeg": 27.042119
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 45.976234,
+   "altitudeDeg": -2.961371
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 213.547572,
+   "altitudeDeg": -5.375928
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 19.145327,
+   "altitudeDeg": -21.819461
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 187.200911,
+   "altitudeDeg": 43.640083
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 354.677143,
+   "altitudeDeg": -24.056281
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 158.363084,
+   "altitudeDeg": -2.887679
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 326.04467,
+   "altitudeDeg": -4.416159
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 122.092638,
+   "altitudeDeg": 29.764026
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 293.775275,
+   "altitudeDeg": -26.95933
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 103.226907,
+   "altitudeDeg": -7.091257
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 278.149737,
+   "altitudeDeg": 20.468176
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 75.597146,
+   "altitudeDeg": 0.128008
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 236.829831,
+   "altitudeDeg": -13.080648
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 47.885064,
+   "altitudeDeg": -9.754434
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 220.264771,
+   "altitudeDeg": 38.639168
+  },
+  {
+   "kind": "altaz",
+   "siteId": "norway-tromso",
+   "latitudeDeg": 69.65,
+   "longitudeEastDeg": 18.96,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 27.492196,
+   "altitudeDeg": -28.405821
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 149.99359,
+   "altitudeDeg": -63.095286
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 353.654425,
+   "altitudeDeg": 81.520167
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 326.523098,
+   "altitudeDeg": -65.339858
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 123.326458,
+   "altitudeDeg": 63.825664
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 249.151334,
+   "altitudeDeg": -44.292467
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 65.337673,
+   "altitudeDeg": 34.249382
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 279.629092,
+   "altitudeDeg": -21.735298
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 113.18687,
+   "altitudeDeg": 9.453976
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 269.985118,
+   "altitudeDeg": 7.291084
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 65.472049,
+   "altitudeDeg": -18.439968
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 262.872109,
+   "altitudeDeg": 29.691718
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 120.211561,
+   "altitudeDeg": -45.164951
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 296.782368,
+   "altitudeDeg": 57.143261
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 39.705063,
+   "altitudeDeg": -68.531503
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 195.80322,
+   "altitudeDeg": 70.391471
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 239.237153,
+   "altitudeDeg": -72.322642
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 45.864902,
+   "altitudeDeg": 56.321865
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 274.334093,
+   "altitudeDeg": -51.499968
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 118.226435,
+   "altitudeDeg": 33.023101
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 276.978052,
+   "altitudeDeg": -21.959908
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 68.522913,
+   "altitudeDeg": 6.881286
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 118.266199,
+   "altitudeDeg": 89.873208
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 270.000116,
+   "altitudeDeg": 35.348436
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 329.915202,
+   "altitudeDeg": 62.632413
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 350.906553,
+   "altitudeDeg": -66.247769
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 221.105181,
+   "altitudeDeg": 89.767702
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 257.73298,
+   "altitudeDeg": 0.878335
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 182.249462,
+   "altitudeDeg": 66.81881
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 211.625319,
+   "altitudeDeg": 62.152215
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 107.917642,
+   "altitudeDeg": -21.143284
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 291.774358,
+   "altitudeDeg": 29.721556
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 73.938626,
+   "altitudeDeg": -45.78139
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 232.887248,
+   "altitudeDeg": 51.408581
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 100.347516,
+   "altitudeDeg": -75.998098
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 356.052281,
+   "altitudeDeg": 66.524327
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 246.698716,
+   "altitudeDeg": -80.399765
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 130.959372,
+   "altitudeDeg": 55.631941
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 289.424072,
+   "altitudeDeg": -49.622984
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 68.523205,
+   "altitudeDeg": 33.558282
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 250.511699,
+   "altitudeDeg": -25.917664
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 101.285827,
+   "altitudeDeg": 5.900551
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 292.01089,
+   "altitudeDeg": 3.503869
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 84.670947,
+   "altitudeDeg": -17.385586
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 243.124184,
+   "altitudeDeg": 28.44129
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 84.058297,
+   "altitudeDeg": -46.675157
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 310.043723,
+   "altitudeDeg": 53.994637
+  },
+  {
+   "kind": "altaz",
+   "siteId": "equator",
+   "latitudeDeg": 0,
+   "longitudeEastDeg": 15,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 116.974596,
+   "altitudeDeg": -67.355903
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 74.638449,
+   "altitudeDeg": 56.073003
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 249.381101,
+   "altitudeDeg": -36.984938
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 58.147132,
+   "altitudeDeg": 6.22044
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 248.102698,
+   "altitudeDeg": -4.800159
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 104.005032,
+   "altitudeDeg": 6.048567
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 293.842513,
+   "altitudeDeg": -2.417508
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 100.511283,
+   "altitudeDeg": -27.516176
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 274.403285,
+   "altitudeDeg": 44.732272
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 133.726863,
+   "altitudeDeg": -41.678366
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 339.657766,
+   "altitudeDeg": 26.209325
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 165.759085,
+   "altitudeDeg": -45.013627
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 28.086005,
+   "altitudeDeg": 71.137903
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 222.344992,
+   "altitudeDeg": -60.390419
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 38.866554,
+   "altitudeDeg": 26.176448
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 224.759325,
+   "altitudeDeg": -19.59809
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 81.773609,
+   "altitudeDeg": 24.873482
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 280.426854,
+   "altitudeDeg": -24.709188
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 86.926929,
+   "altitudeDeg": -0.441068
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 258.547467,
+   "altitudeDeg": 24.448111
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 102.606951,
+   "altitudeDeg": -25.903477
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 314.531449,
+   "altitudeDeg": 16.007659
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 242.85449,
+   "altitudeDeg": -30.372542
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 172.507305,
+   "altitudeDeg": -51.953384
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 254.903853,
+   "altitudeDeg": -56.513818
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 49.031215,
+   "altitudeDeg": 10.486618
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 242.542553,
+   "altitudeDeg": -30.476231
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 135.792356,
+   "altitudeDeg": -27.986659
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 225.614408,
+   "altitudeDeg": -13.57528
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 213.797773,
+   "altitudeDeg": -20.682155
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 318.546701,
+   "altitudeDeg": 63.678677
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 156.662263,
+   "altitudeDeg": -69.626892
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 9.012585,
+   "altitudeDeg": 40.630441
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 198.437816,
+   "altitudeDeg": -27.848097
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 52.125178,
+   "altitudeDeg": 41.536294
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 264.991814,
+   "altitudeDeg": -46.524459
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 72.817318,
+   "altitudeDeg": 26.612528
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 245.294487,
+   "altitudeDeg": 3.790545
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 79.380209,
+   "altitudeDeg": -6.635935
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 292.814961,
+   "altitudeDeg": 0.114582
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 117.783433,
+   "altitudeDeg": -6.188134
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 290.526063,
+   "altitudeDeg": 41.135143
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 106.615865,
+   "altitudeDeg": -55.159965
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 328.984451,
+   "altitudeDeg": 42.271632
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 170.945712,
+   "altitudeDeg": -28.2282
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 10.194955,
+   "altitudeDeg": 47.632316
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 235.071105,
+   "altitudeDeg": -66.18644
+  },
+  {
+   "kind": "altaz",
+   "siteId": "australia-melbourne",
+   "latitudeDeg": -37.81,
+   "longitudeEastDeg": 144.96,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 51.554911,
+   "altitudeDeg": 51.548128
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 95.657905,
+   "altitudeDeg": -23.0734
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 269.154715,
+   "altitudeDeg": 8.42474
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 92.288238,
+   "altitudeDeg": 20.364761
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 275.840443,
+   "altitudeDeg": -14.0269
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 49.88671,
+   "altitudeDeg": -14.7615
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 219.623926,
+   "altitudeDeg": 20.173772
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 43.94164,
+   "altitudeDeg": 8.936424
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 198.332748,
+   "altitudeDeg": -22.856097
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 326.584913,
+   "altitudeDeg": -0.017206
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 150.082734,
+   "altitudeDeg": 23.190691
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 341.658572,
+   "altitudeDeg": -6.190368
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 119.685672,
+   "altitudeDeg": -20.783349
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 289.526917,
+   "altitudeDeg": 14.147658
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 115.367556,
+   "altitudeDeg": 16.352384
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 293.107636,
+   "altitudeDeg": -18.840373
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 65.038087,
+   "altitudeDeg": -8.93792
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 244.499818,
+   "altitudeDeg": 22.711881
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 74.138003,
+   "altitudeDeg": 2.69413
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 223.764882,
+   "altitudeDeg": -23.364488
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 4.634905,
+   "altitudeDeg": 6.467193
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 195.276,
+   "altitudeDeg": 21.312478
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 269.157671,
+   "altitudeDeg": -0.062487
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 323.92236,
+   "altitudeDeg": -0.00235
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 295.543052,
+   "altitudeDeg": 23.435653
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 97.087785,
+   "altitudeDeg": 23.434482
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 283.815608,
+   "altitudeDeg": -0.177456
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 8.304996,
+   "altitudeDeg": -12.267922
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 270.27542,
+   "altitudeDeg": -23.163582
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 283.079694,
+   "altitudeDeg": -23.439159
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 153.977756,
+   "altitudeDeg": -16.677447
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 324.511385,
+   "altitudeDeg": 18.790386
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 129.175541,
+   "altitudeDeg": 11.122802
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 298.565954,
+   "altitudeDeg": -22.11045
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 99.878058,
+   "altitudeDeg": -2.493372
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 267.807303,
+   "altitudeDeg": 23.413489
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 77.264074,
+   "altitudeDeg": -3.785115
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 238.781362,
+   "altitudeDeg": -21.720056
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 47.364276,
+   "altitudeDeg": 12.439107
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 211.579725,
+   "altitudeDeg": 17.761504
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 23.362821,
+   "altitudeDeg": -17.463896
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 182.113195,
+   "altitudeDeg": -11.227637
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 352.313475,
+   "altitudeDeg": 21.96528
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 158.64044,
+   "altitudeDeg": 5.082605
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 324.825569,
+   "altitudeDeg": -23.423547
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 129.267052,
+   "altitudeDeg": 4.070629
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 295.181372,
+   "altitudeDeg": 22.220026
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-north",
+   "latitudeDeg": 90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 106.489486,
+   "altitudeDeg": -10.060338
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 946684800000,
+   "azimuthDeg": 264.342095,
+   "altitudeDeg": 23.068844
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 986987087000,
+   "azimuthDeg": 90.845285,
+   "altitudeDeg": -8.429546
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1027289374000,
+   "azimuthDeg": 267.711761,
+   "altitudeDeg": -20.369254
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1067591661000,
+   "azimuthDeg": 84.159557,
+   "altitudeDeg": 14.022142
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1107893948000,
+   "azimuthDeg": 310.11329,
+   "altitudeDeg": 14.756727
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1148196235000,
+   "azimuthDeg": 140.376074,
+   "altitudeDeg": -20.178288
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1188498522000,
+   "azimuthDeg": 316.058359,
+   "altitudeDeg": -8.941189
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1228800809000,
+   "azimuthDeg": 161.667252,
+   "altitudeDeg": 22.851541
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1269103096000,
+   "azimuthDeg": 33.415087,
+   "altitudeDeg": 0.012317
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1309405383000,
+   "azimuthDeg": 209.917265,
+   "altitudeDeg": -23.195094
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1349707670000,
+   "azimuthDeg": 18.341428,
+   "altitudeDeg": 6.185522
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1389923557000,
+   "azimuthDeg": 240.314328,
+   "altitudeDeg": 20.778721
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1430225844000,
+   "azimuthDeg": 70.473083,
+   "altitudeDeg": -14.152348
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1470528131000,
+   "azimuthDeg": 244.632444,
+   "altitudeDeg": -16.356991
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1510830418000,
+   "azimuthDeg": 66.892364,
+   "altitudeDeg": 18.835713
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1551132705000,
+   "azimuthDeg": 294.961913,
+   "altitudeDeg": 8.933061
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1591434992000,
+   "azimuthDeg": 115.500182,
+   "altitudeDeg": -22.716307
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1631737279000,
+   "azimuthDeg": 285.861997,
+   "altitudeDeg": -2.698967
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1672039566000,
+   "azimuthDeg": 136.235119,
+   "altitudeDeg": 23.359943
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1712341853000,
+   "azimuthDeg": 355.365095,
+   "altitudeDeg": -6.472028
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1752644140000,
+   "azimuthDeg": 164.724,
+   "altitudeDeg": -21.316941
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1774004820000,
+   "azimuthDeg": 90.842329,
+   "altitudeDeg": 0.057597
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1774017960000,
+   "azimuthDeg": 36.07764,
+   "altitudeDeg": -0.002539
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1782043200000,
+   "azimuthDeg": 64.456948,
+   "altitudeDeg": -23.440049
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1782081960000,
+   "azimuthDeg": 262.912215,
+   "altitudeDeg": -23.438878
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1790160780000,
+   "azimuthDeg": 76.184392,
+   "altitudeDeg": 0.172604
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1792946427000,
+   "azimuthDeg": 351.695004,
+   "altitudeDeg": 12.263137
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1797159480000,
+   "azimuthDeg": 89.72458,
+   "altitudeDeg": 23.159035
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1797854400000,
+   "azimuthDeg": 76.920307,
+   "altitudeDeg": 23.434618
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1833162314000,
+   "azimuthDeg": 206.022244,
+   "altitudeDeg": 16.672714
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1873464601000,
+   "azimuthDeg": 35.488615,
+   "altitudeDeg": -18.794947
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1913766888000,
+   "azimuthDeg": 230.824459,
+   "altitudeDeg": -11.127527
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1954069175000,
+   "azimuthDeg": 61.434046,
+   "altitudeDeg": 22.105874
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 1994371462000,
+   "azimuthDeg": 260.121942,
+   "altitudeDeg": 2.488479
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2034673749000,
+   "azimuthDeg": 92.192697,
+   "altitudeDeg": -23.417886
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2074976036000,
+   "azimuthDeg": 282.735926,
+   "altitudeDeg": 3.780261
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2115278323000,
+   "azimuthDeg": 121.218638,
+   "altitudeDeg": 21.715456
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2155580610000,
+   "azimuthDeg": 312.635724,
+   "altitudeDeg": -12.443837
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2195882897000,
+   "azimuthDeg": 148.420274,
+   "altitudeDeg": -17.766073
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2236185184000,
+   "azimuthDeg": 336.637179,
+   "altitudeDeg": 17.459205
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2276401071000,
+   "azimuthDeg": 177.886805,
+   "altitudeDeg": 11.222805
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2316703358000,
+   "azimuthDeg": 7.686525,
+   "altitudeDeg": -21.969734
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2357005645000,
+   "azimuthDeg": 201.35956,
+   "altitudeDeg": -5.087421
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2397307932000,
+   "azimuthDeg": 35.174431,
+   "altitudeDeg": 23.419006
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2437610219000,
+   "azimuthDeg": 230.732948,
+   "altitudeDeg": -4.075493
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2477912506000,
+   "azimuthDeg": 64.818628,
+   "altitudeDeg": -22.22446
+  },
+  {
+   "kind": "altaz",
+   "siteId": "pole-south",
+   "latitudeDeg": -90,
+   "longitudeEastDeg": 0,
+   "instantUtcMs": 2518214793000,
+   "azimuthDeg": 253.510514,
+   "altitudeDeg": 10.055525
+  }
+ ]
+}

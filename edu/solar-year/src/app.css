@@ -1,0 +1,19 @@
+/* Czech needs latin and latin-ext only; the full packages add Greek, Cyrillic and Vietnamese. */
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-ext-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+@import '@fontsource/source-sans-3/latin-ext-600.css';
+@import '@fontsource/baskervville/latin-400.css';
+@import '@fontsource/baskervville/latin-ext-400.css';
+@import './lib/design/tokens.css';
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: 'Source Sans 3', system-ui, sans-serif;
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "specId": "00019-solar-year",
+  "specType": "feature",
+  "profile": "standard",
+  "workflowOrder": "requirements-first",
+  "workflowVersion": "0.1.0",
+  "artifacts": {
+    "requirements": {
+      "path": "requirements.md",
+      "status": "approved",
+      "sha256": "c730323178c279e0b1a0cc52ef87a9791bbeba8007eaa7143f0928340736a1d9",
+      "approvedSha256": "c730323178c279e0b1a0cc52ef87a9791bbeba8007eaa7143f0928340736a1d9",
+      "approvedAt": "2026-12-13T22:08:58Z",
+      "approvedCommit": "1fbe24c74207a0ae74d11606d465322d461912dc"
+    },
+    "design": {
+      "path": "design.md",
+      "status": "approved",
+      "sha256": "0236f694b86768f2d809c9d630d3207a365949bf2c06b643ff93b9d32a7b1b0e",
+      "approvedSha256": "0236f694b86768f2d809c9d630d3207a365949bf2c06b643ff93b9d32a7b1b0e",
+      "approvedAt": "2026-12-22T21:20:52Z",
+      "approvedCommit": "1fbe24c74207a0ae74d11606d465322d461912dc",
+      "upstreamSha256": {
+        "requirements": "c730323178c279e0b1a0cc52ef87a9791bbeba8007eaa7143f0928340736a1d9"
+      },
+      "approvedCode": {
+        "status": "captured",
+        "files": [
+          {"path": ".github/workflows/pages.yml", "sha256": "a54038b30c98b7e8c6d0e08572dd9c92acf4539e6a084564f86f0a8ae140c409"},
+          {"path": ".github/workflows/solar-year-ci.yml", "missing": true},
+          {"path": "edu/solar-year/package.json", "missing": true},
+          {"path": "edu/solar-year/src/app.html", "missing": true},
+          {"path": "edu/solar-year/src/lib/model/events.ts", "missing": true},
+          {"path": "edu/solar-year/src/lib/model/rows.ts", "missing": true},
+          {"path": "edu/solar-year/src/lib/provider/earth.ts", "missing": true},
+          {"path": "edu/solar-year/src/service-worker.ts", "missing": true},
+          {"path": "edu/solar-year/svelte.config.js", "missing": true},
+          {"path": "edu/solar-year/vite.config.ts", "missing": true}
+        ]
+      },
+      "acceptedMarkers": [
+        {"artifact": "requirements", "line": "- Which Earth provider (an established JavaScript library or a custom one) passes the fixtures? Resolves when the design evaluates it against the M0 fixtures."},
+        {"artifact": "requirements", "line": "- What are the exact coordinates and civil zones of each preset? Resolves when the design lists the preset data with its source."},
+        {"artifact": "requirements", "line": "- Where does M0 end? Slices: M0 = REQ-002, REQ-016, REQ-017 and the route shell of REQ-010; M1 = the rest. Resolves when the task plan puts an M0 checkpoint first."},
+        {"artifact": "requirements", "line": "- Who reviews the Czech wording and the English sense translation before publication (A7)? Resolves when the developer names a reviewer or accepts developer-only review."}
+      ]
+    },
+    "tasks": {
+      "path": "tasks.md",
+      "status": "approved",
+      "sha256": "75a27a2d7c784f5b802ceb028a9922bc590abe9694936edbb5b48693728792de",
+      "approvedSha256": "75a27a2d7c784f5b802ceb028a9922bc590abe9694936edbb5b48693728792de",
+      "approvedAt": "2026-12-22T21:28:54Z",
+      "approvedCommit": "1fbe24c74207a0ae74d11606d465322d461912dc",
+      "upstreamSha256": {
+        "requirements": "c730323178c279e0b1a0cc52ef87a9791bbeba8007eaa7143f0928340736a1d9",
+        "design": "0236f694b86768f2d809c9d630d3207a365949bf2c06b643ff93b9d32a7b1b0e"
+      },
+      "acceptedMarkers": [
+        {"artifact": "requirements", "line": "- Which Earth provider (an established JavaScript library or a custom one) passes the fixtures? Resolves when the design evaluates it against the M0 fixtures."},
+        {"artifact": "requirements", "line": "- What are the exact coordinates and civil zones of each preset? Resolves when the design lists the preset data with its source."},
+        {"artifact": "requirements", "line": "- Where does M0 end? Slices: M0 = REQ-002, REQ-016, REQ-017 and the route shell of REQ-010; M1 = the rest. Resolves when the task plan puts an M0 checkpoint first."},
+        {"artifact": "requirements", "line": "- Who reviews the Czech wording and the English sense translation before publication (A7)? Resolves when the developer names a reviewer or accepts developer-only review."},
+        {"artifact": "design", "line": "- Latency (recorded, not a gate): `perf.mjs` also times a year-long rows request at 4x slowdown; the first M0 run sets the budget in the Q&A log and the design is revisited if it exceeds 3 seconds p95 (guess)."},
+        {"artifact": "design", "line": "- Preset coordinates are rounded from memory to 0.01 degrees and have no named source yet. Options: GeoNames, or Wikipedia city centers. Decision rule: M0 verifies each against one named gazetteer and records the source in `sites.json`; any difference above 0.05 degrees is corrected. Accepts the preset question of the requirements once done."},
+        {"artifact": "design", "line": "- The 4x CPU slowdown (A6) stays a guess until the first `perf.mjs` run on a CI runner shows what 4x means there. Options: keep 4x, or calibrate to a measured baseline."},
+        {"artifact": "design", "line": "- Who reviews the Czech wording and the English sense translation (A7). Options: you alone, or an outside Czech reader. Needed before the St Lucy lesson is published, not before build."},
+        {"artifact": "design", "line": "- Whether M0's checkpoint also requires the first Pages deploy, or only a green build. Options: deploy required (proves the base path early), or green build only. Recommended: deploy required."}
+      ]
+    }
+  }
+}

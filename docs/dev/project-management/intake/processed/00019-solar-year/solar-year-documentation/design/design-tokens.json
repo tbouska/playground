@@ -1,0 +1,37 @@
+{
+  "color": {
+    "paper": "#FFF9EC",
+    "surface": "#FFFFFF",
+    "text": "#172C28",
+    "text-muted": "#4E635C",
+    "action": "#075B51",
+    "action-hover": "#03483F",
+    "on-action": "#FFFFFF",
+    "border": "#6B7E76",
+    "focus": "#075B51",
+    "focus-gap": "#FFFFFF",
+    "daylight": "#F8C66B",
+    "twilight-civil": "#E7A995",
+    "twilight-nautical": "#9BADC4",
+    "twilight-astronomical": "#617190",
+    "night": "#263943",
+    "chart-boundary": "#172C28",
+    "warning": "#783113"
+  },
+  "space": {
+    "1": "4px", "2": "8px", "3": "12px", "4": "16px",
+    "5": "20px", "6": "24px", "8": "32px", "12": "48px", "16": "64px"
+  },
+  "font": {
+    "reading": "'Source Sans 3', system-ui, sans-serif",
+    "editorial": "Baskervville, Georgia, serif"
+  },
+  "text": {
+    "label": "0.875rem", "base": "1rem", "lead": "1.25rem",
+    "heading": "1.5625rem", "title": "1.953125rem", "display": "2.44140625rem"
+  },
+  "leading": { "body": "1.5", "heading": "1.2" },
+  "radius": { "input": "4px", "activity": "12px" },
+  "size": { "target": "44px", "measure": "68ch", "focus-width": "2px" },
+  "motion": { "short": "140ms", "none": "0ms" }
+}
