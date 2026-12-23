@@ -1,0 +1,34 @@
+# Worktree plan: solar-year M1 (Earth pilot)
+
+Scope: spec 00019-solar-year, tasks T-021 to T-044 only, in `edu/solar-year`. No new spec, no other app.
+Each step below is one fresh session. A session ends at its checkpoint: tick the tasks in `tasks.md`, commit, then stop.
+Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year`, then say which step you run.
+
+>>> 1. Decide the SvelteKit 3 design differences (design amendment or implementation notes)
+   Source: "Open items" 2 in `specs/00019-solar-year/m0-evidence.md`.
+   Recommended: accept as implementation notes. An amendment of `design.md` stales the design and tasks approvals.
+   Do this before step 2 so a session does not stop on a stale plan.
+2. Session A: T-021 to T-024 (messages, formatting, preferences, observer presets)
+   Checkpoint: `npm test`, `npm run check` and `npm run build` pass; T-021 to T-024 checked with Outcome lines.
+   T-024 supplies the site table and the `resolveObserver` seam that T-019 left open.
+3. Session B: T-025 to T-027 (scenario bar, day rows and event table, delta plot)
+   First use of the worker. Add a Playwright check that a real Worker answers under the CSP, and Back/Forward restores the link.
+   Checkpoint: same three commands plus `npx playwright test`.
+4. Session C: T-028 to T-031 (clock and noon panels, sundial, teaching variants and analemma, site comparison)
+   Annual and analemma groups stop returning `group-unavailable`.
+   Checkpoint: same four commands.
+5. Session D: T-032 to T-036 (St Lucy lesson and source records, Calendar page, How we know, start screen, progress)
+   T-032 must record the USNO and Horizons terms of use (open item 5 of the M0 evidence).
+   Checkpoint: same four commands.
+6. Session E: T-037 to T-040 (service worker, offline status, size gate, privacy and CSP checks)
+   Use `$app/manifest`, `$app/env` and `$app/paths`, not `$service-worker`. Add the service worker URL to the `pages.yml` smoke step.
+   Checkpoint: same four commands plus the size gate.
+7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
+   Writes `m1-evidence.md`. T-041 needs a decision on the Czech text reviewer (A7); T-042 on CPU slowdown calibration (A6).
+   Checkpoint: same four commands; every box under "Completion criteria" in `tasks.md` is ticked except the deploy line.
+8. Merge `feature/solar-year-m1` to `master` and push
+   Waits for step 7. A push to `master` starts the Pages workflow.
+   Check the Pages run, its smoke step, and the Solar year CI run; direct requests to all routes and `poker/` return 200.
+   Then tick the last box in `tasks.md` and run `validate_spec.py status` (the spec must show no open task).
+9. Clean up: remove this worktree and branch, the scratch files and this plan
+   Run `git worktree remove` from the main checkout, then `git branch -d feature/solar-year-m1`.
