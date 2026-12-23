@@ -1,5 +1,5 @@
 import { dateAfter, offsetMinutes } from '#lib/clock/civil.ts';
-import { coverageStatus } from '#lib/model/coverage.ts';
+import { coverageStatus, presetSite } from '#lib/model/coverage.ts';
 import { shadow, sunAltAz, type ObserverPoint } from '#lib/model/geometry.ts';
 import { equationOfTimeMin } from '#lib/model/noon.ts';
 import { bandOf, buildRows, withDeltas, type DayRow } from '#lib/model/rows.ts';
@@ -10,7 +10,7 @@ import type { ClockReadout, Req, ResultBundle, Res, Snapshot } from '#lib/worker
 
 /**
  * The work behind every request, shared by the worker and the main-thread fallback, so both give the same answer.
- * `resolveObserver` turns an observer into a point; preset sites are added by T-024, until then only custom observers resolve.
+ * `resolveObserver` turns a preset or custom observer into a point, or null for an unknown preset.
  */
 export interface ComputeContext {
 	provider: SunProvider;
@@ -22,7 +22,10 @@ export interface ComputeContext {
 export function createContext(overrides: Partial<ComputeContext> = {}): ComputeContext {
 	return {
 		provider: createEarthProvider(),
-		resolveObserver: (o) => (o.kind === 'custom' ? { latitudeDeg: o.latitudeDeg, longitudeEastDeg: o.longitudeEastDeg, ...(o.poleMeridianEastDeg !== undefined ? { poleMeridianEastDeg: o.poleMeridianEastDeg } : {}) } : null),
+		resolveObserver: (o) => {
+			const p = o.kind === 'custom' ? o : presetSite(o.siteId);
+			return p ? { latitudeDeg: p.latitudeDeg, longitudeEastDeg: p.longitudeEastDeg, ...(p.poleMeridianEastDeg !== undefined ? { poleMeridianEastDeg: p.poleMeridianEastDeg } : {}) } : null;
+		},
 		rowMemo: new Map(),
 		...overrides
 	};

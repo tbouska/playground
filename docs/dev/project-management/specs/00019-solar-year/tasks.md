@@ -230,7 +230,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx playwright test tests/e2e/language.spec.ts` checks the `html` `lang` attribute before first paint and after mount for a stored English preference and for an English link, focus and instant kept on switch, and no Czech flash
   - Outcome: `npx playwright test` passes 7 tests in Chromium (stored preference and English link set `lang` with the app bundle blocked, no Czech screen text ever appears, switching keeps route, link instant and focus and survives a reload); `prefs.test.ts` passes 16; `npm run check` 0 errors. `static/boot.js` already did its part and is unchanged. Added `content/lang.svelte.ts` (shared UI language) and `withLang` in `scenario/url.ts` (rewrites only the link language); the smoke test now expects the Czech title. The layout renders the screen title as `h1`. T-025 must call `store.setLang` from the switch once it creates the store, which keeps its own copy of the language. `Prefs.magnify` defaults to 10 as in the design, but `initialState` still sets `magnifyK` 1 (T-027 to settle). Not checked: focus in Safari and Firefox.
 
-- [ ] T-024 Add observer presets and custom observer validation
+- [x] T-024 Add observer presets and custom observer validation
   - Requirements: REQ-008
   - Depends on: T-018
   - Location: `src/lib/data/sites.json`, `src/lib/scenario/actions.ts`, `tests/unit/sites.test.ts`
@@ -238,6 +238,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Details: each preset records `approximate: true` for city centers and a `source` field; verify each coordinate against one named gazetteer and record the source (design open decision: any difference above 0.05 degrees is corrected). Custom coordinates: latitude validated to [-90, 90], longitude normalized to [-180, 180), civil zone or fixed offset required.
   - Acceptance criteria: REQ-008 criteria 1, 2, 4
   - Verify: `npx vitest run tests/unit/sites.test.ts` checks every preset against its source value, normalization of 190 to -170, rejection of latitude 91 and a custom site without a zone
+  - Outcome: `npx vitest run tests/unit/sites.test.ts` passes 38 tests; full run 249 unit tests, 7 browser tests, `npm run check` 0 errors, build passes. City coordinates were checked against English Wikipedia on 2026-12-23; all are within 0.05 degrees, so none changed. `meridian-15e`, `equator` and the poles are definitions; both poles use pole meridian 0. The table is read by `model/coverage.ts` (`presetSite`), the store (`presetClock`) and the worker, which now resolves presets; one coordinator test used `pribram` as its unknown observer and now uses `atlantis`. `createCustomSite` requires a civil zone or fixed offset; T-025 must dispatch `set-clock` then `set-observer`, because `step` alone would let a custom observer keep the previous civil zone.
 
 - [ ] T-025 Build the scenario bar and the date and time controls
   - Requirements: REQ-001, REQ-005, REQ-006, REQ-010

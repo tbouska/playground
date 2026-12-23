@@ -1,4 +1,5 @@
 import type { Clock } from '#lib/clock/civil.ts';
+import { presetSite } from '#lib/model/coverage.ts';
 import {
 	clockFitsObserver, isDateString, isEarthVariant, isNum, isSlug, MAX_COMPARE, MAX_DAYS, parseClock, parseObserver, parseRowClock, sameClock,
 	type EarthVariant, type Observer, type Scenario, type ViewState
@@ -24,8 +25,35 @@ export type ScenarioAction =
 
 export type StepResult = { ok: true; state: StoreState } | { ok: false; error: string };
 
-/** The default clock of a preset site, or undefined for an unknown site. Presets live in T-024; the seam keeps this file free of them. */
+/** The default clock of a preset site, or undefined for an unknown site. Tests pass their own table. */
 export type PresetClock = (siteId: string) => Clock | undefined;
+
+export const presetClock: PresetClock = (siteId) => presetSite(siteId)?.clock;
+
+/** A longitude in [-180, 180). One already there is returned as typed, without rounding noise. */
+export const normalizeLongitude = (deg: number) => (deg >= -180 && deg < 180 ? deg : ((((deg + 180) % 360) + 360) % 360) - 180);
+
+export type CustomSite =
+	| { ok: true; observer: Observer; clock: Clock }
+	| { ok: false; error: 'latitude' | 'longitude' | 'zone' | 'height' };
+
+/**
+ * A place the learner typed (REQ-008.2, .4). It has no zone of its own, so the caller must name a civil zone or a fixed offset.
+ * Dispatch `set-clock` with the returned clock, then `set-observer`.
+ */
+export function createCustomSite(latitudeDeg: number, longitudeDeg: number, clock: Clock | undefined, heightM = 0): CustomSite {
+	if (!isNum(latitudeDeg) || latitudeDeg < -90 || latitudeDeg > 90) return { ok: false, error: 'latitude' };
+	if (!isNum(longitudeDeg)) return { ok: false, error: 'longitude' };
+	const zoned = parseClock(clock);
+	if (!zoned || (zoned.kind !== 'civil' && zoned.kind !== 'fixed-offset')) return { ok: false, error: 'zone' };
+	const longitudeEastDeg = normalizeLongitude(longitudeDeg);
+	const observer = parseObserver({
+		kind: 'custom', bodyId: 'earth', datumId: 'wgs84', latitudeDeg, longitudeEastDeg, heightM,
+		// At a pole every direction is south or north: the entered longitude fixes where azimuth counts from.
+		...(Math.abs(latitudeDeg) === 90 ? { poleMeridianEastDeg: longitudeEastDeg } : {})
+	});
+	return observer ? { ok: true, observer, clock: zoned } : { ok: false, error: 'height' };
+}
 
 const reject = (error: string): StepResult => ({ ok: false, error });
 

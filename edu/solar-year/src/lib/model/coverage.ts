@@ -1,4 +1,21 @@
+import type { Clock } from '#lib/clock/civil.ts';
 import earth from '#lib/data/earth.json';
+import sites from '#lib/data/sites.json';
+
+/** A named place of the site list. `source` records where its coordinates were checked. */
+export interface ObserverPreset {
+	id: string;
+	latitudeDeg: number;
+	longitudeEastDeg: number;
+	datumId: 'wgs84';
+	clock: Clock;
+	approximate: boolean;
+	poleMeridianEastDeg?: number;
+	source: { name: string; article?: string; latitudeDeg: number; longitudeEastDeg: number; accessed?: string };
+}
+
+export const OBSERVER_PRESETS = sites as ObserverPreset[];
+export const presetSite = (id: string): ObserverPreset | undefined => OBSERVER_PRESETS.find((s) => s.id === id);
 
 /** The time span the Earth profile covers: [fromMs, toMs), UTC epoch milliseconds. */
 export const EARTH_COVERAGE = {

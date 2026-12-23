@@ -248,7 +248,7 @@ describe('the answers behind a request', () => {
 			const [res] = await collect(computeStream(ctx, req, WORKER));
 			return 'error' in res ? res.error.code : 'no-error';
 		};
-		expect(await code({ ...snapReq(1), scenario: scenario({ observer: { kind: 'preset', siteId: 'pribram' } }) })).toBe('unknown-observer');
+		expect(await code({ ...snapReq(1), scenario: scenario({ observer: { kind: 'preset', siteId: 'atlantis' } }) })).toBe('unknown-observer');
 		expect(await code(snapReq(1, { physics: { kind: 'real', bodyId: 'earth', profileId: 'earth-2000-2050', variant: 'circular' } }))).toBe('variant-unavailable');
 		expect(await code({ ...snapReq(1), group: 'annual' })).toBe('group-unavailable');
 		expect(await code(snapReq(1, { instantUtcMs: Date.UTC(2060, 0, 1) }))).toBe('out-of-coverage');
