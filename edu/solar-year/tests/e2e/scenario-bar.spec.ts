@@ -51,6 +51,14 @@ test('a_time_shown_twice_offers_both_offsets', async ({ page }) => {
 	await expect(readout(page)).toHaveText('25 October 2026, 02:30 (Europe/Prague, UTC+01:00)');
 });
 
+test('a_prompt_goes_away_when_the_clock_changes', async ({ page }) => {
+	await open(page);
+	await jump(page, '2026-10-25', '02:30');
+	await expect(page.getByRole('alert')).toContainText('happens twice');
+	await page.getByLabel('Clock', { exact: true }).selectOption('civil:America/New_York');
+	await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
 test('find_solar_noon_lands_on_the_transit', async ({ page }) => {
 	await open(page);
 	await page.getByRole('button', { name: 'Find solar noon' }).click();

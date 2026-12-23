@@ -18,8 +18,12 @@
 	let draftDate = $derived(wall.date);
 	let draftTime = $derived(wall.time);
 	/** A typed time that the clock skips or shows twice: nothing changes until one of these is chosen. */
-	let choice = $state<{ message: MessageId; typed: string; options: { label: string; ms: number }[] } | null>(null);
-	let noNoon = $state(false);
+	type Choice = { message: MessageId; typed: string; options: { label: string; ms: number }[] };
+	let asked = $state<{ revision: number; choice: Choice } | null>(null);
+	let noNoonAt = $state<number | null>(null);
+	// Both belong to the selection they were made for: any change elsewhere takes them away.
+	const choice = $derived(asked?.revision === store.revision ? asked.choice : null);
+	const noNoon = $derived(noNoonAt === store.revision);
 
 	const encode = (c: Clock) => (c.kind === 'civil' ? `civil:${c.zoneId}` : c.kind === 'fixed-offset' ? `fixed:${c.offsetMinutes}` : c.kind);
 	const decode = (v: string): Clock | undefined => {
@@ -37,28 +41,27 @@
 	const offsets = Array.from({ length: 105 }, (_, i) => -720 + i * 15);
 	const custom = $derived(store.scenario.observer.kind === 'custom');
 
-	function select(ms: number, commit = true) {
-		choice = null;
-		noNoon = false;
-		selectInstant(store, ms, commit);
-	}
+	const select = (ms: number, commit = true) => selectInstant(store, ms, commit);
 
 	function jump(e: SubmitEvent) {
 		e.preventDefault();
 		const r = resolveWall(rowClock, draftDate, draftTime);
 		if (r.kind === 'ok') return select(r.instantMs);
 		const label = (ms: number) => wallAt(rowClock, ms).time;
-		choice = r.kind === 'gap'
-			? { message: 'gap.message', typed: draftTime, options: [{ label: t(ui.lang, 'gap.use', { time: label(r.nextValidMs) }), ms: r.nextValidMs }] }
-			: {
-					message: 'fold.message', typed: draftTime,
-					options: [r.firstMs, r.secondMs].map((ms) => ({ label: t(ui.lang, 'fold.choose', { time: label(ms), offset: formatOffset(clockOffset(rowClock, ms)) }), ms }))
-				};
+		asked = {
+			revision: store.revision,
+			choice: r.kind === 'gap'
+				? { message: 'gap.message', typed: draftTime, options: [{ label: t(ui.lang, 'gap.use', { time: label(r.nextValidMs) }), ms: r.nextValidMs }] }
+				: {
+						message: 'fold.message', typed: draftTime,
+						options: [r.firstMs, r.secondMs].map((ms) => ({ label: t(ui.lang, 'fold.choose', { time: label(ms), offset: formatOffset(clockOffset(rowClock, ms)) }), ms }))
+					}
+		};
 	}
 
 	function findNoon() {
 		const ms = noonOn(store.scenario.observer, rowClock, wall.date);
-		if (ms === null) noNoon = true;
+		if (ms === null) noNoonAt = store.revision;
 		else select(ms);
 	}
 
@@ -214,7 +217,8 @@
 
 	<p class="tabular-nums">
 		<strong>{t(ui.lang, 'readout.label')}:</strong>
-		<span data-testid="readout">{readoutText}</span>
+		<!-- A link from another version shows its differences before any computed figure (REQ-001.5). -->
+		<span data-testid="readout">{session.showVersionNotice ? '–' : readoutText}</span>
 		<span data-testid="updating" role="status">{session.results.updating ? t(ui.lang, 'status.updating') : ''}</span>
 	</p>
 	{#if failure}<p class="error" role="alert">{t(ui.lang, failure === 'out-of-coverage' ? 'error.coverage' : 'error.figures')}</p>{/if}

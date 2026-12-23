@@ -46,6 +46,16 @@ test('another_reference_day_moves_the_zero_and_the_minutes_of_the_table', async 
 	await expect(last).toHaveText('±0 min');
 });
 
+test('a_clock_change_is_not_a_solar_shift', async ({ page }) => {
+	await open(page);
+	await page.getByLabel('Date', { exact: true }).fill('2026-03-27');
+	await page.getByRole('button', { name: 'Jump to date' }).click();
+	await expect(page.locator('tbody tr').first()).toHaveAttribute('data-date', '2026-03-27');
+	// 29 March moves the clocks an hour; the sunrise itself comes about 2 minutes earlier each day.
+	for (const day of ['2026-03-29', '2026-03-30', '2026-04-02'])
+		await expect(page.locator(`tbody tr[data-date="${day}"] [data-column="sunrise-shift"]`)).toHaveText(/^−([4-9]|1[0-4]) min$/);
+});
+
 test('the_plot_is_hidden_when_the_reference_has_no_sunrise', async ({ page }) => {
 	await open(page);
 	await page.getByLabel('Place', { exact: true }).selectOption('pole-north');

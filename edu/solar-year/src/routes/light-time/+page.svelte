@@ -29,12 +29,16 @@
 	const failure = $derived(session?.error('rows:main'));
 	const all = $derived(bundle?.rows ?? []);
 	const pages = $derived(Math.max(1, Math.ceil(all.length / PAGE)));
-	// A new window starts on its first page.
-	let page = $derived((session?.store.view.fromDate, session?.store.view.days, 0));
+	// A new window starts on its first page. The key is a string, so other changes leave the page alone.
+	const windowKey = $derived(`${session?.store.view.fromDate}|${session?.store.view.days}`);
+	let page = $derived.by(() => {
+		void windowKey;
+		return 0;
+	});
 	const shown = $derived(all.slice(page * PAGE, (page + 1) * PAGE));
 	const axisMs = $derived(Math.max(86_400_000, ...all.map((r) => r.endMs - r.startMs)));
 	const reference = $derived(referenceRow(all, session?.store.view.baselineDate));
-	const zero = $derived(reference ? sunTimes(reference) : null);
+	const zero = $derived(reference ? sunTimes(reference, reference.utcOffsetsMin[0]) : null);
 </script>
 
 <main data-route="light-time" data-transport={session?.results.transport}>
@@ -53,7 +57,9 @@
 		{/if}
 		<ScenarioBar {session} />
 		{#if failure}<p role="alert">{t(ui.lang, failure === 'range-too-large' ? 'error.range' : 'error.figures')}</p>{/if}
-		{#if !session.showVersionNotice && bundle?.rowClock}
+		{#if !session.showVersionNotice}
+			<!-- Shown also without rows: the window buttons are the way out of a window that cannot be computed. -->
+			{@const clock = bundle?.rowClock ?? session.store.view.rowClock}
 			<h2>{t(ui.lang, 'rows.title')}</h2>
 			{#if pages > 1}
 				<div class="pages">
@@ -62,9 +68,11 @@
 					<button type="button" disabled={page >= pages - 1} onclick={() => (page += 1)}>{t(ui.lang, 'rows.next-page')}</button>
 				</div>
 			{/if}
-			<DayRows {session} rows={shown} clock={bundle.rowClock} {axisMs} />
-			<DeltaPlot {session} rows={shown} {all} {axisMs} />
-			<EventTable rows={shown} {all} clock={bundle.rowClock} {zero} />
+			<DayRows {session} rows={shown} {clock} {axisMs} />
+			{#if reference}
+				<DeltaPlot {session} rows={shown} {all} {axisMs} />
+				<EventTable rows={shown} {all} {clock} {zero} offset={reference.utcOffsetsMin[0]} />
+			{/if}
 		{/if}
 	{/if}
 </main>

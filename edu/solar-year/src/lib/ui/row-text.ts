@@ -28,16 +28,19 @@ export const timesIn = (row: DayRow, c: Column, clock: RowClock) => eventsIn(row
 export const dayName = (lang: Lang, label: string) => formatDate(lang, Date.parse(label));
 
 export interface SunTimes {
-	/** Time elapsed from the start of the row, in milliseconds. */
+	/** Milliseconds after midnight of the row's date, on the UTC offset asked for. */
 	rise: number;
 	set: number;
 }
 
-/** The one sunrise and the one sunset of a row, in that order, or null when the row has no such pair to compare. */
-export function sunTimes(row: DayRow): SunTimes | null {
+/**
+ * The one sunrise and the one sunset of a row, in that order, or null when the row has no such pair to compare. Rows that are
+ * compared must use one offset, the reference day's: then a clock change does not show as a solar shift.
+ */
+export function sunTimes(row: DayRow, offsetMin: number): SunTimes | null {
 	const [rise, set] = (['sunrise', 'sunset'] as const).map((c) => {
 		const found = eventsIn(row, c);
-		return found.length === 1 ? found[0].instantUtcMs - row.startMs : null;
+		return found.length === 1 ? found[0].instantUtcMs - Date.parse(row.label) + offsetMin * 60_000 : null;
 	});
 	return rise !== null && set !== null && rise < set ? { rise, set } : null;
 }

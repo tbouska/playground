@@ -26,6 +26,13 @@ describe('selection', () => {
 		expect(wallAt(prague, t!).time.startsWith('11:4')).toBe(true);
 	});
 
+	test('previous_day_passes_over_a_skipped_calendar_day', () => {
+		const apia: RowClock = { kind: 'civil', zoneId: 'Pacific/Apia' };
+		const r = resolveWall(apia, '2011-12-31', '12:00');
+		if (r.kind !== 'ok') throw new Error(r.kind);
+		expect(wallAt(apia, shiftDays(apia, r.instantMs, -1)).date).toBe('2011-12-29');
+	});
+
 	test('times_round_to_the_nearest_minute_and_never_leave_their_day', () => {
 		const utc: RowClock = { kind: 'earth-utc' };
 		expect(wallAt(utc, Date.UTC(2026, 11, 13, 11, 58, 30))).toEqual({ date: '2026-12-13', time: '11:59' });

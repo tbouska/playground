@@ -95,8 +95,11 @@ export function parseObserver(x: unknown): Observer | null {
 /** A custom observer has no default zone, so it needs a civil clock with a known zone or a fixed offset (T-018 clock rules). */
 export const clockFitsObserver = (o: Observer, c: Clock) => o.kind === 'preset' || c.kind === 'civil' || c.kind === 'fixed-offset';
 
+/** Far wider than the covered years, and narrow enough that every date stays a four-digit year on any clock. */
+export const isInstant = (x: unknown): x is number => isNum(x) && x >= Date.UTC(1900, 0, 1) && x < Date.UTC(2200, 0, 1);
+
 export function parseScenario(x: unknown): Scenario | null {
-	if (!isObj(x) || x.schemaVersion !== 1 || !isNum(x.instantUtcMs) || Math.abs(x.instantUtcMs) > 8.64e15) return null;
+	if (!isObj(x) || x.schemaVersion !== 1 || !isInstant(x.instantUtcMs)) return null;
 	const observer = parseObserver(x.observer);
 	const clock = parseClock(x.clock);
 	const p = x.physics;

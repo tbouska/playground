@@ -85,6 +85,28 @@ test('the_year_is_summed_up_and_shown_page_by_page', async ({ page }) => {
 	await expect(page.getByTestId('summary')).toContainText(/December 2026/);
 	await page.getByRole('button', { name: 'Next page' }).click();
 	await expect(tableRows(page).first()).toHaveAttribute('data-date', '2026-02-07');
+	// Selecting a day on a later page stays on that page.
+	await days(page).nth(1).click();
+	await expect(page.getByTestId('readout')).toContainText('8 February 2026');
+	await expect(page.getByText('Page 2 of 10')).toBeVisible();
+});
+
+test('a_year_without_a_worker_says_so_and_can_be_left', async ({ page }) => {
+	await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }));
+	await page.goto('./light-time');
+	await expect(page.locator('main')).toHaveAttribute('data-transport', 'inline');
+	await expect(tableRows(page)).toHaveCount(7);
+	await page.getByRole('button', { name: 'Whole year' }).click();
+	await expect(page.getByRole('alert')).toContainText('at most 120 days');
+	await page.getByRole('button', { name: '7 days' }).click();
+	await expect(tableRows(page)).toHaveCount(7);
+});
+
+test('a_fixed_offset_table_names_its_offset', async ({ page }) => {
+	await open(page);
+	await page.getByLabel('Place', { exact: true }).selectOption('meridian-15e');
+	await page.getByLabel('Clock', { exact: true }).selectOption('fixed:60');
+	await expect(page.locator('caption')).toHaveText('Times on the UTC+01:00 clock');
 });
 
 test('the_lesson_window_runs_from_1_december_to_6_january', async ({ page }) => {

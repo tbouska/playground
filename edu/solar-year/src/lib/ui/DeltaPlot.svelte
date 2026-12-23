@@ -16,8 +16,9 @@
 	const store = $derived(session.store);
 	const k = $derived(store.view.magnifyK);
 	const reference = $derived(referenceRow(all, store.view.baselineDate));
-	const zero = $derived(reference ? sunTimes(reference) : null);
-	const times = $derived(rows.map(sunTimes));
+	const offset = $derived(reference?.utcOffsetsMin[0] ?? 0);
+	const zero = $derived(reference ? sunTimes(reference, offset) : null);
+	const times = $derived(rows.map((r) => sunTimes(r, offset)));
 	const x = (ms: number) => (ms / axisMs) * WIDTH;
 
 	/** One series: its points, its unbroken runs, and whether a point fell outside the drawing. */

@@ -55,6 +55,43 @@ describe('scenario store history', () => {
 		}
 	});
 
+	test('a_long_drag_writes_the_link_rarely_and_ends_on_the_last_position', () => {
+		vi.useFakeTimers();
+		const store = make();
+		for (let i = 1; i <= 200; i++) {
+			move(store, i, false);
+			vi.advanceTimersByTime(10);
+		}
+		store.commit();
+		expect(history.length).toBeLessThan(10);
+		expect(history.at(-1)![1]).toBe(encodeScenario(store.scenario, store.view, versions));
+		vi.useRealTimers();
+	});
+
+	test('back_to_a_start_entry_with_a_bad_link_restores_the_start', () => {
+		vi.stubGlobal('location', { href: 'http://x/light-time#v1=bad', hash: '#v1=bad' });
+		const store = make('#v1=bad');
+		move(store, 10, true);
+		expect(store.restoreFromLocation()).toBe(true);
+		expect(store.scenario.instantUtcMs).toBe(NOW);
+		expect(store.linkError).toBe('invalid');
+	});
+
+	test('back_keeps_the_language_the_learner_chose', () => {
+		const { scenario, view } = initialState(NOW, presetClock);
+		const hash = encodeScenario(scenario, view, versions, 'cs');
+		const store = make();
+		store.setLang('en');
+		vi.stubGlobal('location', { href: `http://x/light-time${hash}`, hash });
+		expect(store.restoreFromLocation()).toBe(true);
+		expect(store.lang).toBe('en');
+	});
+
+	test('a_link_with_an_instant_far_outside_the_covered_years_is_refused', () => {
+		const { scenario, view } = initialState(NOW, presetClock);
+		expect(make(encodeScenario({ ...scenario, instantUtcMs: 8.64e15 }, view, versions)).linkError).toBe('invalid');
+	});
+
 	test('the_magnifier_starts_at_ten', () => {
 		expect(make().view.magnifyK).toBe(10);
 	});

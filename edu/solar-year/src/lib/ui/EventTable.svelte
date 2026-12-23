@@ -1,12 +1,13 @@
 <script lang="ts">
 	import type { RowClock } from '#lib/clock/civil.ts';
+	import { formatOffset } from '#lib/clock/format.ts';
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
 	import type { DayRow } from '#lib/model/rows.ts';
 	import { change, COLUMNS, dayName, duration, eventName, rowNote, shift, sunTimes, timesIn, type SunTimes } from '#lib/ui/row-text.ts';
 
 	/** `rows` is the page shown; `all` is the whole window, which the summary reads. `zero` holds the reference times. */
-	let { rows, all, clock, zero }: { rows: DayRow[]; all: DayRow[]; clock: RowClock; zero: SunTimes | null } = $props();
+	let { rows, all, clock, zero, offset }: { rows: DayRow[]; all: DayRow[]; clock: RowClock; zero: SunTimes | null; offset: number } = $props();
 	const shiftOf = (at: SunTimes | null, key: 'rise' | 'set') => (at && zero ? shift(ui.lang, at[key] - zero[key]) : '–');
 
 	type Best = { row: DayRow; text: string } | null;
@@ -23,8 +24,9 @@
 		}
 		return found ? { row: found, text: show(found) } : null;
 	}
-	/** Minutes after midnight of the one sunrise or sunset of the row, or null. */
+	/** Clock minutes after midnight of the row's sunrise or sunset. A day whose light wraps past midnight takes no part. */
 	const minuteOfDay = (r: DayRow, column: 'sunrise' | 'sunset') => {
+		if (!sunTimes(r, 0)) return null;
 		const text = timesIn(r, column, clock);
 		return /^\d\d:\d\d$/.test(text) ? Number(text.slice(0, 2)) * 60 + Number(text.slice(3)) : null;
 	};
@@ -55,7 +57,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div class="scroll" role="region" aria-label={t(ui.lang, 'table.label')} tabindex="0">
 	<table>
-		<caption>{t(ui.lang, 'table.caption', { clock: clock.kind === 'civil' ? clock.zoneId : 'UTC' })}</caption>
+		<caption>{t(ui.lang, 'table.caption', { clock: clock.kind === 'civil' ? clock.zoneId : formatOffset(clock.kind === 'fixed-offset' ? clock.offsetMinutes : 0) })}</caption>
 		<thead>
 			<tr>
 				<th scope="col">{t(ui.lang, 'bar.date')}</th>
@@ -77,7 +79,7 @@
 					<td data-column="daylight">{duration(ui.lang, row.daylightS)}</td>
 					<td data-column="change">{change(ui.lang, row.deltaDaylightS)}</td>
 					{#if zero}
-						{@const at = sunTimes(row)}
+						{@const at = sunTimes(row, offset)}
 						<td data-column="sunrise-shift">{shiftOf(at, 'rise')}</td>
 						<td data-column="sunset-shift">{shiftOf(at, 'set')}</td>
 					{/if}

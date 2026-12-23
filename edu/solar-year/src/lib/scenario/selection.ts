@@ -45,7 +45,12 @@ export function onDate(c: RowClock, ms: number, date: string): number {
 	return r.kind === 'ok' ? r.instantMs : r.kind === 'gap' ? r.nextValidMs : r.firstMs;
 }
 
-export const shiftDays = (c: RowClock, ms: number, days: number) => onDate(c, ms, dateAfter(wallAt(c, ms).date, days).label);
+export function shiftDays(c: RowClock, ms: number, days: number): number {
+	const { date } = wallAt(c, ms);
+	const to = onDate(c, ms, dateAfter(date, days).label);
+	// A skipped calendar day resolves forward, possibly back onto the day left: then pass over it.
+	return wallAt(c, to).date === date ? onDate(c, ms, dateAfter(date, days * 2).label) : to;
+}
 
 /** Start and end of a calendar day; a skipped day has no length. */
 export function dayOf(c: RowClock, date: string): { startMs: number; endMs: number } {

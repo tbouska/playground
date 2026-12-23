@@ -39,20 +39,51 @@ export function createScenarioStore(o: StoreOptions) {
 	let linkError = $state<'unsupported-version' | 'invalid' | null>(decoded && 'error' in decoded ? decoded.error : null);
 	let lastError = $state<string | null>(null);
 
-	function writeLink(commit: boolean) {
+	/** Set once the learner picks a language: an older entry's language no longer applies. */
+	let chosen = o.lang !== undefined;
+	let pending: ReturnType<typeof setTimeout> | undefined;
+	let writtenAt = 0;
+
+	function write(push: boolean) {
+		clearTimeout(pending);
+		pending = undefined;
+		writtenAt = Date.now();
 		const url = new URL(location.href);
 		url.hash = encodeScenario(state.scenario, state.view, o.versions, lang);
-		// The first move of a slider opens one new entry and later moves replace it, so Back returns to the last commit.
-		void (provisional ? replaceState : pushState)(url, {});
+		try {
+			void (push ? pushState : replaceState)(url, {});
+		} catch (e) {
+			// A browser may refuse many writes in a short time. The figures stand; the next change writes the link again.
+			console.warn('the link was not updated', e);
+		}
+	}
+
+	// The first move of a slider opens one new entry and later moves replace it, so Back returns to the last commit.
+	// Those replacements are spaced out: Safari refuses more than about 100 history writes in 30 seconds.
+	function writeLink(commit: boolean) {
+		const wait = writtenAt + 350 - Date.now();
+		if (!provisional || commit || wait <= 0) write(!provisional);
+		else {
+			clearTimeout(pending);
+			pending = setTimeout(() => write(false), wait);
+		}
 		provisional = !commit;
 	}
 
-	function restoreFromLocation(): boolean {
+	/** Writes a spaced-out move now and keeps the entry. */
+	function commit() {
+		if (pending !== undefined) write(false);
 		provisional = false;
-		// The entry the visit started on may carry no link: it stands for the state at the start.
-		if (!location.hash && location.href === startHref) {
+	}
+
+	function restoreFromLocation(): boolean {
+		clearTimeout(pending);
+		pending = undefined;
+		provisional = false;
+		// The entry the visit started on may carry no usable link: it stands for the state at the start.
+		if (!ok && location.href === startHref) {
 			state = { ...initial, revision: state.revision + 1 };
-			linkError = null;
+			linkError = decoded && 'error' in decoded ? decoded.error : null;
 			return true;
 		}
 		if (!location.hash) return false;
@@ -64,7 +95,7 @@ export function createScenarioStore(o: StoreOptions) {
 		state = { scenario: d.scenario, view: d.view, revision: state.revision + 1 };
 		versionDiff = d.versionDiff;
 		linkError = null;
-		if (d.lang) lang = d.lang;
+		if (d.lang && !chosen) lang = d.lang;
 		return true;
 	}
 
@@ -91,12 +122,11 @@ export function createScenarioStore(o: StoreOptions) {
 			return true;
 		},
 		/** Keeps a slider position: its history entry stays, and the next change opens a new one. */
-		commit() {
-			provisional = false;
-		},
+		commit,
 		/** The language the next link carries. LangSwitch rewrites the current link itself. */
 		setLang(next: 'cs' | 'en') {
 			lang = next;
+			chosen = true;
 		},
 		/** Re-reads the link after Back or Forward. A link that does not decode leaves the state as it is. */
 		restoreFromLocation,

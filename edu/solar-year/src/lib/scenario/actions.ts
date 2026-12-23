@@ -1,7 +1,7 @@
 import type { Clock } from '#lib/clock/civil.ts';
 import { presetSite } from '#lib/model/coverage.ts';
 import {
-	clockFitsObserver, isDateString, isEarthVariant, isNum, isSlug, MAX_COMPARE, MAX_DAYS, parseClock, parseObserver, parseRowClock, sameClock,
+	clockFitsObserver, isDateString, isEarthVariant, isInstant, isNum, isSlug, MAX_COMPARE, MAX_DAYS, parseClock, parseObserver, parseRowClock, sameClock,
 	type EarthVariant, type Observer, type Scenario, type ViewState
 } from '#lib/scenario/types.ts';
 
@@ -80,7 +80,7 @@ export function step(state: StoreState, action: ScenarioAction, presetClock: Pre
 
 	switch (action.type) {
 		case 'set-instant':
-			return isNum(action.instantUtcMs) && Math.abs(action.instantUtcMs) <= 8.64e15 ? accept({ instantUtcMs: action.instantUtcMs }) : reject('the instant is not a valid time');
+			return isInstant(action.instantUtcMs) ?accept({ instantUtcMs: action.instantUtcMs }) : reject('the instant is not a valid time');
 
 		case 'set-observer': {
 			const observer = parseObserver(action.observer);
