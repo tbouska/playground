@@ -6,3 +6,4 @@
 
 - **solar-year**: Czech and English message catalogs, checked for parity on every CI run
 - **solar-year**: local number, date and 24-hour time formats; typed numbers accept the Czech decimal comma
+- **solar-year**: Czech / English switch on every screen, remembered on the device and carried by shared links

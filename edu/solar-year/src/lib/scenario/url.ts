@@ -31,6 +31,21 @@ export function encodeScenario(s: Scenario, view: ViewState, v: LinkVersions, la
 	return `#${PREFIX}${toBase64Url(JSON.stringify({ scenario: s, view, versions: v, lang }))}`;
 }
 
+/** The same link with another language, or null when the fragment carries no readable scenario. All other fields stay as they are. */
+export function withLang(fragment: string, lang: 'cs' | 'en'): string | null {
+	const body = fragment.startsWith('#') ? fragment.slice(1) : fragment;
+	if (body.length > MAX_FRAGMENT_CHARS || !body.startsWith(PREFIX)) return null;
+	const json = fromBase64Url(body.slice(PREFIX.length));
+	if (json === null) return null;
+	try {
+		const raw: unknown = JSON.parse(json);
+		if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null;
+		return `#${PREFIX}${toBase64Url(JSON.stringify({ ...raw, lang }))}`;
+	} catch {
+		return null;
+	}
+}
+
 /**
  * Reads a link fragment. The payload is untrusted: every field is checked and copied, so an invalid link gives an error and
  * never a half-built scenario. `versionDiff` lists the versions the link was made with that differ from the running ones.

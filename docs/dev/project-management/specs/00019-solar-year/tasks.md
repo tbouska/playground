@@ -220,7 +220,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx vitest run tests/unit/format.test.ts` covers `12,5`, `12.5`, `1 234,5`, an ambiguous `1,234` and non-numeric input
   - Outcome: `npx vitest run tests/unit/format.test.ts` passes 19 tests; `npm run check` 0 errors. Tabular numerals are a `.tabular-nums` class (also on tables) in `app.css`. Choice made here: `1,234` is refused as ambiguous in English, and read as 1.234 in Czech, where the comma is the decimal mark (a longitude such as `14,421` must work). Nothing in the app calls these functions yet.
 
-- [ ] T-023 Add preferences, the language switch and first-paint language
+- [x] T-023 Add preferences, the language switch and first-paint language
   - Requirements: REQ-001, REQ-011, REQ-013
   - Depends on: T-018, T-021, T-002
   - Location: `src/lib/storage/prefs.ts`, `src/lib/ui/LangSwitch.svelte`, `static/boot.js`, `src/routes/+layout.svelte`, `tests/unit/prefs.test.ts`, `tests/e2e/language.spec.ts`
@@ -228,6 +228,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Details: content renders after mount from synchronous `localStorage` or the `lang=` value in the fragment; no wrong-language text is prerendered.
   - Acceptance criteria: REQ-001 criterion 4; REQ-011 criteria 1, 2; REQ-013 criterion 5
   - Verify: `npx playwright test tests/e2e/language.spec.ts` checks the `html` `lang` attribute before first paint and after mount for a stored English preference and for an English link, focus and instant kept on switch, and no Czech flash
+  - Outcome: `npx playwright test` passes 7 tests in Chromium (stored preference and English link set `lang` with the app bundle blocked, no Czech screen text ever appears, switching keeps route, link instant and focus and survives a reload); `prefs.test.ts` passes 16; `npm run check` 0 errors. `static/boot.js` already did its part and is unchanged. Added `content/lang.svelte.ts` (shared UI language) and `withLang` in `scenario/url.ts` (rewrites only the link language); the smoke test now expects the Czech title. The layout renders the screen title as `h1`. T-025 must call `store.setLang` from the switch once it creates the store, which keeps its own copy of the language. `Prefs.magnify` defaults to 10 as in the design, but `initialState` still sets `magnifyK` 1 (T-027 to settle). Not checked: focus in Safari and Firefox.
 
 - [ ] T-024 Add observer presets and custom observer validation
   - Requirements: REQ-008
