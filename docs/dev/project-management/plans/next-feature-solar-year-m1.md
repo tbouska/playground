@@ -11,24 +11,30 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
 2. Session A: T-021 to T-024 (messages, formatting, preferences, observer presets) DONE 2026-12-23.
    Checkpoint: `npm test`, `npm run check` and `npm run build` pass; T-021 to T-024 checked with Outcome lines.
    T-024 supplies the site table and the `resolveObserver` seam that T-019 left open.
->>> 3. Session B: T-025 to T-027 (scenario bar, day rows and event table, delta plot)
+3. Session B: T-025 to T-027 (scenario bar, day rows and event table, delta plot) DONE 2026-12-23.
    First use of the worker. Add a Playwright check that a real Worker answers under the CSP, and Back/Forward restores the link.
    Checkpoint: same three commands plus `npx playwright test`.
    From Session A, when T-025 creates the store: call `store.setLang` from `LangSwitch`.
    Dispatch `set-clock`, then `set-observer`, for a custom site from `createCustomSite`.
    Refuse a link with an unknown preset id (observer or compare) as `invalid`.
    T-027: `initialState` sets `magnifyK` 1; the design and `Prefs.magnify` say 10.
-4. Session C: T-028 to T-031 (clock and noon panels, sundial, teaching variants and analemma, site comparison)
+>>> 4. Session C: T-028 to T-031 (clock and noon panels, sundial, teaching variants and analemma, site comparison)
    Annual and analemma groups stop returning `group-unavailable`.
+   From Session B: a new result group or compare slot must join the slot list of `ui/session.svelte.ts`,
+   or its views never swap in. Pick dates with `selectInstant`; show times with `wallAt` or `toMinute`.
    Checkpoint: same four commands.
 5. Session D: T-032 to T-036 (St Lucy lesson and source records, Calendar page, How we know, start screen, progress)
    T-032 must record the USNO and Horizons terms of use (open item 5 of the M0 evidence).
    Checkpoint: same four commands.
 6. Session E: T-037 to T-040 (service worker, offline status, size gate, privacy and CSP checks)
    Use `$app/manifest`, `$app/env` and `$app/paths`, not `$service-worker`. Add the service worker URL to the `pages.yml` smoke step.
+   Gap found in Session B: `design.md` puts custom coordinates in a link only after a share preview, and no task
+   builds one. Today they are in the address bar. Decide in T-040: build the preview or amend the design.
    Checkpoint: same four commands plus the size gate.
 7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
    Writes `m1-evidence.md`. T-041 needs a decision on the Czech text reviewer (A7); T-042 on CPU slowdown calibration (A6).
+   Not checked in Session B, for T-041: Safari and Firefox (history writes while a slider moves, focus), screen reader,
+   narrow screen, and the switch to the main-thread fallback when a running worker crashes.
    Checkpoint: same four commands; every box under "Completion criteria" in `tasks.md` is ticked except the deploy line.
 8. Merge `feature/solar-year-m1` to `master` and push
    Waits for step 7. A push to `master` starts the Pages workflow.
