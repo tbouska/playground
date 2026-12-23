@@ -211,13 +211,14 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx vitest run tests/unit/i18n.test.ts` covers Czech and English plurals and the check failing on a deliberately removed key
   - Outcome: `npx vitest run tests/unit/i18n.test.ts` passes 8 tests (Czech forms 1 den, 2 dny, 5 dní, 1,5 dne; check fails on a removed key, a safety string removed from both languages, a placeholder mismatch and bad ICU syntax). `npm run check:content` passes and is a CI step; `npm run check` 0 errors. Deviations: no lesson strings exist yet, so T-032 must add its own to the parity check (lesson files) or to `REQUIRED`; `edu/solar-year/CHANGELOG.md` was added. The Czech strings are agent drafts awaiting the developer's review (A7).
 
-- [ ] T-022 Add number, date and time formatting and locale-aware numeric input
+- [x] T-022 Add number, date and time formatting and locale-aware numeric input
   - Requirements: REQ-011
   - Depends on: T-021
   - Location: `src/lib/clock/format.ts`, `tests/unit/format.test.ts`
   - Details: `Intl`-based formatting for `cs-CZ` and `en-GB`, 24-hour time, tabular numerals; a parser that accepts the Czech decimal comma and unambiguous English numeric input and returns an error with a local example for anything else.
   - Acceptance criteria: REQ-011 criterion 5
   - Verify: `npx vitest run tests/unit/format.test.ts` covers `12,5`, `12.5`, `1 234,5`, an ambiguous `1,234` and non-numeric input
+  - Outcome: `npx vitest run tests/unit/format.test.ts` passes 19 tests; `npm run check` 0 errors. Tabular numerals are a `.tabular-nums` class (also on tables) in `app.css`. Choice made here: `1,234` is refused as ambiguous in English, and read as 1.234 in Czech, where the comma is the decimal mark (a longitude such as `14,421` must work). Nothing in the app calls these functions yet.
 
 - [ ] T-023 Add preferences, the language switch and first-paint language
   - Requirements: REQ-001, REQ-011, REQ-013

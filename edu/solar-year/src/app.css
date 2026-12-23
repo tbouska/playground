@@ -17,3 +17,9 @@ body {
 	margin: 0;
 	font-family: 'Source Sans 3', system-ui, sans-serif;
 }
+
+/* Times and figures in columns. */
+.tabular-nums,
+table {
+	font-variant-numeric: tabular-nums;
+}
