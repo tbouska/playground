@@ -249,7 +249,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx playwright test tests/e2e/scenario-bar.spec.ts` covers the gap and fold prompts, Find solar noon landing on the transit, slider then Back restoring the committed selection, and an "Updating" status during a delayed worker response
   - Outcome: `npx playwright test` passes 17 tests in Chromium, 9 of them in `scenario-bar.spec.ts` (gap and fold wait for a choice, Find solar noon reads 11:58 and apparent solar 12:00, slider then Back and Forward, "Updating" with the old figure during a delayed answer, custom place, refused unknown preset). A real Worker answers under the CSP with no console error, which closes the T-019 limit; `npm run check` 0 errors; unit tests pass. Deviations: added `ui/session.svelte.ts` (store, worker, fallback), `scenario/selection.ts`, unit tests for it and for the store, and the Svelte plugin in `vitest.config.ts`; the bar is mounted on the Light & Time route. History: the first move of a slider pushes one entry and later moves replace it, because replacing from the start would overwrite the committed entry Back must restore. Arrow keys commit on Enter or on leaving the slider. Not checked: main-thread fallback in a browser.
 
-- [ ] T-026 Build the day rows and the accessible event table
+- [x] T-026 Build the day rows and the accessible event table
   - Requirements: REQ-003
   - Depends on: T-025
   - Location: `src/lib/ui/DayRows.svelte`, `src/lib/ui/EventTable.svelte`, `src/routes/light-time/+page.svelte`, `tests/e2e/day-rows.spec.ts`
@@ -257,6 +257,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Details: one strip per day on one horizontal elapsed-time axis with daylight, civil, nautical and astronomical twilight and night; every band has a text label or texture; marker for each crossing and transit linked to the shared selection; a focused row shows actual event times, elapsed daylight and the signed change from the previous row; 7-day, lesson-length and yearly windows with a yearly summary and a paginated table; Previous day, Next day and Jump to date work without the plot; DST rows label the skipped or repeated clock time and UTC offsets.
   - Acceptance criteria: REQ-003 criteria 1, 2, 4, 5, 8
   - Verify: `npx playwright test tests/e2e/day-rows.spec.ts` checks a keyboard-only walk of the rows, the table values equal the bundle values, a 25-hour row label, and the yearly paginated table
+  - Outcome: `npx playwright test` passes 22 tests in Chromium, 5 of them in `day-rows.spec.ts` (keyboard walk and select, table cells equal to the worker's rows, 25-hour label with the repeated hour, yearly summary with 10 pages, St Lucy window of 37 days); `npm run check` 0 errors; unit tests pass. Deviations: added `ui/row-text.ts`, `offsetChange` in `clock/civil.ts`, `rowClock` in the rows bundle, and `selectInstant` and minute rounding in `scenario/selection.ts`, which the bar now uses too. Pages hold 37 days, strips and table alike. The summary shows for every window, so the St Lucy window names its extremes (REQ-003.9 values stay tested by T-014). Not checked: screen reader, narrow screen, forced colors (T-041).
 
 - [ ] T-027 Build the magnified delta plot
   - Requirements: REQ-003

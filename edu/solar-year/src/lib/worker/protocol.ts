@@ -42,6 +42,8 @@ export interface ResultBundle {
 	/** The rows of `rowsRange`. In a partial result that is the chunk just finished, in the final result the whole range. */
 	rows?: DayRow[];
 	rowsRange?: { fromDate: string; days: number };
+	/** The clock the rows were built on, so old rows are never read on a newer clock. */
+	rowClock?: RowClock;
 	annual?: unknown; // filled by T-028
 	analemma?: unknown; // filled by T-030
 }

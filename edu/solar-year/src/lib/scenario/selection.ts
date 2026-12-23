@@ -3,6 +3,7 @@ import { dateAfter, dayBoundaries, offsetMinutes, resolveLocal, type LocalResolu
 import { presetSite } from '#lib/model/coverage.ts';
 import { solarNoon } from '#lib/model/noon.ts';
 import { createEarthProvider } from '#lib/provider/earth.ts';
+import type { ScenarioStore } from '#lib/scenario/store.svelte.ts';
 import type { Observer } from '#lib/scenario/types.ts';
 
 const MS_PER_MIN = 60_000;
@@ -10,10 +11,24 @@ const MS_PER_DAY = 86_400_000;
 
 export const clockOffset = (c: RowClock, ms: number) => (c.kind === 'civil' ? offsetMinutes(c.zoneId, ms) : c.kind === 'fixed-offset' ? c.offsetMinutes : 0);
 
+/** A clock reading to the nearest minute, without leaving its day: every time on screen is rounded this way. */
+export function toMinute(localMs: number): number {
+	const rounded = Math.round(localMs / MS_PER_MIN) * MS_PER_MIN;
+	return Math.floor(rounded / MS_PER_DAY) === Math.floor(localMs / MS_PER_DAY) ? rounded : rounded - MS_PER_MIN;
+}
+
 /** Date (YYYY-MM-DD) and time (HH:MM) that the clock shows at an instant. */
 export function wallAt(c: RowClock, ms: number): { date: string; time: string } {
-	const iso = new Date(ms + clockOffset(c, ms) * MS_PER_MIN).toISOString();
+	const iso = new Date(toMinute(ms + clockOffset(c, ms) * MS_PER_MIN)).toISOString();
 	return { date: iso.slice(0, 10), time: iso.slice(11, 16) };
+}
+
+/** Every control ends here: the window follows the selected day, then the instant changes, as one history entry. */
+export function selectInstant(store: ScenarioStore, ms: number, commit = true): void {
+	const { date } = wallAt(store.view.rowClock, ms);
+	const { fromDate, days } = store.view;
+	if (date < fromDate || date > dateAfter(fromDate, days - 1).label) store.dispatch({ type: 'set-window', fromDate: date, days }, false);
+	store.dispatch({ type: 'set-instant', instantUtcMs: ms }, commit);
 }
 
 /** A typed wall time to an instant: `ok`, or a `gap` or `fold` that the learner must decide. */

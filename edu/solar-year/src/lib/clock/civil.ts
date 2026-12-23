@@ -59,6 +59,13 @@ function transitionBetween(zoneId: string, loMs: number, hiMs: number): number {
 	return hi;
 }
 
+/** The clock change inside [startMs, endMs): its instant and the offsets before and after, or null when there is none. */
+export function offsetChange(zoneId: string, startMs: number, endMs: number): { atMs: number; fromMin: number; toMin: number } | null {
+	const fromMin = offsetMinutes(zoneId, startMs);
+	const toMin = offsetMinutes(zoneId, endMs - 1);
+	return fromMin === toMin ? null : { atMs: transitionBetween(zoneId, startMs, endMs - 1), fromMin, toMin };
+}
+
 /**
  * Wall-clock time in a zone to an instant. A wall time skipped by a clock change is a `gap` (the next valid instant is the
  * change itself); a wall time shown twice is a `fold` with both instants. Months are 1 to 12.

@@ -144,7 +144,7 @@ export async function* computeStream(ctx: ComputeContext, req: Req, opts: Stream
 				yield { revision: req.revision, group: req.group, partial: true, bundle: await bundleOf(ctx, req, { rows: chunk, rowsRange: { fromDate: dateAfter(range.fromDate, offset).label, days: n } }) };
 			}
 		}
-		yield { revision: req.revision, group: req.group, bundle: await bundleOf(ctx, req, { rows: withDeltas(all), rowsRange: range }) };
+		yield { revision: req.revision, group: req.group, bundle: await bundleOf(ctx, req, { rows: withDeltas(all), rowsRange: range, rowClock }) };
 	} catch (e) {
 		yield err(req, 'computation-failed', e instanceof Error ? e.message : String(e));
 	}

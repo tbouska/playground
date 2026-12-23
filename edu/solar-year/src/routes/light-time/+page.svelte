@@ -2,8 +2,13 @@
 	import { onMount, untrack } from 'svelte';
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
+	import DayRows from '#lib/ui/DayRows.svelte';
+	import EventTable from '#lib/ui/EventTable.svelte';
 	import ScenarioBar from '#lib/ui/ScenarioBar.svelte';
 	import { getSession, type Session } from '#lib/ui/session.svelte.ts';
+
+	/** A longer window is shown page by page; the 37-day lesson window still fits one page. */
+	const PAGE = 37;
 
 	let session = $state.raw<Session | null>(null);
 	onMount(() => {
@@ -18,6 +23,14 @@
 	});
 
 	const linkError = $derived(session?.store.linkError);
+	const bundle = $derived(session?.bundle('rows:main'));
+	const failure = $derived(session?.error('rows:main'));
+	const all = $derived(bundle?.rows ?? []);
+	const pages = $derived(Math.max(1, Math.ceil(all.length / PAGE)));
+	// A new window starts on its first page.
+	let page = $derived((session?.store.view.fromDate, session?.store.view.days, 0));
+	const shown = $derived(all.slice(page * PAGE, (page + 1) * PAGE));
+	const axisMs = $derived(Math.max(86_400_000, ...all.map((r) => r.endMs - r.startMs)));
 </script>
 
 <main data-route="light-time" data-transport={session?.results.transport}>
@@ -35,13 +48,38 @@
 			</div>
 		{/if}
 		<ScenarioBar {session} />
+		{#if failure}<p role="alert">{t(ui.lang, failure === 'range-too-large' ? 'error.range' : 'error.figures')}</p>{/if}
+		{#if !session.showVersionNotice && bundle?.rowClock}
+			<h2>{t(ui.lang, 'rows.title')}</h2>
+			{#if pages > 1}
+				<div class="pages">
+					<button type="button" disabled={page === 0} onclick={() => (page -= 1)}>{t(ui.lang, 'rows.previous-page')}</button>
+					<span>{t(ui.lang, 'rows.page', { page: page + 1, pages })}</span>
+					<button type="button" disabled={page >= pages - 1} onclick={() => (page += 1)}>{t(ui.lang, 'rows.next-page')}</button>
+				</div>
+			{/if}
+			<DayRows {session} rows={shown} clock={bundle.rowClock} {axisMs} />
+			<EventTable rows={shown} {all} clock={bundle.rowClock} />
+		{/if}
 	{/if}
 </main>
 
 <style>
 	main {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
 		padding: var(--space-4);
+	}
+
+	.pages {
+		display: flex;
+		gap: var(--space-3);
+		align-items: center;
+	}
+
+	button {
+		min-height: var(--size-target);
+		font: inherit;
 	}
 </style>

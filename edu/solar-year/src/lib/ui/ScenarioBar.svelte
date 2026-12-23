@@ -5,7 +5,7 @@
 	import { ui } from '#lib/content/lang.svelte.ts';
 	import { OBSERVER_PRESETS } from '#lib/model/coverage.ts';
 	import { createCustomSite } from '#lib/scenario/actions.ts';
-	import { clockOffset, dayOf, noonOn, onDate, resolveWall, shiftDays, wallAt } from '#lib/scenario/selection.ts';
+	import { clockOffset, dayOf, noonOn, onDate, resolveWall, selectInstant, shiftDays, toMinute, wallAt } from '#lib/scenario/selection.ts';
 	import type { Session } from '#lib/ui/session.svelte.ts';
 
 	let { session }: { session: Session } = $props();
@@ -37,14 +37,10 @@
 	const offsets = Array.from({ length: 105 }, (_, i) => -720 + i * 15);
 	const custom = $derived(store.scenario.observer.kind === 'custom');
 
-	/** Every control ends here: the window follows the selected day, then the instant changes, as one history entry. */
 	function select(ms: number, commit = true) {
 		choice = null;
 		noNoon = false;
-		const { date } = wallAt(rowClock, ms);
-		const { fromDate, days } = store.view;
-		if (date < fromDate || date > dateAfter(fromDate, days - 1).label) store.dispatch({ type: 'set-window', fromDate: date, days }, false);
-		store.dispatch({ type: 'set-instant', instantUtcMs: ms }, commit);
+		selectInstant(store, ms, commit);
 	}
 
 	function jump(e: SubmitEvent) {
@@ -128,9 +124,8 @@
 	const readout = $derived(snapshot?.clocks.find((c) => c.clock === store.scenario.clock.kind) ?? snapshot?.clocks[0]);
 	const readoutText = $derived.by(() => {
 		if (!readout) return '';
-		// Solar clocks carry fractions of a minute: round them, so apparent solar noon reads 12:00.
-		const solar = readout.clock === 'local-mean-solar' || readout.clock === 'apparent-solar';
-		const ms = solar ? Math.round(readout.localMs / 60_000) * 60_000 : readout.localMs;
+		// Rounded, so apparent solar noon reads 12:00.
+		const ms = toMinute(readout.localMs);
 		const clock = { kind: readout.clock, zoneId: readout.zoneId, offsetMinutes: readout.utcOffsetMin } as Clock;
 		return `${formatDate(ui.lang, ms)}, ${formatTime(ui.lang, ms)} (${clockName(clock)}, ${formatOffset(readout.utcOffsetMin)})`;
 	});
