@@ -5,6 +5,7 @@
 	import { ui } from '#lib/content/lang.svelte.ts';
 	import { withLang } from '#lib/scenario/url.ts';
 	import { loadPrefs, savePrefs } from '#lib/storage/prefs.ts';
+	import { currentSession } from '#lib/ui/session.svelte.ts';
 
 	/** `title` is the screen title in the current language; it is announced after a switch. */
 	let { title }: { title: string } = $props();
@@ -17,6 +18,8 @@
 	function choose(lang: Lang) {
 		// Stored even when already shown: the language may come from a link, and pressing it is a choice.
 		savePrefs({ ...loadPrefs(), lang });
+		ui.chosen = lang;
+		currentSession()?.store.setLang(lang);
 		if (lang === ui.lang) return;
 		ui.lang = lang;
 		document.documentElement.lang = lang;

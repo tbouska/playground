@@ -1,7 +1,7 @@
 import { pushState, replaceState } from '$app/navigation';
 import { initialState, step, type PresetClock, type ScenarioAction, type StoreState } from '#lib/scenario/actions.ts';
 import type { LinkVersions } from '#lib/scenario/types.ts';
-import { decodeScenario, encodeScenario, type VersionDiff } from '#lib/scenario/url.ts';
+import { decodeScenario, encodeScenario, type DecodeResult, type VersionDiff } from '#lib/scenario/url.ts';
 
 export interface StoreOptions {
 	versions: LinkVersions;
@@ -10,6 +10,7 @@ export interface StoreOptions {
 	/** `location.hash` at start; empty or absent starts from the defaults. */
 	fragment?: string;
 	lang?: 'cs' | 'en';
+	magnifyK?: number;
 }
 
 /**
@@ -18,10 +19,21 @@ export interface StoreOptions {
  * committed selection. Create it on the client (it reads and writes the location), never during prerender.
  */
 export function createScenarioStore(o: StoreOptions) {
-	const decoded = o.fragment ? decodeScenario(o.fragment, o.versions) : null;
+	/** A decoded link that also names only places this build knows. */
+	const read = (fragment: string): DecodeResult => {
+		const d = decodeScenario(fragment, o.versions);
+		if ('error' in d) return d;
+		const known = [d.scenario.observer, ...d.view.compare].every((p) => p.kind !== 'preset' || o.presetClock(p.siteId) !== undefined);
+		return known ? d : { error: 'invalid' };
+	};
+	const decoded = o.fragment ? read(o.fragment) : null;
 	const ok = decoded && !('error' in decoded) ? decoded : null;
+	const initial = initialState(o.nowMs, o.presetClock, o.magnifyK);
+	const startHref = typeof location === 'undefined' ? '' : location.href;
+	/** True while the current history entry holds a slider position that is not committed yet. */
+	let provisional = false;
 
-	let state = $state<StoreState>(ok ? { scenario: ok.scenario, view: ok.view, revision: 0 } : initialState(o.nowMs, o.presetClock));
+	let state = $state<StoreState>(ok ? { scenario: ok.scenario, view: ok.view, revision: 0 } : initial);
 	let lang = $state<'cs' | 'en' | undefined>(ok?.lang ?? o.lang);
 	let versionDiff = $state<VersionDiff>(ok?.versionDiff ?? []);
 	let linkError = $state<'unsupported-version' | 'invalid' | null>(decoded && 'error' in decoded ? decoded.error : null);
@@ -30,11 +42,21 @@ export function createScenarioStore(o: StoreOptions) {
 	function writeLink(commit: boolean) {
 		const url = new URL(location.href);
 		url.hash = encodeScenario(state.scenario, state.view, o.versions, lang);
-		void (commit ? pushState : replaceState)(url, {});
+		// The first move of a slider opens one new entry and later moves replace it, so Back returns to the last commit.
+		void (provisional ? replaceState : pushState)(url, {});
+		provisional = !commit;
 	}
 
 	function restoreFromLocation(): boolean {
-		const d = decodeScenario(location.hash, o.versions);
+		provisional = false;
+		// The entry the visit started on may carry no link: it stands for the state at the start.
+		if (!location.hash && location.href === startHref) {
+			state = { ...initial, revision: state.revision + 1 };
+			linkError = null;
+			return true;
+		}
+		if (!location.hash) return false;
+		const d = read(location.hash);
 		if ('error' in d) {
 			linkError = d.error;
 			return false;
@@ -68,9 +90,13 @@ export function createScenarioStore(o: StoreOptions) {
 			writeLink(commit);
 			return true;
 		},
+		/** Keeps a slider position: its history entry stays, and the next change opens a new one. */
+		commit() {
+			provisional = false;
+		},
+		/** The language the next link carries. LangSwitch rewrites the current link itself. */
 		setLang(next: 'cs' | 'en') {
 			lang = next;
-			writeLink(false);
 		},
 		/** Re-reads the link after Back or Forward. A link that does not decode leaves the state as it is. */
 		restoreFromLocation,

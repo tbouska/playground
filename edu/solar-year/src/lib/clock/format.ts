@@ -17,6 +17,13 @@ export function formatTime(lang: Lang, ms: number, timeZone = 'UTC', seconds = f
 	}).format(ms);
 }
 
+/** A UTC offset such as `UTC+01:00`; fractions of a minute are rounded. */
+export function formatOffset(minutes: number): string {
+	const m = Math.abs(Math.round(minutes));
+	const pad = (n: number) => String(n).padStart(2, '0');
+	return `UTC${Math.round(minutes) < 0 ? '−' : '+'}${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+}
+
 export const NUMBER_EXAMPLE: Record<Lang, string> = { cs: '12,5', en: '12.5' };
 
 export type ParsedNumber = { ok: true; value: number } | { ok: false; reason: 'invalid' | 'ambiguous'; example: string };

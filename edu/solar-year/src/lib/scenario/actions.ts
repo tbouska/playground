@@ -57,7 +57,7 @@ export function createCustomSite(latitudeDeg: number, longitudeDeg: number, cloc
 
 const reject = (error: string): StepResult => ({ ok: false, error });
 
-export function initialState(nowMs: number, presetClock: PresetClock): StoreState {
+export function initialState(nowMs: number, presetClock: PresetClock, magnifyK = 10): StoreState {
 	const clock: Clock = presetClock('pribram') ?? { kind: 'earth-utc' };
 	const rowClock = parseRowClock(clock) ?? { kind: 'earth-utc' as const };
 	return {
@@ -65,7 +65,7 @@ export function initialState(nowMs: number, presetClock: PresetClock): StoreStat
 			schemaVersion: 1, instantUtcMs: nowMs, observer: { kind: 'preset', siteId: 'pribram' }, physics: { kind: 'real', bodyId: 'earth', profileId: 'earth-2000-2050', variant: 'real' },
 			clock, calendar: { kind: 'proleptic-gregorian' }, layerProfileId: 'earth-standard'
 		},
-		view: { fromDate: new Date(nowMs).toISOString().slice(0, 10), days: 7, rowClock, magnifyK: 1, panel: 'summary', compare: [] },
+		view: { fromDate: new Date(nowMs).toISOString().slice(0, 10), days: 7, rowClock, magnifyK, panel: 'summary', compare: [] },
 		revision: 0
 	};
 }
