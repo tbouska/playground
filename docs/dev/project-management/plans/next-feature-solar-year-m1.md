@@ -4,11 +4,11 @@ Scope: spec 00019-solar-year, tasks T-021 to T-044 only, in `edu/solar-year`. No
 Each step below is one fresh session. A session ends at its checkpoint: tick the tasks in `tasks.md`, commit, then stop.
 Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year`, then say which step you run.
 
->>> 1. Decide the SvelteKit 3 design differences (design amendment or implementation notes)
+1. Decide the SvelteKit 3 design differences (design amendment or implementation notes) DONE 2026-12-23.
    Source: "Open items" 2 in `specs/00019-solar-year/m0-evidence.md`.
    Recommended: accept as implementation notes. An amendment of `design.md` stales the design and tasks approvals.
    Do this before step 2 so a session does not stop on a stale plan.
-2. Session A: T-021 to T-024 (messages, formatting, preferences, observer presets)
+>>> 2. Session A: T-021 to T-024 (messages, formatting, preferences, observer presets)
    Checkpoint: `npm test`, `npm run check` and `npm run build` pass; T-021 to T-024 checked with Outcome lines.
    T-024 supplies the site table and the `resolveObserver` seam that T-019 left open.
 3. Session B: T-025 to T-027 (scenario bar, day rows and event table, delta plot)
