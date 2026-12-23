@@ -10,3 +10,4 @@
 - **solar-year**: observer presets, with Příbram on Prague time as the default
 - **solar-year**: Light & Time controls for place, clock, date and time, with solar noon and a prompt for skipped or repeated times; links and Back restore the selection
 - **solar-year**: one strip per day with daylight and twilight, and a table of the same times for 7 days, the St Lucy window or a whole year
+- **solar-year**: a plot of sunrise and sunset shifts from a chosen day, magnified ×10, with the real minutes in the table

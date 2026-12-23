@@ -3,6 +3,8 @@
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
 	import DayRows from '#lib/ui/DayRows.svelte';
+	import DeltaPlot from '#lib/ui/DeltaPlot.svelte';
+	import { referenceRow, sunTimes } from '#lib/ui/row-text.ts';
 	import EventTable from '#lib/ui/EventTable.svelte';
 	import ScenarioBar from '#lib/ui/ScenarioBar.svelte';
 	import { getSession, type Session } from '#lib/ui/session.svelte.ts';
@@ -31,6 +33,8 @@
 	let page = $derived((session?.store.view.fromDate, session?.store.view.days, 0));
 	const shown = $derived(all.slice(page * PAGE, (page + 1) * PAGE));
 	const axisMs = $derived(Math.max(86_400_000, ...all.map((r) => r.endMs - r.startMs)));
+	const reference = $derived(referenceRow(all, session?.store.view.baselineDate));
+	const zero = $derived(reference ? sunTimes(reference) : null);
 </script>
 
 <main data-route="light-time" data-transport={session?.results.transport}>
@@ -59,7 +63,8 @@
 				</div>
 			{/if}
 			<DayRows {session} rows={shown} clock={bundle.rowClock} {axisMs} />
-			<EventTable rows={shown} {all} clock={bundle.rowClock} />
+			<DeltaPlot {session} rows={shown} {all} {axisMs} />
+			<EventTable rows={shown} {all} clock={bundle.rowClock} {zero} />
 		{/if}
 	{/if}
 </main>

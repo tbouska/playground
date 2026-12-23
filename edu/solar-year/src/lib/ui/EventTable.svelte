@@ -3,10 +3,11 @@
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
 	import type { DayRow } from '#lib/model/rows.ts';
-	import { change, COLUMNS, dayName, duration, eventName, rowNote, timesIn } from '#lib/ui/row-text.ts';
+	import { change, COLUMNS, dayName, duration, eventName, rowNote, shift, sunTimes, timesIn, type SunTimes } from '#lib/ui/row-text.ts';
 
-	/** `rows` is the page shown; `all` is the whole window, which the summary reads. */
-	let { rows, all, clock }: { rows: DayRow[]; all: DayRow[]; clock: RowClock } = $props();
+	/** `rows` is the page shown; `all` is the whole window, which the summary reads. `zero` holds the reference times. */
+	let { rows, all, clock, zero }: { rows: DayRow[]; all: DayRow[]; clock: RowClock; zero: SunTimes | null } = $props();
+	const shiftOf = (at: SunTimes | null, key: 'rise' | 'set') => (at && zero ? shift(ui.lang, at[key] - zero[key]) : '–');
 
 	type Best = { row: DayRow; text: string } | null;
 	/** The first row with the smallest (or largest) value; rows without a value take no part. */
@@ -61,6 +62,10 @@
 				{#each COLUMNS as column (column)}<th scope="col">{eventName(ui.lang, column)}</th>{/each}
 				<th scope="col">{t(ui.lang, 'rows.daylight')}</th>
 				<th scope="col">{t(ui.lang, 'rows.change')}</th>
+				{#if zero}
+					<th scope="col">{t(ui.lang, 'table.sunrise-shift')}</th>
+					<th scope="col">{t(ui.lang, 'table.sunset-shift')}</th>
+				{/if}
 				<th scope="col">{t(ui.lang, 'table.note')}</th>
 			</tr>
 		</thead>
@@ -71,6 +76,11 @@
 					{#each COLUMNS as column (column)}<td data-column={column}>{timesIn(row, column, clock)}</td>{/each}
 					<td data-column="daylight">{duration(ui.lang, row.daylightS)}</td>
 					<td data-column="change">{change(ui.lang, row.deltaDaylightS)}</td>
+					{#if zero}
+						{@const at = sunTimes(row)}
+						<td data-column="sunrise-shift">{shiftOf(at, 'rise')}</td>
+						<td data-column="sunset-shift">{shiftOf(at, 'set')}</td>
+					{/if}
 					<td class="note">{rowNote(ui.lang, row, clock)}</td>
 				</tr>
 			{/each}
@@ -98,6 +108,11 @@
 	table {
 		border-collapse: collapse;
 		white-space: nowrap;
+	}
+
+	/* At the start, where it shows before the table is scrolled. */
+	caption {
+		text-align: start;
 	}
 
 	th,

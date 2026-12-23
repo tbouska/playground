@@ -122,5 +122,16 @@
 	"summary.longest": "Longest daylight",
 	"summary.earliest-sunset": "Earliest sunset",
 	"summary.latest-sunrise": "Latest sunrise",
-	"error.range": "Without a background worker at most 120 days can be shown. Choose a shorter period."
+	"error.range": "Without a background worker at most 120 days can be shown. Choose a shorter period.",
+	"delta.title": "Sunrise and sunset shifts",
+	"delta.reference": "Reference day",
+	"delta.scale": "Scale ×{k}.",
+	"delta.help": "The upright line is the time on the reference day. Times are compared as time elapsed since the day began. The real minutes are in the table.",
+	"delta.legend": "Solid line: sunrise. Dashed line: sunset.",
+	"delta.image": "Plot of the shifts; the table holds the same values.",
+	"delta.clipped": "Some points are off the plot.",
+	"delta.unsupported": "The reference day does not have one sunrise and one sunset, so the shifts cannot be compared.",
+	"row.shift": "{sign}{m} min",
+	"table.sunrise-shift": "Sunrise shift",
+	"table.sunset-shift": "Sunset shift"
 }

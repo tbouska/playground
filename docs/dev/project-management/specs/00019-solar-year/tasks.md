@@ -259,13 +259,14 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx playwright test tests/e2e/day-rows.spec.ts` checks a keyboard-only walk of the rows, the table values equal the bundle values, a 25-hour row label, and the yearly paginated table
   - Outcome: `npx playwright test` passes 22 tests in Chromium, 5 of them in `day-rows.spec.ts` (keyboard walk and select, table cells equal to the worker's rows, 25-hour label with the repeated hour, yearly summary with 10 pages, St Lucy window of 37 days); `npm run check` 0 errors; unit tests pass. Deviations: added `ui/row-text.ts`, `offsetChange` in `clock/civil.ts`, `rowClock` in the rows bundle, and `selectInstant` and minute rounding in `scenario/selection.ts`, which the bar now uses too. Pages hold 37 days, strips and table alike. The summary shows for every window, so the St Lucy window names its extremes (REQ-003.9 values stay tested by T-014). Not checked: screen reader, narrow screen, forced colors (T-041).
 
-- [ ] T-027 Build the magnified delta plot
+- [x] T-027 Build the magnified delta plot
   - Requirements: REQ-003
   - Depends on: T-026
   - Location: `src/lib/ui/DeltaPlot.svelte`, `tests/e2e/delta-plot.spec.ts`
   - Details: secondary plot aligned to the rows with `x = zeroLine + k × (eventTime − referenceTime)`, a visible scale such as ×10 and a distinct zero line; the series breaks on missing or ambiguous matches; actual minute deltas stay in the table; magnification changes only the position, never events, durations, tables or exports; hidden when the basis or reference does not support a meaningful comparison.
   - Acceptance criteria: REQ-003 criteria 6, 7
   - Verify: `npx playwright test tests/e2e/delta-plot.spec.ts` toggles the magnifier and asserts table values unchanged and the plot hidden for an unsupported basis
+  - Outcome: `npx playwright test` passes 26 tests in Chromium, 4 of them in `delta-plot.spec.ts` (magnifier off changes plot positions tenfold and leaves the table text unchanged, another reference day moves the minutes, plot hidden at the North Pole, series breaks at the start of the Tromsø polar night); `npm test` 259 pass, `npm run check` 0 errors, `npm run build` passes. The magnifier starts on at ×10 (`Prefs.magnify`, design default; `initialState` follows it) and off means ×1. Shifts compare time elapsed since the day began, so a clock change does not show as a solar shift; the minutes are two new table columns. The reference day is selectable (`set-baseline`), by default the first row of the window. Not checked: screen reader, narrow screen (T-041).
 
 - [ ] T-028 Build the clock panel, the annual noon curve and the noon panel
   - Requirements: REQ-005, REQ-006

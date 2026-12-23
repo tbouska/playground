@@ -26,6 +26,12 @@ describe('selection', () => {
 		expect(wallAt(prague, t!).time.startsWith('11:4')).toBe(true);
 	});
 
+	test('times_round_to_the_nearest_minute_and_never_leave_their_day', () => {
+		const utc: RowClock = { kind: 'earth-utc' };
+		expect(wallAt(utc, Date.UTC(2026, 11, 13, 11, 58, 30))).toEqual({ date: '2026-12-13', time: '11:59' });
+		expect(wallAt(utc, Date.UTC(2026, 11, 13, 23, 59, 45))).toEqual({ date: '2026-12-13', time: '23:59' });
+	});
+
 	test('unknown_place_has_no_noon', () => {
 		expect(noonOn({ kind: 'preset', siteId: 'atlantis' }, prague, '2026-12-13')).toBeNull();
 	});

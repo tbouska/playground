@@ -27,6 +27,30 @@ export const eventsIn = (row: DayRow, c: Column) => row.events.filter((e) => col
 export const timesIn = (row: DayRow, c: Column, clock: RowClock) => eventsIn(row, c).map((e) => wallAt(clock, e.instantUtcMs).time).join(', ') || '–';
 export const dayName = (lang: Lang, label: string) => formatDate(lang, Date.parse(label));
 
+export interface SunTimes {
+	/** Time elapsed from the start of the row, in milliseconds. */
+	rise: number;
+	set: number;
+}
+
+/** The one sunrise and the one sunset of a row, in that order, or null when the row has no such pair to compare. */
+export function sunTimes(row: DayRow): SunTimes | null {
+	const [rise, set] = (['sunrise', 'sunset'] as const).map((c) => {
+		const found = eventsIn(row, c);
+		return found.length === 1 ? found[0].instantUtcMs - row.startMs : null;
+	});
+	return rise !== null && set !== null && rise < set ? { rise, set } : null;
+}
+
+/** The row the shifts are measured from: the chosen one while the window holds it, else the first. */
+export const referenceRow = (rows: DayRow[], label: string | undefined) => rows.find((r) => r.label === label) ?? rows[0];
+
+/** Signed shift against the reference, in whole minutes. */
+export function shift(lang: Lang, ms: number): string {
+	const m = Math.round(ms / 60_000);
+	return t(lang, 'row.shift', { sign: m === 0 ? '±' : m > 0 ? '+' : '−', m: Math.abs(m) });
+}
+
 export function duration(lang: Lang, seconds: number): string {
 	const total = Math.round(seconds / 60);
 	return t(lang, 'row.duration', { h: Math.floor(total / 60), m: total % 60 });

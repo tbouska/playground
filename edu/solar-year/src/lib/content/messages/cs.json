@@ -122,5 +122,16 @@
 	"summary.longest": "Nejdelší den",
 	"summary.earliest-sunset": "Nejčasnější západ",
 	"summary.latest-sunrise": "Nejpozdější východ",
-	"error.range": "Bez pracovního vlákna lze zobrazit nejvýše 120 dní. Zvolte kratší období."
+	"error.range": "Bez pracovního vlákna lze zobrazit nejvýše 120 dní. Zvolte kratší období.",
+	"delta.title": "Posuny východu a západu",
+	"delta.reference": "Srovnávací den",
+	"delta.scale": "Měřítko ×{k}.",
+	"delta.help": "Svislá čára je čas ve srovnávací den. Porovnává se doba uplynulá od začátku dne. Skutečné minuty jsou v tabulce.",
+	"delta.legend": "Plná čára: východ. Čárkovaná čára: západ.",
+	"delta.image": "Graf posunů; stejné hodnoty jsou v tabulce.",
+	"delta.clipped": "Některé body leží mimo graf.",
+	"delta.unsupported": "Ve srovnávací den není jeden východ a jeden západ, posuny proto nelze porovnat.",
+	"row.shift": "{sign}{m} min",
+	"table.sunrise-shift": "Posun východu",
+	"table.sunset-shift": "Posun západu"
 }
