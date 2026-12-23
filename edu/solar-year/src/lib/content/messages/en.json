@@ -126,7 +126,7 @@
 	"delta.title": "Sunrise and sunset shifts",
 	"delta.reference": "Reference day",
 	"delta.scale": "Scale ×{k}.",
-	"delta.help": "The upright line is the time on the reference day. Times are compared as time elapsed since the day began. The real minutes are in the table.",
+	"delta.help": "The upright line is the time on the reference day. All days are compared on the UTC offset of the reference day, so a clock change does not show as a shift. The real minutes are in the table.",
 	"delta.legend": "Solid line: sunrise. Dashed line: sunset.",
 	"delta.image": "Plot of the shifts; the table holds the same values.",
 	"delta.clipped": "Some points are off the plot.",

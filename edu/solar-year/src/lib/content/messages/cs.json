@@ -126,7 +126,7 @@
 	"delta.title": "Posuny východu a západu",
 	"delta.reference": "Srovnávací den",
 	"delta.scale": "Měřítko ×{k}.",
-	"delta.help": "Svislá čára je čas ve srovnávací den. Porovnává se doba uplynulá od začátku dne. Skutečné minuty jsou v tabulce.",
+	"delta.help": "Svislá čára je čas ve srovnávací den. Všechny dny se porovnávají v časovém posunu srovnávacího dne, takže změna času se jako posun neprojeví. Skutečné minuty jsou v tabulce.",
 	"delta.legend": "Plná čára: východ. Čárkovaná čára: západ.",
 	"delta.image": "Graf posunů; stejné hodnoty jsou v tabulce.",
 	"delta.clipped": "Některé body leží mimo graf.",
