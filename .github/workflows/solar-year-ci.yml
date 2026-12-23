@@ -35,6 +35,7 @@ jobs:
           cache-dependency-path: edu/solar-year/package-lock.json
       - run: npm ci
       - run: npm run check
+      - run: npm run check:content
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium

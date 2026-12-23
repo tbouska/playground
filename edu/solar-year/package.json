@@ -12,7 +12,8 @@
     "prebuild": "npm run version:write",
     "build": "vite build",
     "preview": "vite preview",
-    "precheck": "npm run version:write",
+    "check:content": "node scripts/check-content.ts",
+    "precheck":"npm run version:write",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run"
   },

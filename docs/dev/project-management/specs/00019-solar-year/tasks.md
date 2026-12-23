@@ -201,7 +201,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx vitest run tests/unit` passes with no network, `m0-evidence.md` exists, and the post-deploy smoke step of the Pages run is green
   - Outcome: all M0 gates pass, none failed; provider is astronomy-engine 2.1.19 (MIT); `modelErrorDeg` 0.0025 (measured p99 0.00231). `npm test` passes 168 tests in 14 files with no network, `npm run check` 0 errors, `m0-evidence.md` written, commit 1fbd41b pushed to `master`, Pages run 51183374862 green with the smoke step passing, Solar year CI run 51183375087 green, direct requests for the five routes and `poker/` return 200. Open items are listed in `m0-evidence.md` (worker and Back/Forward not yet run in a browser; SvelteKit 3 design amendment waits for the developer; USNO and Horizons terms of use not yet recorded). M1 is not started.
 
-- [ ] T-021 Add the message catalogs, the formatter and the content check
+- [x] T-021 Add the message catalogs, the formatter and the content check
   - Requirements: REQ-011
   - Depends on: T-020
   - Location: `src/lib/content/i18n.ts`, `src/lib/content/messages/cs.json`, `src/lib/content/messages/en.json`, `scripts/check-content.ts`, `tests/unit/i18n.test.ts`
@@ -209,6 +209,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Details: messages use stable IDs with named variables; locale, time zone, units and calendar are independent settings. `check-content.ts` fails on a missing key, a placeholder mismatch, or a missing safety or lesson string in either language; add it as a CI step and an `npm run check:content` script.
   - Acceptance criteria: REQ-011 criteria 3, 4
   - Verify: `npx vitest run tests/unit/i18n.test.ts` covers Czech and English plurals and the check failing on a deliberately removed key
+  - Outcome: `npx vitest run tests/unit/i18n.test.ts` passes 8 tests (Czech forms 1 den, 2 dny, 5 dní, 1,5 dne; check fails on a removed key, a safety string removed from both languages, a placeholder mismatch and bad ICU syntax). `npm run check:content` passes and is a CI step; `npm run check` 0 errors. Deviations: no lesson strings exist yet, so T-032 must add its own to the parity check (lesson files) or to `REQUIRED`; `edu/solar-year/CHANGELOG.md` was added. The Czech strings are agent drafts awaiting the developer's review (A7).
 
 - [ ] T-022 Add number, date and time formatting and locale-aware numeric input
   - Requirements: REQ-011
