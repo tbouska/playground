@@ -49,7 +49,14 @@ for (const [name, open] of [
 	});
 }
 
-test('switching_keeps_route_instant_and_focus', async ({ page }) => {
+test('choosing_the_language_of_a_link_stores_it', async ({ page }) => {
+	await page.goto(`./calendar${link({ lang: 'en' })}`);
+	await page.getByRole('button', { name: 'English' }).click();
+	await page.goto('./fieldwork');
+	await expect(heading(page)).toHaveText('Fieldwork');
+});
+
+test('switching_keeps_route_instant_and_focus',async ({ page }) => {
 	await page.goto(`./calendar${link({ scenario: { instantUtcMs: INSTANT }, lang: 'cs' })}`);
 	await expect(heading(page)).toHaveText('Kalendář pranostik');
 	const english = page.getByRole('button', { name: 'English' });

@@ -8,12 +8,16 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    Source: "Open items" 2 in `specs/00019-solar-year/m0-evidence.md`.
    Recommended: accept as implementation notes. An amendment of `design.md` stales the design and tasks approvals.
    Do this before step 2 so a session does not stop on a stale plan.
->>> 2. Session A: T-021 to T-024 (messages, formatting, preferences, observer presets)
+2. Session A: T-021 to T-024 (messages, formatting, preferences, observer presets) DONE 2026-12-23.
    Checkpoint: `npm test`, `npm run check` and `npm run build` pass; T-021 to T-024 checked with Outcome lines.
    T-024 supplies the site table and the `resolveObserver` seam that T-019 left open.
-3. Session B: T-025 to T-027 (scenario bar, day rows and event table, delta plot)
+>>> 3. Session B: T-025 to T-027 (scenario bar, day rows and event table, delta plot)
    First use of the worker. Add a Playwright check that a real Worker answers under the CSP, and Back/Forward restores the link.
    Checkpoint: same three commands plus `npx playwright test`.
+   From Session A, when T-025 creates the store: call `store.setLang` from `LangSwitch`.
+   Dispatch `set-clock`, then `set-observer`, for a custom site from `createCustomSite`.
+   Refuse a link with an unknown preset id (observer or compare) as `invalid`.
+   T-027: `initialState` sets `magnifyK` 1; the design and `Prefs.magnify` say 10.
 4. Session C: T-028 to T-031 (clock and noon panels, sundial, teaching variants and analemma, site comparison)
    Annual and analemma groups stop returning `group-unavailable`.
    Checkpoint: same four commands.

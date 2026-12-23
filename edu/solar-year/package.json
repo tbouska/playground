@@ -9,7 +9,7 @@
   "scripts": {
     "version:write": "node scripts/write-version.mjs",
     "dev": "npm run version:write && vite dev",
-    "prebuild": "npm run version:write",
+    "prebuild": "npm run version:write && npm run check:content",
     "build": "vite build",
     "preview": "vite preview",
     "check:content": "node scripts/check-content.ts",

@@ -8,20 +8,22 @@
 
 	/** `title` is the screen title in the current language; it is announced after a switch. */
 	let { title }: { title: string } = $props();
-	let switched = $state(false);
+	// Set only by a switch: a later route change is announced by SvelteKit, not twice.
+	let announced = $state('');
 
 	const choices: [Lang, string][] = [['cs', 'Čeština'], ['en', 'English']];
 
 	// No navigation and no re-keying: route, state and the focused button stay where they are.
 	function choose(lang: Lang) {
+		// Stored even when already shown: the language may come from a link, and pressing it is a choice.
+		savePrefs({ ...loadPrefs(), lang });
 		if (lang === ui.lang) return;
 		ui.lang = lang;
 		document.documentElement.lang = lang;
-		savePrefs({ ...loadPrefs(), lang });
 		// A language named in the link wins on reload, so the link has to follow the choice.
 		const hash = withLang(location.hash, lang);
 		if (hash) replaceState(new URL(hash, location.href), page.state);
-		switched = true;
+		announced = title;
 	}
 </script>
 
@@ -31,7 +33,7 @@
 		<button type="button" {lang} aria-pressed={ui.lang === lang} onclick={() => choose(lang)}>{name}</button>
 	{/each}
 </div>
-<p class="visually-hidden" role="status">{switched ? title : ''}</p>
+<p class="visually-hidden" role="status">{announced}</p>
 
 <style>
 	.switch {
