@@ -29,12 +29,19 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
 6. Session E: T-037 to T-040 (service worker, offline status, size gate, privacy and CSP checks)
    Use `$app/manifest`, `$app/env` and `$app/paths`, not `$service-worker`. Add the service worker URL to the `pages.yml` smoke step.
    Gap found in Session B: `design.md` puts custom coordinates in a link only after a share preview, and no task
-   builds one. Today they are in the address bar. Decide in T-040: build the preview or amend the design.
+   builds one (`design.md` line 205). Today they are in the address bar.
+   Decided 2026-12-24 (user): build the preview with T-040, no design change. The address bar leaves out custom
+   coordinates; a Share button shows what the link holds, then copies it. Reload and Back must still restore a
+   custom place (for example from history state). Check in a browser test: the address holds no coordinates
+   before the learner confirms. If `tasks.md` needs a new task, that needs a tasks re-approval.
    Checkpoint: same four commands plus the size gate.
 7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
    Writes `m1-evidence.md`. T-041 needs a decision on the Czech text reviewer (A7); T-042 on CPU slowdown calibration (A6).
-   Not checked in Session B, for T-041: Safari and Firefox (history writes while a slider moves, focus), screen reader,
-   narrow screen, and the switch to the main-thread fallback when a running worker crashes.
+   Czech strings in `messages/cs.json` are agent drafts (waiting for the user to review them or name a reviewer),
+   before the merge in step 8 publishes them.
+   Not checked in Session B, for T-041: screen reader and narrow screen.
+   2026-12-24: the browser suite passed 31 of 31 in Playwright WebKit (with Option+Tab, Safari's default for buttons).
+   Firefox crashes on start in the agent sandbox: open Light & Time in Firefox once (waiting for the user).
    Checkpoint: same four commands; every box under "Completion criteria" in `tasks.md` is ticked except the deploy line.
 8. Merge `feature/solar-year-m1` to `master` and push
    Waits for step 7. A push to `master` starts the Pages workflow.
