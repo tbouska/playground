@@ -59,6 +59,19 @@ test('a_prompt_goes_away_when_the_clock_changes', async ({ page }) => {
 	await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('a_crashed_worker_is_replaced_by_the_main_thread', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.Worker = class extends Worker {
+			postMessage() {
+				this.dispatchEvent(new ErrorEvent('error', { message: 'crashed' }));
+			}
+		};
+	});
+	await page.goto('./light-time');
+	await expect(page.locator('main')).toHaveAttribute('data-transport', 'inline');
+	await expect(page.locator('tbody tr')).toHaveCount(7);
+});
+
 test('find_solar_noon_lands_on_the_transit', async ({ page }) => {
 	await open(page);
 	await page.getByRole('button', { name: 'Find solar noon' }).click();
