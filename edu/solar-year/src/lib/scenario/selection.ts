@@ -1,10 +1,10 @@
 // The wall-clock reading of the selected instant on a row clock, and the way back. Every date and time control uses these.
 import { dateAfter, dayBoundaries, offsetMinutes, resolveLocal, type LocalResolution, type RowClock } from '#lib/clock/civil.ts';
 import { presetSite } from '#lib/model/coverage.ts';
-import { solarNoon } from '#lib/model/noon.ts';
-import { createEarthProvider } from '#lib/provider/earth.ts';
+import { noonWithin } from '#lib/model/noon.ts';
+import { teachingProvider } from '#lib/model/teaching.ts';
 import type { ScenarioStore } from '#lib/scenario/store.svelte.ts';
-import type { Observer } from '#lib/scenario/types.ts';
+import type { EarthVariant, Observer } from '#lib/scenario/types.ts';
 
 const MS_PER_MIN = 60_000;
 const MS_PER_DAY = 86_400_000;
@@ -59,15 +59,9 @@ export function dayOf(c: RowClock, date: string): { startMs: number; endMs: numb
 }
 
 /** The upper transit on that calendar day at the observer, or null when there is none. */
-export function noonOn(observer: Observer, c: RowClock, date: string): number | null {
+export function noonOn(observer: Observer, c: RowClock, date: string, variant: EarthVariant = 'real'): number | null {
 	const point = observer.kind === 'custom' ? observer : presetSite(observer.siteId);
 	if (!point) return null;
-	const provider = createEarthProvider();
 	const { startMs, endMs } = dayOf(c, date);
-	// A day can last 23 or 25 hours, while solarNoon looks 24 hours ahead: look from both ends.
-	for (const from of [startMs, endMs - MS_PER_DAY]) {
-		const t = solarNoon(provider, point, from).transitMs;
-		if (t !== null && t >= startMs && t < endMs) return t;
-	}
-	return null;
+	return noonWithin(teachingProvider(variant), point, startMs, endMs)?.transitMs ?? null;
 }

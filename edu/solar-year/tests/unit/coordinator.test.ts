@@ -179,12 +179,12 @@ describe('the answers behind a request', () => {
 		expect(b.snapshot?.altitudeDeg).toBeCloseTo(direct.altitudeDeg, 9);
 		expect(b.snapshot?.band).toBe('daylight');
 		expect(b.snapshot?.shadowPerMetre.status).toBe('ok');
-		expect(b.snapshot?.clocks.map((c) => c.clock)).toEqual(['civil', 'earth-utc', 'local-mean-solar', 'apparent-solar']);
+		expect(b.snapshot?.clocks.map((c) => c.clock)).toEqual(['civil', 'fixed-offset', 'earth-utc', 'local-mean-solar', 'apparent-solar']);
 		const civil = b.snapshot?.clocks[0];
 		expect(civil?.zoneId).toBe('Europe/Prague');
 		expect(civil?.utcOffsetMin).toBe(60);
 		expect(new Date(civil?.localMs as number).getUTCHours()).toBe(11);
-		expect(b.snapshot?.clocks[2].utcOffsetMin).toBeCloseTo(14.01 * 4, 9);
+		expect(b.snapshot?.clocks[3].utcOffsetMin).toBeCloseTo(14.01 * 4, 9);
 		expect(b.coverage.fromMs).toBeLessThan(NOW);
 		expect(b.provenance.length).toBeGreaterThan(2);
 		expect(b.scenarioFingerprint).toMatch(/^[0-9a-f]{64}$/);
@@ -242,6 +242,25 @@ describe('the answers behind a request', () => {
 		expect(calls).toBeGreaterThan(first); // five new dates were computed
 	});
 
+	it('answers_annual_and_analemma_requests_with_the_selected_day_and_the_comparison_places', async () => {
+		const ctx = createContext();
+		const one = async (req: Req) => ok((await collect(computeStream(ctx, req, WORKER)))[0]);
+		const { annual } = await one({ ...snapReq(1), group: 'annual', rowClock: prague, compare: [{ kind: 'preset', siteId: 'norway-tromso' }] });
+		expect(annual?.curves.civil).toHaveLength(365);
+		expect(annual?.sites.map((s) => s.observer.kind === 'preset' && s.observer.siteId)).toEqual(['equator', 'meridian-15e', 'cheb', 'pribram', 'ostrava', 'greenwich', 'norway-tromso']);
+		expect(annual?.noon?.transitMs).toBeDefined();
+		const { analemma } = await one({ ...snapReq(2), group: 'analemma' });
+		expect(analemma?.selectedDate).toBe(new Date(NOW).toISOString().slice(0, 10));
+		expect(analemma?.samples).toHaveLength(365);
+	});
+
+	it('runs_every_figure_on_the_teaching_model_the_scenario_names', async () => {
+		const [res] = await collect(computeStream(createContext(), snapReq(1, { physics: { kind: 'real', bodyId: 'earth', profileId: 'earth-2000-2050', variant: 'circular-zero-tilt' } }), WORKER));
+		expect(ok(res).providerId).toBe('teaching-earth:circular-zero-tilt');
+		expect(Math.abs(ok(res).snapshot?.equationOfTimeMin ?? 1)).toBeLessThan(1 / 60);
+		expect(ok(res).snapshot?.declinationDeg).toBeCloseTo(0, 9);
+	});
+
 	it('answers_what_it_cannot_do_with_a_coded_error_and_never_a_guess', async () => {
 		const ctx = createContext();
 		const code = async (req: Req) => {
@@ -249,8 +268,8 @@ describe('the answers behind a request', () => {
 			return 'error' in res ? res.error.code : 'no-error';
 		};
 		expect(await code({ ...snapReq(1), scenario: scenario({ observer: { kind: 'preset', siteId: 'atlantis' } }) })).toBe('unknown-observer');
-		expect(await code(snapReq(1, { physics: { kind: 'real', bodyId: 'earth', profileId: 'earth-2000-2050', variant: 'circular' } }))).toBe('variant-unavailable');
-		expect(await code({ ...snapReq(1), group: 'annual' })).toBe('group-unavailable');
+		expect(await code({ ...snapReq(1), group: 'annual' })).toBe('invalid-request'); // no row clock
+		expect(await code({ ...snapReq(1, { instantUtcMs: Date.UTC(2060, 0, 1) }), group: 'analemma' })).toBe('out-of-coverage');
 		expect(await code(snapReq(1, { instantUtcMs: Date.UTC(2060, 0, 1) }))).toBe('out-of-coverage');
 		expect(await code({ ...rowsReq(1, 7), range: undefined })).toBe('invalid-request');
 		expect(await code(rowsReq(1, 0))).toBe('invalid-request');

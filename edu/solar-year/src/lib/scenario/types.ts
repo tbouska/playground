@@ -1,6 +1,6 @@
 import type { Clock, RowClock } from '#lib/clock/civil.ts';
 
-/** The teaching variants of the Sun (T-030 owns their models; the union lives here until it lands). */
+/** The Sun models a scenario can run on; `model/teaching.ts` owns the three teaching ones. */
 export const EARTH_VARIANTS = ['real', 'circular', 'zero-tilt', 'circular-zero-tilt'] as const;
 export type EarthVariant = (typeof EARTH_VARIANTS)[number];
 

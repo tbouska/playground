@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 	});
 });
 
-const table = (page: Page) => page.locator('tbody').innerText();
+const table = (page: Page) => page.getByTestId('event-table').locator('tbody').innerText();
 const magnifier = (page: Page) => page.getByRole('checkbox', { name: 'Magnified shifts' });
 const plot = (page: Page) => page.getByRole('img', { name: /^Plot of the shifts/ });
 /** Distance of each sunrise point from the zero line, in drawing units. */
@@ -18,7 +18,7 @@ const offsets = (page: Page) =>
 	});
 const open = async (page: Page) => {
 	await page.goto('./light-time');
-	await expect(page.locator('tbody tr')).toHaveCount(7);
+	await expect(page.getByTestId('event-table').locator('tbody tr')).toHaveCount(7);
 };
 
 test('the_magnifier_moves_only_the_plot', async ({ page }) => {
@@ -40,7 +40,7 @@ test('the_magnifier_moves_only_the_plot', async ({ page }) => {
 
 test('another_reference_day_moves_the_zero_and_the_minutes_of_the_table', async ({ page }) => {
 	await open(page);
-	const last = page.locator('tbody tr').last().locator('[data-column="sunrise-shift"]');
+	const last = page.getByTestId('event-table').locator('tbody tr').last().locator('[data-column="sunrise-shift"]');
 	await expect(last).toHaveText(/^\+[1-9] min$/);
 	await page.getByLabel('Reference day').selectOption('2026-12-19');
 	await expect(last).toHaveText('±0 min');
@@ -50,10 +50,10 @@ test('a_clock_change_is_not_a_solar_shift', async ({ page }) => {
 	await open(page);
 	await page.getByLabel('Date', { exact: true }).fill('2026-03-27');
 	await page.getByRole('button', { name: 'Jump to date' }).click();
-	await expect(page.locator('tbody tr').first()).toHaveAttribute('data-date', '2026-03-27');
+	await expect(page.getByTestId('event-table').locator('tbody tr').first()).toHaveAttribute('data-date', '2026-03-27');
 	// 29 March moves the clocks an hour; the sunrise itself comes about 2 minutes earlier each day.
 	for (const day of ['2026-03-29', '2026-03-30', '2026-04-02'])
-		await expect(page.locator(`tbody tr[data-date="${day}"] [data-column="sunrise-shift"]`)).toHaveText(/^−([4-9]|1[0-4]) min$/);
+		await expect(page.getByTestId('event-table').locator(`tbody tr[data-date="${day}"] [data-column="sunrise-shift"]`)).toHaveText(/^−([4-9]|1[0-4]) min$/);
 });
 
 test('the_plot_is_hidden_when_the_reference_has_no_sunrise', async ({ page }) => {
@@ -62,7 +62,7 @@ test('the_plot_is_hidden_when_the_reference_has_no_sunrise', async ({ page }) =>
 	await expect(page.getByText('so the shifts cannot be compared')).toBeVisible();
 	await expect(plot(page)).toHaveCount(0);
 	await expect(magnifier(page)).toHaveCount(0);
-	await expect(page.locator('tbody [data-column="sunrise-shift"]')).toHaveCount(0);
+	await expect(page.getByTestId('event-table').locator('tbody [data-column="sunrise-shift"]')).toHaveCount(0);
 });
 
 test('the_series_breaks_where_a_day_has_no_sunrise', async ({ page }) => {
@@ -71,7 +71,7 @@ test('the_series_breaks_where_a_day_has_no_sunrise', async ({ page }) => {
 	// The polar night of Tromsø starts at the end of November: sunrises before it, none after.
 	await page.getByLabel('Date', { exact: true }).fill('2026-11-22');
 	await page.getByRole('button', { name: 'Jump to date' }).click();
-	await expect(page.locator('tbody tr').first()).toHaveAttribute('data-date', '2026-11-22');
+	await expect(page.getByTestId('event-table').locator('tbody tr').first()).toHaveAttribute('data-date', '2026-11-22');
 	const points = plot(page).locator('[data-point="rise"]');
 	await expect.poll(() => points.count()).toBeGreaterThan(0);
 	expect(await points.count()).toBeLessThan(7);

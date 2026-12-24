@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const days = (page: Page) => page.locator('button.day');
-const tableRows = (page: Page) => page.locator('tbody tr');
+const tableRows = (page: Page) => page.getByTestId('event-table').locator('tbody tr');
 const open = async (page: Page) => {
 	await page.goto('./light-time');
 	await expect(tableRows(page)).toHaveCount(7);
@@ -106,7 +106,7 @@ test('a_fixed_offset_table_names_its_offset', async ({ page }) => {
 	await open(page);
 	await page.getByLabel('Place', { exact: true }).selectOption('meridian-15e');
 	await page.getByLabel('Clock', { exact: true }).selectOption('fixed:60');
-	await expect(page.locator('caption')).toHaveText('Times on the UTC+01:00 clock');
+	await expect(page.getByTestId('event-table').locator('caption')).toHaveText('Times on the UTC+01:00 clock');
 });
 
 test('the_lesson_window_runs_from_1_december_to_6_january', async ({ page }) => {

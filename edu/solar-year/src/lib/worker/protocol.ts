@@ -1,10 +1,12 @@
 import type { Clock, RowClock } from '#lib/clock/civil.ts';
 import type { ShadowResult } from '#lib/model/geometry.ts';
+import type { AnalemmaSample } from '#lib/model/analemma.ts';
+import type { NoonPoint, SolarNoon } from '#lib/model/noon.ts';
 import type { Band, DayRow } from '#lib/model/rows.ts';
-import type { Scenario } from '#lib/scenario/types.ts';
+import type { Observer, Scenario } from '#lib/scenario/types.ts';
 
 export type Group = 'snapshot' | 'rows' | 'annual' | 'analemma';
-export type Req = { revision: number; group: Group; scenario: Scenario; range?: { fromDate: string; days: number }; rowClock?: RowClock };
+export type Req = { revision: number; group: Group; scenario: Scenario; range?: { fromDate: string; days: number }; rowClock?: RowClock; /** Extra places of an `annual` request. */ compare?: Observer[] };
 export type SlotKey = `${Group}:${'main' | 'compare-1' | 'compare-2' | 'compare-3'}`;
 
 export interface ClockReadout {
@@ -29,6 +31,27 @@ export interface Snapshot {
 	clocks: ClockReadout[];
 }
 
+/** The year and day of the selected instant on the row clock: the noon panel and the site comparison. */
+export interface AnnualData {
+	year: number;
+	date: string;
+	/** Null when there is no upper transit on that day. */
+	noon: (SolarNoon & { transitMs: number }) | null;
+	curves: { civil: NoonPoint[]; standard: NoonPoint[]; meanSolar: NoonPoint[] };
+	/** The six comparison cities, then the learner's comparison places, all on the row clock. */
+	sites: { observer: Observer; row: DayRow }[];
+}
+
+export interface AnalemmaData {
+	year: number;
+	meanSolarHour: number;
+	samples: AnalemmaSample[];
+	/** The sample of the selected instant's local mean solar date. */
+	selectedDate: string;
+	/** Selected local mean solar time minus the sampling time, in minutes. */
+	differenceMin: number;
+}
+
 export interface ResultBundle {
 	inputRevision: number;
 	/** SHA-256, lower-case hex, of the canonical JSON of the scenario. */
@@ -44,8 +67,8 @@ export interface ResultBundle {
 	rowsRange?: { fromDate: string; days: number };
 	/** The clock the rows were built on, so old rows are never read on a newer clock. */
 	rowClock?: RowClock;
-	annual?: unknown; // filled by T-028
-	analemma?: unknown; // filled by T-030
+	annual?: AnnualData;
+	analemma?: AnalemmaData;
 }
 
 export type Res =

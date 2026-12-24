@@ -60,7 +60,7 @@
 	}
 
 	function findNoon() {
-		const ms = noonOn(store.scenario.observer, rowClock, wall.date);
+		const ms = noonOn(store.scenario.observer, rowClock, wall.date, store.scenario.physics.variant);
 		if (ms === null) noNoonAt = store.revision;
 		else select(ms);
 	}

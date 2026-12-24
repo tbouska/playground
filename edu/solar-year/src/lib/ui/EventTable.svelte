@@ -55,7 +55,7 @@
 
 <!-- Wider than a phone: it scrolls sideways, also from the keyboard. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="scroll" role="region" aria-label={t(ui.lang, 'table.label')} tabindex="0">
+<div class="scroll" data-testid="event-table" role="region" aria-label={t(ui.lang, 'table.label')} tabindex="0">
 	<table>
 		<caption>{t(ui.lang, 'table.caption', { clock: clock.kind === 'civil' ? clock.zoneId : formatOffset(clock.kind === 'fixed-offset' ? clock.offsetMinutes : 0) })}</caption>
 		<thead>

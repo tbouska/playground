@@ -11,3 +11,7 @@
 - **solar-year**: Light & Time controls for place, clock, date and time, with solar noon and a prompt for skipped or repeated times; links and Back restore the selection
 - **solar-year**: one strip per day with daylight and twilight, and a table of the same times for 7 days, the St Lucy window or a whole year
 - **solar-year**: a plot of sunrise and sunset shifts from a chosen day, magnified ×10, with the real minutes in the table
+- **solar-year**: the selected moment on civil, fixed, mean solar and apparent solar clocks, solar noon and the highest Sun, a year-long noon curve and a one-hour what-if
+- **solar-year**: a sundial with a chosen gnomon height, and the reason when there is no shadow
+- **solar-year**: an analemma, with teaching models that switch off the orbit's shape and the axis tilt
+- **solar-year**: a comparison of cities on one clock, with up to three extra places

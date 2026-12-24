@@ -27,7 +27,7 @@ function create() {
 	});
 	store.listen();
 
-	const swap = createResultSwap(['snapshot:main', 'rows:main']);
+	const swap = createResultSwap(['snapshot:main', 'rows:main', 'annual:main', 'analemma:main']);
 	let results = $state.raw<{ shown: ReadonlyMap<SlotKey, Res>; updating: boolean; transport: 'worker' | 'inline' }>({
 		shown: swap.shown, updating: true, transport: 'worker'
 	});
@@ -70,6 +70,8 @@ function create() {
 		swap.noteRequest(revision);
 		publish();
 		coordinator.request('snapshot:main', { revision, group: 'snapshot', scenario });
+		coordinator.request('annual:main', { revision, group: 'annual', scenario, rowClock: view.rowClock, compare: view.compare });
+		coordinator.request('analemma:main', { revision, group: 'analemma', scenario });
 		coordinator.request('rows:main', { revision, group: 'rows', scenario, range: { fromDate: view.fromDate, days: view.days }, rowClock: view.rowClock });
 	}
 

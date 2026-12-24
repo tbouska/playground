@@ -1,3 +1,5 @@
+import { offsetMinutes, standardOffsetMinutes, type Clock } from '#lib/clock/civil.ts';
+import { coverageStatus } from '#lib/model/coverage.ts';
 import { extremum, findRoot } from '#lib/model/events.ts';
 import { sunAltAz, type ObserverPoint } from '#lib/model/geometry.ts';
 import type { SunProvider } from '#lib/provider/earth.ts';
@@ -42,4 +44,54 @@ export function solarNoon(p: SunProvider, o: ObserverPoint, dayStartMs: number):
 	const alt = (t: number) => sunAltAz(p, o, t).altitudeDeg;
 	const maxAltitudeMs = extremum(alt, transitMs - MAX_ALT_WINDOW_MS, transitMs + MAX_ALT_WINDOW_MS, 100, 'max');
 	return { transitMs, maxAltitudeMs, maxAltitudeDeg: alt(maxAltitudeMs), equationOfTimeMin: equationOfTimeMin(p, transitMs) };
+}
+
+/** The upper transit in [startMs, endMs), a calendar day of 23 to 25 hours; null when there is none or it has no meaning. */
+export function noonWithin(p: SunProvider, o: ObserverPoint, startMs: number, endMs: number): (SolarNoon & { transitMs: number }) | null {
+	if (Math.abs(o.latitudeDeg) === 90 && o.poleMeridianEastDeg === undefined) return null;
+	// solarNoon looks 24 hours ahead: look from both ends of the day.
+	for (const from of [startMs, endMs - MS_PER_DAY]) {
+		const noon = solarNoon(p, o, from);
+		const t = noon.transitMs;
+		if (t !== null && t >= startMs && t < endMs) return { ...noon, transitMs: t };
+	}
+	return null;
+}
+
+export interface NoonPoint {
+	dateIso: string;
+	/** Clock reading of the upper transit in minutes after midnight, [0, 1440). */
+	clockMinutes: number | null;
+}
+
+/** The clock with daylight saving taken away: the zone's standard offset of that year. Other clocks have none to take. */
+export const standardClock = (clock: Clock, year: number): Clock =>
+	clock.kind === 'civil' ? { kind: 'fixed-offset', offsetMinutes: standardOffsetMinutes(clock.zoneId, year) } : clock;
+
+/**
+ * Solar noon on a clock for every date of a year (REQ-006.6). The date is the local solar date. The transit solves
+ * hour angle = 0, that is UT = 12 h - longitude - E(UT), by iteration: far cheaper than a root search a day.
+ */
+export function annualNoonCurve(p: SunProvider, o: ObserverPoint, clock: Clock, year: number): NoonPoint[] {
+	const pole = Math.abs(o.latitudeDeg) === 90;
+	const longitude = pole ? o.poleMeridianEastDeg : o.longitudeEastDeg;
+	const days = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / MS_PER_DAY;
+	return Array.from({ length: days }, (_, i) => {
+		const day = Date.UTC(year, 0, 1 + i);
+		const dateIso = new Date(day).toISOString().slice(0, 10);
+		if (longitude === undefined) return { dateIso, clockMinutes: null };
+		const mean = day + 12 * MS_PER_HOUR - longitude * 240_000;
+		let t = mean;
+		for (let k = 0; k < 3; k++) t = mean - equationOfTimeMin(p, t) * 60_000;
+		if (coverageStatus(t, p.coverage).status !== 'ok') return { dateIso, clockMinutes: null };
+		// By definition the apparent solar clock reads noon at the transit.
+		if (clock.kind === 'apparent-solar') return { dateIso, clockMinutes: 720 };
+		const offset =
+			clock.kind === 'civil' ? offsetMinutes(clock.zoneId, t)
+			: clock.kind === 'fixed-offset' ? clock.offsetMinutes
+			: clock.kind === 'local-mean-solar' ? longitude * 4
+			: 0;
+		const minutes = (t - day) / 60_000 + offset;
+		return { dateIso, clockMinutes: ((minutes % 1440) + 1440) % 1440 };
+	});
 }

@@ -69,7 +69,7 @@ test('a_crashed_worker_is_replaced_by_the_main_thread', async ({ page }) => {
 	});
 	await page.goto('./light-time');
 	await expect(page.locator('main')).toHaveAttribute('data-transport', 'inline');
-	await expect(page.locator('tbody tr')).toHaveCount(7);
+	await expect(page.getByTestId('event-table').locator('tbody tr')).toHaveCount(7);
 });
 
 test('find_solar_noon_lands_on_the_transit', async ({ page }) => {

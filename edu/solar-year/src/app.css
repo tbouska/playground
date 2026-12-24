@@ -33,3 +33,18 @@ body {
 table {
 	font-variant-numeric: tabular-nums;
 }
+
+table.data {
+	border-collapse: collapse;
+}
+
+table.data caption {
+	text-align: start;
+}
+
+table.data th,
+table.data td {
+	padding: var(--space-1) var(--space-2);
+	border-bottom: 1px solid var(--color-border);
+	text-align: start;
+}

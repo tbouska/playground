@@ -2,11 +2,15 @@
 	import { onMount, untrack } from 'svelte';
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
+	import AnalemmaView from '#lib/ui/AnalemmaView.svelte';
 	import DayRows from '#lib/ui/DayRows.svelte';
 	import DeltaPlot from '#lib/ui/DeltaPlot.svelte';
 	import { referenceRow, sunTimes } from '#lib/ui/row-text.ts';
 	import EventTable from '#lib/ui/EventTable.svelte';
+	import NoonPanel from '#lib/ui/NoonPanel.svelte';
 	import ScenarioBar from '#lib/ui/ScenarioBar.svelte';
+	import SiteComparison from '#lib/ui/SiteComparison.svelte';
+	import SundialView from '#lib/ui/SundialView.svelte';
 	import { getSession, type Session } from '#lib/ui/session.svelte.ts';
 
 	/** A longer window is shown page by page; the 37-day lesson window still fits one page. */
@@ -60,6 +64,10 @@
 		{#if !session.showVersionNotice}
 			<!-- Shown also without rows: the window buttons are the way out of a window that cannot be computed. -->
 			{@const clock = bundle?.rowClock ?? session.store.view.rowClock}
+			{@const variant = session.store.scenario.physics.variant}
+			{#if variant !== 'real'}
+				<p data-testid="teaching-banner"><strong>{t(ui.lang, 'model.teaching-banner', { model: t(ui.lang, `model.${variant}`) })}</strong></p>
+			{/if}
 			<h2>{t(ui.lang, 'rows.title')}</h2>
 			{#if pages > 1}
 				<div class="pages">
@@ -73,6 +81,10 @@
 				<DeltaPlot {session} rows={shown} {all} {axisMs} />
 				<EventTable rows={shown} {all} {clock} {zero} offset={reference.utcOffsetsMin[0]} />
 			{/if}
+			<NoonPanel {session} />
+			<SundialView {session} />
+			<AnalemmaView {session} />
+			<SiteComparison {session} />
 		{/if}
 	{/if}
 </main>
