@@ -268,7 +268,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx playwright test tests/e2e/delta-plot.spec.ts` toggles the magnifier and asserts table values unchanged and the plot hidden for an unsupported basis
   - Outcome: `npx playwright test` passes 26 tests in Chromium, 4 of them in `delta-plot.spec.ts` (magnifier off changes plot positions tenfold and leaves the table text unchanged, another reference day moves the minutes, plot hidden at the North Pole, series breaks at the start of the Tromsø polar night); `npm test` 259 pass, `npm run check` 0 errors, `npm run build` passes. The magnifier starts on at ×10 (`Prefs.magnify`, design default; `initialState` follows it) and off means ×1. Shifts compare all days on the UTC offset of the reference day, so a clock change does not show as a solar shift (after the Session B review, which found an hour of false shift from the second day after a change; a browser test covers it); the minutes are two new table columns. The same review fixed 11 more faults in T-025 to T-027, among them a yearly page that reset on every selection and window buttons that vanished with a rows error; `npm test` 264 pass and `npx playwright test` 30 after the fixes. The reference day is selectable (`set-baseline`), by default the first row of the window. Not checked: screen reader, narrow screen (T-041).
 
-- [ ] T-028 Build the clock panel, the annual noon curve and the noon panel
+- [x] T-028 Build the clock panel, the annual noon curve and the noon panel
   - Requirements: REQ-005, REQ-006
   - Depends on: T-013, T-019, T-025
   - Location: `src/lib/model/noon.ts`, `src/lib/ui/NoonPanel.svelte`, `tests/unit/annual-noon.test.ts`, `tests/e2e/noon-panel.spec.ts`
@@ -276,16 +276,18 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Details: show civil, fixed-offset, local mean solar and apparent solar time with name, value, unit and UTC offset; show upper transit and maximum altitude as separate values where they differ; annual curve in civil, standard-offset and mean-solar bases with the real seasonal clock change as a step; the one-hour shift is a labeled what-if control that leaves the instant and the computed sky unchanged.
   - Acceptance criteria: REQ-005 criteria 1, 7; REQ-006 criteria 2, 6
   - Verify: `npx vitest run tests/unit/annual-noon.test.ts` checks the step at the Prague clock changes and the standard-offset basis; `npx playwright test tests/e2e/noon-panel.spec.ts` checks the one-hour control leaves the sky values unchanged
+  - Outcome: `annual-noon.test.ts` (6 tests) and `noon-panel.spec.ts` (7 tests) pass (suite 279 unit and 49 browser tests, 0 type errors, build passes); commits 5e97cf8 and the review fix after it. Deviations: (1) `noonWithin` and `standardClock` added to `noon.ts`; (2) `annual` carries the selected day's solar noon and the site rows, and `Req.compare` is new; (3) the snapshot also returns fixed-offset and home civil readings; (4) no highest Sun is reported where the altitude only climbs or falls (poles); (5) the one-hour what-if is session state, not part of the link. Not checked: screen reader, Firefox, WebKit.
 
-- [ ] T-029 Build the sundial view
+- [x] T-029 Build the sundial view
   - Requirements: REQ-006
   - Depends on: T-010, T-025
   - Location: `src/lib/ui/SundialView.svelte`, `tests/e2e/sundial.spec.ts`
   - Details: gnomon height input, shadow length and bearing from `shadow`, an unavailable state with the reason at zenith, below the horizon and at night, and a visible note on the exclusions (slope, clouds and terrain).
   - Acceptance criteria: REQ-006 criteria 3, 4, 5
   - Verify: `npx playwright test tests/e2e/sundial.spec.ts` checks a shadow value against the geometry test value, each unavailable reason, and the exclusions note
+  - Outcome: `sundial.spec.ts` (5 tests) passes: shadow value, each unavailable reason (zenith through a built link), exclusions note, and the bearing from the reference meridian at a pole.
 
-- [ ] T-030 Implement the teaching variants and the analemma view
+- [x] T-030 Implement the teaching variants and the analemma view
   - Requirements: REQ-007
   - Depends on: T-013, T-019, T-025
   - Location: `src/lib/model/teaching.ts`, `src/lib/model/analemma.ts`, `src/lib/ui/AnalemmaView.svelte`, `tests/unit/teaching.test.ts`, `tests/e2e/analemma.spec.ts`
@@ -294,14 +296,16 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Risk: new algorithm (teaching Kepler solver). Design mitigation: all four variants tested against the shared mean sun and the zero gate.
   - Acceptance criteria: REQ-007 criteria 1, 2, 3, 4, 5
   - Verify: `npx vitest run tests/unit/teaching.test.ts` asserts |E| below 1 second for `circular-zero-tilt` over a year and identical samples for two DST-different civil clocks; `npx playwright test tests/e2e/analemma.spec.ts` checks the marked sample
+  - Outcome: `teaching.test.ts` (7 tests) and `analemma.spec.ts` (4 tests) pass. Deviations: (1) the variant applies to all figures of the scenario, with a label that follows the figures shown; (2) `variant-unavailable` and `group-unavailable` are gone; (3) `scenario-bar`, `day-rows`, `delta-plot` and `coordinator` tests were edited for the second table, the new readings and the removed error codes. Czech wording is an agent draft.
 
-- [ ] T-031 Build the site comparison panel
+- [x] T-031 Build the site comparison panel
   - Requirements: REQ-005, REQ-008
   - Depends on: T-024, T-026
   - Location: `src/lib/ui/SiteComparison.svelte`, `tests/e2e/site-comparison.spec.ts`
   - Details: city table comparing the same date and clock policy for the equator, 15 degrees E, Cheb, Příbram, Ostrava and Greenwich; up to three comparison slots; the main view changes observer only when the learner chooses **Use this observer**.
   - Acceptance criteria: REQ-005 criterion 2; REQ-008 criterion 3
   - Verify: `npx playwright test tests/e2e/site-comparison.spec.ts` checks the table values against the formula within 1 minute and that comparison alone leaves the main observer unchanged
+  - Outcome: `site-comparison.spec.ts` (2 tests) passes. Deviations: (1) comparison places are computed in the `annual:main` request, not in `rows:compare-*` slots; (2) **Use this observer** on a custom place first moves a solar or universal clock to the rows' clock. Not measured: annual and analemma run without yielding in the inline fallback (T-042).
 
 - [ ] T-032 Add the St Lucy lesson content and the source records
   - Requirements: REQ-009, REQ-011
