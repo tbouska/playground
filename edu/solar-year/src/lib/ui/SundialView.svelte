@@ -2,10 +2,16 @@
 	import { formatNumber, NUMBER_EXAMPLE, parseNumber } from '#lib/clock/format.ts';
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
+	import { presetSite } from '#lib/model/coverage.ts';
 	import type { Session } from '#lib/ui/session.svelte.ts';
 
 	let { session }: { session: Session } = $props();
 	const result = $derived(session.bundle('snapshot:main')?.snapshot?.shadowPerMetre);
+
+	const pole = $derived.by(() => {
+		const o = session.store.scenario.observer;
+		return Math.abs((o.kind === 'custom' ? o : presetSite(o.siteId))?.latitudeDeg ?? 0) === 90;
+	});
 
 	let typed = $state('1');
 	const height = $derived.by(() => {
@@ -28,12 +34,12 @@
 			{#if result.status === 'unavailable'}
 				{t(ui.lang, `sundial.${result.reason}`)}
 			{:else if height !== null}
-				{t(ui.lang, 'sundial.shadow', { length: formatNumber(ui.lang, result.lengthM * height, 2), bearing })}
+				{t(ui.lang, pole ? 'sundial.shadow-pole' : 'sundial.shadow', { length: formatNumber(ui.lang, result.lengthM * height, 2), bearing })}
 			{/if}
 		</p>
-		<svg viewBox="-100 -100 200 200" role="img" aria-label={t(ui.lang, 'sundial.image')}>
+		<svg viewBox="-100 -100 200 200" role="img" aria-label={t(ui.lang, pole ? 'sundial.image-pole' : 'sundial.image')}>
 			<circle class="dial" r="95" />
-			<text y="-80" text-anchor="middle">{t(ui.lang, 'sundial.north')}</text>
+			{#if !pole}<text y="-80" text-anchor="middle">{t(ui.lang, 'sundial.north')}</text>{/if}
 			{#if result.status === 'ok'}
 				<line class="shadow" y2={-drawn} transform="rotate({result.bearingDeg})" />
 			{/if}

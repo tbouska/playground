@@ -28,7 +28,15 @@
 	const WIDTH = 720;
 	const HEIGHT = 240;
 	const LEFT = 52;
-	const curves = $derived(annual?.curves);
+	const failure = $derived(session.error('annual:main'));
+	/** A clock far from the place reads noon around midnight: each line is kept in one piece across it. */
+	function unwrap(points: NoonPoint[]): NoonPoint[] {
+		const first = points.find((p) => p.clockMinutes !== null)?.clockMinutes ?? 0;
+		return points.map((p) => ({ ...p, clockMinutes: p.clockMinutes === null ? null : first + ((((p.clockMinutes - first + 720) % 1440) + 1440) % 1440) - 720 }));
+	}
+	const curves = $derived(
+		annual && { civil: unwrap(annual.curves.civil), standard: unwrap(annual.curves.standard), meanSolar: unwrap(annual.curves.meanSolar) }
+	);
 	const shifted = $derived<NoonPoint[]>(curves?.civil.map((p) => ({ ...p, clockMinutes: p.clockMinutes === null ? null : p.clockMinutes + 60 })) ?? []);
 	const values = $derived(
 		curves ? [curves.civil, curves.standard, curves.meanSolar, ...(whatIf ? [shifted] : [])].flat().flatMap((p) => (p.clockMinutes === null ? [] : [p.clockMinutes])) : []
@@ -57,7 +65,8 @@
 
 	const tableDays = $derived.by(() => {
 		const civil = curves?.civil ?? [];
-		const jumps = (i: number) => i > 0 && i < civil.length && Math.abs((civil[i].clockMinutes ?? 0) - (civil[i - 1].clockMinutes ?? 0)) > 30;
+		// Noon drifts under a minute a day; a clock change moves it half an hour or more.
+		const jumps = (i: number) => i > 0 && i < civil.length && Math.abs((civil[i].clockMinutes ?? 0) - (civil[i - 1].clockMinutes ?? 0)) > 15;
 		return civil.flatMap((p, i) => (p.dateIso.endsWith('-01') || jumps(i) || jumps(i + 1) ? [i] : []));
 	});
 	const range = $derived.by(() => {
@@ -103,7 +112,9 @@
 		</p>
 	{/if}
 
-	{#if annual}
+	{#if failure}<p role="alert">{t(ui.lang, failure === 'out-of-coverage' ? 'error.coverage' : 'error.figures')}</p>{/if}
+
+	{#if annual && curves}
 		<h3>{t(ui.lang, 'noon.day', { date: formatDate(ui.lang, Date.parse(annual.date)) })}</h3>
 		{#if annual.noon}
 			<dl class="tabular-nums">
@@ -121,7 +132,7 @@
 		{/if}
 
 		<h3>{t(ui.lang, 'noon.curve', { year: String(annual.year) })}</h3>
-		{#if range}<p>{t(ui.lang, 'noon.curve-summary', range)}</p>{/if}
+		{#if range}<p>{t(ui.lang, 'noon.curve-summary', { ...range, year: String(annual.year) })}</p>{/if}
 		<svg viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label={t(ui.lang, 'noon.curve', { year: String(annual.year) })}>
 			{#each ticks as m (m)}
 				<line class="grid" x1={LEFT} x2={WIDTH - 8} y1={y(m)} y2={y(m)} />
@@ -131,9 +142,9 @@
 				<text x={LEFT + (month / 12) * (WIDTH - LEFT - 8)} y={HEIGHT - 4}>{month + 1}</text>
 			{/each}
 			{#if whatIf}<path class="what-if" d={path(shifted)} />{/if}
-			<path d={path(annual.curves.civil)} />
-			<path class="standard" d={path(annual.curves.standard)} />
-			<path class="mean" d={path(annual.curves.meanSolar)} />
+			<path d={path(curves.civil)} />
+			<path class="standard" d={path(curves.standard)} />
+			<path class="mean" d={path(curves.meanSolar)} />
 		</svg>
 		<p>{t(ui.lang, 'noon.curve-legend')} {whatIf ? t(ui.lang, 'noon.curve-legend-what-if') : ''}</p>
 		<details>

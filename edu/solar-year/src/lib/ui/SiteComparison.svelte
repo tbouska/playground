@@ -10,6 +10,7 @@
 	let { session }: { session: Session } = $props();
 	const annual = $derived(session.bundle('annual:main')?.annual);
 	const clock = $derived(session.bundle('annual:main')?.rowClock ?? session.store.view.rowClock);
+	const failure = $derived(session.error('annual:main'));
 	const compare = $derived(session.store.view.compare);
 	/** The filled places and one empty one, up to three. */
 	const slots = $derived(Array.from({ length: Math.min(compare.length + 1, MAX_COMPARE) }, (_, i) => i));
@@ -18,6 +19,16 @@
 	const where = (o: Observer) => (o.kind === 'custom' ? o : presetSite(o.siteId));
 	const degrees = (x: number) => formatNumber(ui.lang, x, 2);
 	const clockName = $derived(clock.kind === 'civil' ? clock.zoneId : formatOffset(clock.kind === 'fixed-offset' ? clock.offsetMinutes : 0));
+
+	function use(observer: Observer) {
+		const { scenario, view } = session.store;
+		// A custom place has no zone of its own, so a solar or universal clock gives way to the rows' clock first.
+		if (observer.kind === 'custom' && scenario.clock.kind !== 'civil' && scenario.clock.kind !== 'fixed-offset') {
+			const rows = $state.snapshot(view.rowClock);
+			session.store.dispatch({ type: 'set-clock', clock: rows.kind === 'earth-utc' ? { kind: 'fixed-offset', offsetMinutes: 0 } : rows }, false);
+		}
+		session.store.dispatch({ type: 'set-observer', observer: $state.snapshot(observer) });
+	}
 
 	function choose(i: number, siteId: string) {
 		if (!siteId && i >= compare.length) return;
@@ -40,6 +51,8 @@
 			</label>
 		{/each}
 	</div>
+
+	{#if failure}<p role="alert">{t(ui.lang, failure === 'out-of-coverage' ? 'error.coverage' : 'error.figures')}</p>{/if}
 
 	{#if annual}
 		<!-- Wider than a phone: it scrolls sideways, also from the keyboard. -->
@@ -76,7 +89,7 @@
 							<td>{duration(ui.lang, row.daylightS)}</td>
 							<td class="remark">{rowNote(ui.lang, row, clock)}</td>
 							<td>
-								<button type="button" aria-label="{t(ui.lang, 'sites.use')}: {name(observer)}" onclick={() => session.store.dispatch({ type: 'set-observer', observer: $state.snapshot(observer) })}>
+								<button type="button" aria-label="{t(ui.lang, 'sites.use')}: {name(observer)}" onclick={() => use(observer)}>
 									{t(ui.lang, 'sites.use')}
 								</button>
 							</td>

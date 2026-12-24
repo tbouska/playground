@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { annualNoonCurve, solarNoon, standardClock } from '#lib/model/noon.ts';
+import { annualNoonCurve, noonWithin, solarNoon, standardClock } from '#lib/model/noon.ts';
 import { createEarthProvider } from '#lib/provider/earth.ts';
 
 const provider = createEarthProvider();
@@ -37,5 +37,15 @@ describe('the annual noon curve', () => {
 	it('gives_no_value_at_an_exact_pole_without_a_meridian', () => {
 		const curve = annualNoonCurve(provider, { latitudeDeg: 90, longitudeEastDeg: 0 }, civil, 2026);
 		expect(curve.every((p) => p.clockMinutes === null)).toBe(true);
+	});
+});
+
+describe('the highest Sun', () => {
+	it('is_not_reported_at_a_pole_where_the_altitude_only_climbs_or_falls_around_the_transit', () => {
+		const pole = { latitudeDeg: 90, longitudeEastDeg: 0, poleMeridianEastDeg: 0 };
+		const noon = noonWithin(provider, pole, Date.UTC(2026, 5, 1), Date.UTC(2026, 5, 2))!;
+		expect(noon.maxAltitudeMs).toBeNull();
+		expect(noon.maxAltitudeDeg).toBeNull();
+		expect(noonWithin(provider, pribram, Date.UTC(2026, 5, 1), Date.UTC(2026, 5, 2))!.maxAltitudeMs).not.toBeNull();
 	});
 });

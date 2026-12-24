@@ -42,7 +42,12 @@ export function solarNoon(p: SunProvider, o: ObserverPoint, dayStartMs: number):
 		return { transitMs, maxAltitudeMs: null, maxAltitudeDeg: null, equationOfTimeMin: equationOfTimeMin(p, dayStartMs + MS_PER_DAY / 2) };
 	}
 	const alt = (t: number) => sunAltAz(p, o, t).altitudeDeg;
-	const maxAltitudeMs = extremum(alt, transitMs - MAX_ALT_WINDOW_MS, transitMs + MAX_ALT_WINDOW_MS, 100, 'max');
+	const found = extremum(alt, transitMs - MAX_ALT_WINDOW_MS, transitMs + MAX_ALT_WINDOW_MS, 100, 'max');
+	// At and near the poles the altitude only climbs or falls here: the edge of the window is not a highest Sun.
+	if (MAX_ALT_WINDOW_MS - Math.abs(found - transitMs) < 1000) {
+		return { transitMs, maxAltitudeMs: null, maxAltitudeDeg: null, equationOfTimeMin: equationOfTimeMin(p, transitMs) };
+	}
+	const maxAltitudeMs = found;
 	return { transitMs, maxAltitudeMs, maxAltitudeDeg: alt(maxAltitudeMs), equationOfTimeMin: equationOfTimeMin(p, transitMs) };
 }
 

@@ -151,11 +151,11 @@
 	"noon.what-if-note": "Mění se jen údaj na hodinách. Okamžik i Slunce zůstávají stejné.",
 	"noon.what-if-column": "Údaj v pokusu „co kdyby“",
 	"noon.curve": "Pravé poledne během roku {year}",
-	"noon.curve-summary": "Na občanských hodinách nastává letos pravé poledne mezi {from} a {to}.",
-	"noon.curve-legend": "Plná čára: občanský čas. Čárkovaná: standardní čas. Tečkovaná: místní střední sluneční čas.",
+	"noon.curve-summary": "Na zvolených hodinách nastává v roce {year} pravé poledne mezi {from} a {to}.",
+	"noon.curve-legend": "Plná čára: zvolené hodiny. Čárkovaná: standardní čas. Tečkovaná: místní střední sluneční čas.",
 	"noon.curve-legend-what-if": "Silná světlá čára: hodiny „co kdyby“.",
 	"noon.curve-table": "Pravé poledne prvního dne v měsíci a při změně času",
-	"noon.basis-civil": "Občanský čas",
+	"noon.basis-civil": "Zvolené hodiny",
 	"noon.basis-standard": "Standardní čas",
 	"noon.basis-mean": "Místní střední sluneční čas",
 	"sundial.title": "Sluneční hodiny",
@@ -178,7 +178,7 @@
 	"analemma.sampling": "Jeden bod za každý den roku {year}, vždy v {time} místního středního slunečního času.",
 	"analemma.marked": "Vyznačený bod: {date}.",
 	"analemma.difference": "{minutes, plural, =0 {Vybraný okamžik odpovídá času vzorkování.} other {Vybraný okamžik se od času vzorkování liší o {signed} min.}}",
-	"analemma.plot": "Deklinace podle časové rovnice",
+	"analemma.plot": "Deklinace v závislosti na časové rovnici",
 	"analemma.sky": "Poloha na obloze (azimut a výška)",
 	"analemma.sky-legend": "Prázdné body jsou pod obzorem a nejsou vidět.",
 	"analemma.below": "{count, plural, =0 {Všechny body jsou nad obzorem.} one {# bod je pod obzorem.} few {# body jsou pod obzorem.} many {# bodu je pod obzorem.} other {# bodů je pod obzorem.}}",
@@ -198,5 +198,7 @@
 	"sites.longitude": "Zeměpisná délka (°)",
 	"sites.approximate": "přibližný střed",
 	"sites.use": "Použít toto místo",
-	"sites.action": "Hlavní zobrazení"
+	"sites.action": "Hlavní zobrazení",
+	"sundial.shadow-pole": "Délka stínu {length} m, stín míří pod úhlem {bearing}° po směru hodinových ručiček od vztažného poledníku.",
+	"sundial.image-pole": "Pohled shora: tyč a směr jejího stínu, vztažný poledník nahoře."
 }

@@ -15,3 +15,7 @@
 - **solar-year**: a sundial with a chosen gnomon height, and the reason when there is no shadow
 - **solar-year**: an analemma, with teaching models that switch off the orbit's shape and the axis tilt
 - **solar-year**: a comparison of cities on one clock, with up to three extra places
+
+### Fixed
+
+- **solar-year**: no highest Sun at the poles, noon curves that hold near midnight, teaching labels that match the figures on screen, and a message where a year cannot be computed

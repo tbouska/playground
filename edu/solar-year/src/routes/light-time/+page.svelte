@@ -2,6 +2,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
+	import { EARTH_VARIANTS } from '#lib/scenario/types.ts';
 	import AnalemmaView from '#lib/ui/AnalemmaView.svelte';
 	import DayRows from '#lib/ui/DayRows.svelte';
 	import DeltaPlot from '#lib/ui/DeltaPlot.svelte';
@@ -64,8 +65,9 @@
 		{#if !session.showVersionNotice}
 			<!-- Shown also without rows: the window buttons are the way out of a window that cannot be computed. -->
 			{@const clock = bundle?.rowClock ?? session.store.view.rowClock}
-			{@const variant = session.store.scenario.physics.variant}
-			{#if variant !== 'real'}
+			<!-- The label follows the figures on screen, which change after the choice does. -->
+			{@const variant = EARTH_VARIANTS.find((v) => session?.bundle('snapshot:main')?.providerId === `teaching-earth:${v}`)}
+			{#if variant}
 				<p data-testid="teaching-banner"><strong>{t(ui.lang, 'model.teaching-banner', { model: t(ui.lang, `model.${variant}`) })}</strong></p>
 			{/if}
 			<h2>{t(ui.lang, 'rows.title')}</h2>

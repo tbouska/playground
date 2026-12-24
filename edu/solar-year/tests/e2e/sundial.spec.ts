@@ -48,3 +48,11 @@ test('the_exclusions_and_the_safety_note_are_shown', async ({ page }) => {
 	await expect(page.getByTestId('sundial')).toContainText('slope, clouds and terrain');
 	await expect(page.getByTestId('sundial')).toContainText('Never look directly at the Sun.');
 });
+
+test('at_a_pole_the_bearing_is_from_the_reference_meridian', async ({ page }) => {
+	await page.getByLabel('Place', { exact: true }).selectOption('pole-north');
+	await page.getByLabel('Date', { exact: true }).fill('2026-06-21');
+	await page.getByRole('button', { name: 'Jump to date' }).click();
+	await expect(shadow(page)).toContainText('from the reference meridian');
+	await expect(shadow(page)).not.toContainText('north');
+});

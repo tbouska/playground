@@ -19,13 +19,15 @@ test('the_marked_point_is_the_selected_date_and_the_time_difference_is_named', a
 test('a_teaching_model_is_labeled_and_drives_the_other_figures', async ({ page }) => {
 	await expect(page.getByTestId('teaching-banner')).toHaveCount(0);
 	const before = await marked(page).getAttribute('cx');
+	const table = page.getByTestId('event-table').locator('tbody');
+	const realTimes = await table.innerText();
 	await page.getByLabel('Sun model').selectOption('circular-zero-tilt');
 	await expect(page.getByTestId('teaching-banner')).toContainText('not from the real world');
 	// No tilt and no eccentricity: the point sits where both axes cross.
 	await expect(marked(page)).toHaveAttribute('cx', /^(159\.99|160)/);
 	await expect(marked(page)).toHaveAttribute('cy', /^(119\.99|120)/);
 	expect(before).not.toBe(await marked(page).getAttribute('cx'));
-	await expect(page.getByTestId('event-table').locator('tbody tr')).toHaveCount(7);
+	await expect(table).not.toHaveText(realTimes, { useInnerText: true });
 });
 
 test('points_below_the_horizon_are_marked_invisible', async ({ page }) => {
@@ -33,4 +35,21 @@ test('points_below_the_horizon_are_marked_invisible', async ({ page }) => {
 	const section = page.getByTestId('analemma');
 	await expect(section.locator('[data-visible="false"]').first()).toBeAttached();
 	await expect(section).toContainText(/\d+ points are below the horizon/);
+});
+
+test('the_teaching_label_stays_while_its_figures_are_still_on_screen', async ({ page }) => {
+	await page.addInitScript(() => {
+		const post = Worker.prototype.postMessage;
+		Worker.prototype.postMessage = function (this: Worker, message: unknown) {
+			setTimeout(() => post.call(this, message), (window as unknown as { delayMs?: number }).delayMs ?? 0);
+		} as typeof post;
+	});
+	await page.reload();
+	await page.getByLabel('Sun model').selectOption('circular');
+	await expect(page.getByTestId('teaching-banner')).toBeVisible();
+	await page.evaluate(() => ((window as unknown as { delayMs: number }).delayMs = 1500));
+	await page.getByLabel('Sun model').selectOption('real');
+	await expect(page.getByTestId('updating')).toHaveText('Updating');
+	expect(await page.getByTestId('teaching-banner').count()).toBe(1);
+	await expect(page.getByTestId('teaching-banner')).toHaveCount(0);
 });
