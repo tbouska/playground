@@ -23,7 +23,8 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    From Session B: a new result group or compare slot must join the slot list of `ui/session.svelte.ts`,
    or its views never swap in. Pick dates with `selectInstant`; show times with `wallAt` or `toMinute`.
    Checkpoint: same four commands.
->>> 5. Session D: T-032 to T-036 (St Lucy lesson and source records, Calendar page, How we know, start screen, progress)
+>>> 5. Session D: St Lucy lesson, Calendar, How we know, start screen, progress (T-032 to T-036)
+   The lesson and source records are T-032.
    T-032 must record the USNO and Horizons terms of use (open item 5 of the M0 evidence).
    Checkpoint: same four commands.
 6. Session E: T-037 to T-040 (service worker, offline status, size gate, privacy and CSP checks)
@@ -34,7 +35,13 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    coordinates; a Share button shows what the link holds, then copies it. Reload and Back must still restore a
    custom place (for example from history state). Check in a browser test: the address holds no coordinates
    before the learner confirms. If `tasks.md` needs a new task, that needs a tasks re-approval.
+   From Session C: a comparison place in a link can be custom (`view.compare`), so hide its coordinates too.
    Checkpoint: same four commands plus the size gate.
+7a. Decide: who reviews the Czech text
+   Why: the strings in `messages/cs.json` are agent drafts, and step 8 publishes them (A7 in `tasks.md`).
+   Do: ask the user. Write the answer here, then do the review it names.
+   Check: the reviewer and the date are recorded for `m1-evidence.md`.
+   Order: after the lesson text of step 5 exists; T-041 in step 7 and the merge need the answer.
 7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
    Writes `m1-evidence.md`. T-041 needs a decision on the Czech text reviewer (A7); T-042 on CPU slowdown calibration (A6).
    Czech strings in `messages/cs.json` are agent drafts (waiting for the user to review them or name a reviewer),
@@ -42,8 +49,10 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    Not checked in Session B, for T-041: screen reader and narrow screen.
    2026-12-24: the browser suite passed 31 of 31 in Playwright WebKit (with Option+Tab, Safari's default for buttons).
    Firefox crashes on start in the agent sandbox: open Light & Time in Firefox once (waiting for the user).
-   Not checked in Session C, for T-041: screen reader and WebKit for the new panels. At 1000 px the comparison
-   table is wider than its column, so the "Use this observer" buttons need a sideways scroll.
+   Not checked in Session C, for T-041: screen reader for the new panels (VoiceOver pass of T-041).
+   2026-12-25: WebKit passed 50 of 51; the one failure is the Tab test, which passes with Option+Tab.
+   2026-12-25, for T-042: without a worker no task is over 50 ms on a day change. At 4x CPU slowdown the load
+   has one task of about 120 ms, with or without a worker.
    Checkpoint: same four commands; every box under "Completion criteria" in `tasks.md` is ticked except the deploy line.
 8. Merge `feature/solar-year-m1` to `master` and push
    Waits for step 7. A push to `master` starts the Pages workflow.
