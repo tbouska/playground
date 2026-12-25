@@ -307,7 +307,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Verify: `npx playwright test tests/e2e/site-comparison.spec.ts` checks the table values against the formula within 1 minute and that comparison alone leaves the main observer unchanged
   - Outcome: `site-comparison.spec.ts` (2 tests) passes. Deviations: (1) comparison places are computed in the `annual:main` request, not in `rows:compare-*` slots; (2) **Use this observer** on a custom place first moves a solar or universal clock to the rows' clock. Not measured: annual and analemma run without yielding in the inline fallback (T-042).
 
-- [ ] T-032 Add the St Lucy lesson content and the source records
+- [x] T-032 Add the St Lucy lesson content and the source records
   - Requirements: REQ-009, REQ-011
   - Depends on: T-021
   - Location: `src/lib/content/lessons/st-lucy.json`, `src/lib/content/sources.json`, `scripts/check-content.ts`, `tests/unit/lesson.test.ts`
@@ -315,32 +315,36 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Details: the verse is "Svatá Lucie noci upije, ale dne nepřidá." marked `candidate`; steps follow Ask, Observe, Change one variable, Explain, Transfer, Reflect and include the comparison with Příbram, northern Norway, the equator and southern Australia; each claim is tagged documented, plausible or unresolved and the historical claim is kept apart from the physical one; `check-content.ts` also validates every claim and source id and that no claim attributes the wording to a calendar reform or astronomical effect from date correlation alone.
   - Acceptance criteria: REQ-009 criteria 3, 4, 5, 8
   - Verify: `npx vitest run tests/unit/lesson.test.ts` validates the lesson against the schema, resolves every id, and fails on a lesson step whose action list is invalid
+  - Outcome: `lesson.test.ts` (8 tests) and `npm run check:content` pass. USNO and Horizons terms are recorded in `sources.json` and under open item 5 of `m0-evidence.md`; no explicit data license was found for Horizons. The verse as worded was not found in any checked source (nearest: Čelakovský 1852, p. 456, "Lucie noci upije (a dne nepřidá)."), so it stays `candidate` and the claim about its wording is `unresolved`. Deviations: claims live in `sources.json` beside the sources; `content/lesson.ts` added (types, lesson dates moved to the chosen year, action check); `Source` has no review field, review status is on the claims. Czech text is an agent draft (A7).
 
-- [ ] T-033 Build the Calendar page and the lesson flow
+- [x] T-033 Build the Calendar page and the lesson flow
   - Requirements: REQ-009, REQ-011
   - Depends on: T-026, T-032, T-023
   - Location: `src/routes/calendar/+page.svelte`, `src/lib/ui/LessonStep.svelte`, `tests/e2e/lesson.spec.ts`
   - Details: show the saying with a question; **Test in the lab** runs the lesson's action list and opens Light & Time with the St Lucy window, the Příbram observer and the chosen year; the prediction step never blocks continuing; verse and sense translation carry a visible "candidate wording" label while `review` is `candidate`; the original Czech verse keeps `lang="cs"` in English mode; a lesson-completion marker is stored locally with no score (storage in T-036 through `markLessonDone`).
   - Acceptance criteria: REQ-009 criteria 1, 2, 3, 4, 6, 7; REQ-011 criterion 6
   - Verify: `npx playwright test tests/e2e/lesson.spec.ts` walks the six steps in both languages without typing a prediction, checks the opened scenario, the `lang="cs"` attribute and the candidate label
+  - Outcome: `lesson.spec.ts` passes 10 tests in Chromium (six steps in both languages, Test in the lab opens the window and Back returns, the lab finds the dates the lesson claims). Deviations: added `store.apply` so the action list is one history entry; `SourceList.svelte` shared with How we know; the covered years are 2000 to 2049, because the window ends in January. Notes typed in the lesson are not saved. The session review found that the table summary compared rounded minutes and named 10 December as the earliest sunset; it now compares exact times.
 
-- [ ] T-034 Build the How we know disclosure
+- [x] T-034 Build the How we know disclosure
   - Requirements: REQ-018
   - Depends on: T-019, T-021
   - Location: `src/lib/ui/HowWeKnow.svelte`, `tests/e2e/how-we-know.spec.ts`
   - Details: an optional disclosure on every result showing model version, data version and provider id from the result bundle, the sources used, the geocentric and UT1-equals-UTC approximations, and the method notes and equations; short prompts stay at the point of action.
   - Acceptance criteria: REQ-018 criteria 1, 2
   - Verify: `npx playwright test tests/e2e/how-we-know.spec.ts` opens the disclosure and compares the version strings with `src/lib/version.ts`
+  - Outcome: `how-we-know.spec.ts` passes 2 tests: six disclosures (selected moment, day rows, noon, sundial, analemma, places) show the versions of their own figures and the sources; a teaching model is not called checked.
 
-- [ ] T-035 Build the start screen, navigation and the not-in-this-release pages
+- [x] T-035 Build the start screen, navigation and the not-in-this-release pages
   - Requirements: REQ-010, REQ-011
   - Depends on: T-021, T-023
   - Location: `src/routes/+page.svelte`, `src/routes/+layout.svelte`, `src/routes/world-lab/+page.svelte`, `src/routes/fieldwork/+page.svelte`, `src/lib/ui/UnavailablePage.svelte`, `tests/e2e/navigation.spec.ts`
   - Details: four destinations (Calendar, Light & Time, World Lab, Fieldwork) in the navigation, a start screen with **Follow a proverb** and **Open the lab**, language switch and offline status on every route; World Lab and Fieldwork show a localized "not in this release" page naming what will come.
   - Acceptance criteria: REQ-010 criteria 1, 2, 3
   - Verify: `npx playwright test tests/e2e/navigation.spec.ts` visits all four destinations in both languages and checks the language switch is present on each
+  - Outcome: `navigation.spec.ts` passes 6 tests, including direct reload of each destination and keeping the scenario link across navigation. Offline status on every route is not here yet: T-038 adds it (REQ-010 criterion 3 is half met until then).
 
-- [ ] T-036 Implement lesson progress, reset and export
+- [x] T-036 Implement lesson progress, reset and export
   - Requirements: REQ-013
   - Depends on: T-023
   - Location: `src/lib/storage/progress.ts`, `src/lib/storage/export.ts`, `src/lib/ui/DataControls.svelte`, `tests/unit/progress.test.ts`
@@ -349,6 +353,7 @@ All paths are relative to `edu/solar-year/` unless they begin with `.github/` or
   - Risk: persisted schema (IndexedDB `solar-year` v1). Design mitigation: versioned database and an `onupgradeneeded` migration path for later stores.
   - Acceptance criteria: REQ-013 criteria 5, 6, 7, 8
   - Verify: `npx vitest run tests/unit/progress.test.ts` (with `fake-indexeddb`) covers write failure, each reset clearing only its scope, and the export envelope
+  - Outcome: `progress.test.ts` passes 5 tests; full run 292 unit and 69 browser tests (Chromium), `npm run check` 0 errors, build passes. The controls are on the Calendar page. Added the `fake-indexeddb` dev dependency. When the browser refuses a progress reset, the markers stay and the page says so. Not checked: Firefox, WebKit, screen reader (T-041).
 
 - [ ] T-037 Implement the service worker
   - Requirements: REQ-012

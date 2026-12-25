@@ -23,11 +23,11 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    From Session B: a new result group or compare slot must join the slot list of `ui/session.svelte.ts`,
    or its views never swap in. Pick dates with `selectInstant`; show times with `wallAt` or `toMinute`.
    Checkpoint: same four commands.
->>> 5. Session D: St Lucy lesson, Calendar, How we know, start screen, progress (T-032 to T-036)
+5. Session D: St Lucy lesson, Calendar, How we know, start screen, progress (T-032 to T-036) DONE 2026-12-25.
    The lesson and source records are T-032.
    T-032 must record the USNO and Horizons terms of use (open item 5 of the M0 evidence).
    Checkpoint: same four commands.
-6. Session E: T-037 to T-040 (service worker, offline status, size gate, privacy and CSP checks)
+>>> 6. Session E: T-037 to T-040 (service worker, offline status, size gate, privacy and CSP checks)
    Use `$app/manifest`, `$app/env` and `$app/paths`, not `$service-worker`. Add the service worker URL to the `pages.yml` smoke step.
    Gap found in Session B: `design.md` puts custom coordinates in a link only after a share preview, and no task
    builds one (`design.md` line 205). Today they are in the address bar.
@@ -44,6 +44,10 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    Check: the reviewer and the date are recorded for `m1-evidence.md`.
    Order: after step 6, because steps 5 and 6 both add Czech strings; step 7 records the review.
    Strings that step 7 adds need a second look by the user before step 8 publishes them.
+   From Session D: also read the verse and English sense in `content/lessons/st-lucy.json`. The verse as worded
+   was not found in a source; Čelakovský 1852 has "Lucie noci upije (a dne nepřidá)." Keep it "candidate" or change it.
+   From Session D: no explicit data license was found for JPL Horizons; its reference values are already in the
+   public repo (`tests/fixtures/horizons-sun.json`). See `m0-evidence.md`, open item 5.
 7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
    Writes `m1-evidence.md`. T-042 needs CPU slowdown calibration (A6).
    The Czech text reviewer (A7) is the user; see step 7a.
