@@ -42,7 +42,8 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    Decided 2026-12-25 (user): developer-only review, by the user.
    Do: the user reads the lesson and the strings in `edu/solar-year/src/lib/content/messages/cs.json` and corrects them.
    Check: the reviewer and the date are recorded for `m1-evidence.md`.
-   Order: after the lesson text of step 5 exists; step 7 records the review and step 8 publishes the text.
+   Order: after step 6, because steps 5 and 6 both add Czech strings; step 7 records the review.
+   Strings that step 7 adds need a second look by the user before step 8 publishes them.
 7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
    Writes `m1-evidence.md`. T-042 needs CPU slowdown calibration (A6).
    The Czech text reviewer (A7) is the user; see step 7a.
