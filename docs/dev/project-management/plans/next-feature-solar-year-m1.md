@@ -37,15 +37,15 @@ Start each session with: `/specflow:spec-workflow continue spec 00019-solar-year
    before the learner confirms. If `tasks.md` needs a new task, that needs a tasks re-approval.
    From Session C: a comparison place in a link can be custom (`view.compare`), so hide its coordinates too.
    Checkpoint: same four commands plus the size gate.
-7a. Decide: who reviews the Czech text
+7a. Review the Czech text (waiting for the user)
    Why: the strings in `messages/cs.json` are agent drafts, and step 8 publishes them (A7 in `tasks.md`).
-   Do: ask the user. Write the answer here, then do the review it names.
+   Decided 2026-12-25 (user): developer-only review, by the user.
+   Do: the user reads the lesson and the strings in `edu/solar-year/src/lib/content/messages/cs.json` and corrects them.
    Check: the reviewer and the date are recorded for `m1-evidence.md`.
-   Order: after the lesson text of step 5 exists; T-041 in step 7 and the merge need the answer.
+   Order: after the lesson text of step 5 exists; step 7 records the review and step 8 publishes the text.
 7. Session F: T-041 to T-044 (accessibility suite, performance, print, final verification)
-   Writes `m1-evidence.md`. T-041 needs a decision on the Czech text reviewer (A7); T-042 on CPU slowdown calibration (A6).
-   Czech strings in `messages/cs.json` are agent drafts (waiting for the user to review them or name a reviewer),
-   before the merge in step 8 publishes them.
+   Writes `m1-evidence.md`. T-042 needs CPU slowdown calibration (A6).
+   The Czech text reviewer (A7) is the user; see step 7a.
    Not checked in Session B, for T-041: screen reader and narrow screen.
    2026-12-24: the browser suite passed 31 of 31 in Playwright WebKit (with Option+Tab, Safari's default for buttons).
    Firefox crashes on start in the agent sandbox: open Light & Time in Firefox once (waiting for the user).
