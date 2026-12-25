@@ -1,0 +1,62 @@
+{
+	"id": "st-lucy",
+	"anchor": { "month": 12, "day": 13 },
+	"verse": { "cs": "Svatá Lucie noci upije, ale dne nepřidá.", "review": "candidate" },
+	"senseEn": { "text": "Saint Lucy drinks some of the night away, but adds nothing to the day.", "review": "candidate" },
+	"steps": [
+		{ "id": "ask", "kind": "ask", "actions": [] },
+		{
+			"id": "observe",
+			"kind": "observe",
+			"actions": [
+				{ "type": "set-variant", "variant": "real" },
+				{ "type": "set-observer", "observer": { "kind": "preset", "siteId": "pribram" } },
+				{ "type": "set-clock", "clock": { "kind": "civil", "zoneId": "Europe/Prague" } },
+				{ "type": "set-window", "fromDate": "2026-12-01", "days": 37 },
+				{ "type": "set-baseline", "date": "2026-12-13" },
+				{ "type": "set-instant", "instantUtcMs": 1797159600000 }
+			]
+		},
+		{
+			"id": "vary",
+			"kind": "vary",
+			"actions": [
+				{ "type": "set-variant", "variant": "real" },
+				{ "type": "set-observer", "observer": { "kind": "preset", "siteId": "pribram" } },
+				{ "type": "set-clock", "clock": { "kind": "civil", "zoneId": "Europe/Prague" } },
+				{ "type": "set-window", "fromDate": "2026-12-01", "days": 37 },
+				{ "type": "set-baseline", "date": "2026-12-13" },
+				{ "type": "set-instant", "instantUtcMs": 1797159600000 },
+				{ "type": "set-compare", "slot": 1, "observer": { "kind": "preset", "siteId": "norway-tromso" } },
+				{ "type": "set-compare", "slot": 2, "observer": { "kind": "preset", "siteId": "equator" } },
+				{ "type": "set-compare", "slot": 3, "observer": { "kind": "preset", "siteId": "australia-melbourne" } }
+			]
+		},
+		{
+			"id": "explain",
+			"kind": "explain",
+			"actions": [
+				{ "type": "set-variant", "variant": "real" },
+				{ "type": "set-observer", "observer": { "kind": "preset", "siteId": "pribram" } },
+				{ "type": "set-clock", "clock": { "kind": "civil", "zoneId": "Europe/Prague" } },
+				{ "type": "set-window", "fromDate": "2026-12-01", "days": 37 },
+				{ "type": "set-baseline", "date": "2026-12-13" },
+				{ "type": "set-instant", "instantUtcMs": 1797159600000 }
+			]
+		},
+		{
+			"id": "transfer",
+			"kind": "transfer",
+			"actions": [
+				{ "type": "set-variant", "variant": "real" },
+				{ "type": "set-observer", "observer": { "kind": "preset", "siteId": "australia-melbourne" } },
+				{ "type": "set-clock", "clock": { "kind": "civil", "zoneId": "Australia/Melbourne" } },
+				{ "type": "set-window", "fromDate": "2026-06-01", "days": 37 },
+				{ "type": "set-baseline", "date": "2026-06-13" },
+				{ "type": "set-instant", "instantUtcMs": 1781316000000 }
+			]
+		},
+		{ "id": "reflect", "kind": "reflect", "actions": [] }
+	],
+	"claimIds": ["st-lucy-sunset", "st-lucy-day", "st-lucy-sunrise", "st-lucy-printed", "st-lucy-exact-wording", "st-lucy-origin"]
+}

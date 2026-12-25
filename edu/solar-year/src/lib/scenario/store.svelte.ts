@@ -121,6 +121,31 @@ export function createScenarioStore(o: StoreOptions) {
 			writeLink(commit);
 			return true;
 		},
+		/**
+		 * Runs a whole action list as one change of the current history entry, so Back leaves it in one press.
+		 * A rejected action changes nothing. An empty list only writes the link.
+		 */
+		apply(actions: ScenarioAction[]): boolean {
+			let next = state;
+			for (const action of actions) {
+				const r = step(next, action, o.presetClock);
+				if (!r.ok) {
+					lastError = r.error;
+					return false;
+				}
+				next = r.state;
+			}
+			state = next;
+			lastError = null;
+			// New settings replace whatever an opened link had to say.
+			if (actions.length > 0) {
+				versionDiff = [];
+				linkError = null;
+			}
+			provisional = false;
+			write(false);
+			return true;
+		},
 		/** Keeps a slider position: its history entry stays, and the next change opens a new one. */
 		commit,
 		/** The language the next link carries. LangSwitch rewrites the current link itself. */

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { t } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
 	import { EARTH_VARIANTS } from '#lib/scenario/types.ts';
@@ -8,18 +9,27 @@
 	import DeltaPlot from '#lib/ui/DeltaPlot.svelte';
 	import { referenceRow, sunTimes } from '#lib/ui/row-text.ts';
 	import EventTable from '#lib/ui/EventTable.svelte';
+	import HowWeKnow from '#lib/ui/HowWeKnow.svelte';
 	import NoonPanel from '#lib/ui/NoonPanel.svelte';
 	import ScenarioBar from '#lib/ui/ScenarioBar.svelte';
 	import SiteComparison from '#lib/ui/SiteComparison.svelte';
 	import SundialView from '#lib/ui/SundialView.svelte';
-	import { getSession, type Session } from '#lib/ui/session.svelte.ts';
+	import { currentSession, getSession, type Session } from '#lib/ui/session.svelte.ts';
 
 	/** A longer window is shown page by page; the 37-day lesson window still fits one page. */
 	const PAGE = 37;
 
 	let session = $state.raw<Session | null>(null);
 	onMount(() => {
+		// Coming back by the navigation, the address has lost the link: write it again.
+		const returning = currentSession() !== null && !location.hash;
 		session = getSession();
+		if (returning) session.store.apply([]);
+	});
+
+	// The navigation's own link to this screen drops the address too, without remounting it.
+	afterNavigate(({ type, from }) => {
+		if (type === 'link' && from?.route.id === '/light-time' && !location.hash) session?.store.apply([]);
 	});
 
 	$effect(() => {
@@ -61,6 +71,7 @@
 			</div>
 		{/if}
 		<ScenarioBar {session} />
+		{#if !session.showVersionNotice}<HowWeKnow bundle={session.bundle('snapshot:main')} topic="snapshot" />{/if}
 		{#if failure}<p role="alert">{t(ui.lang, failure === 'range-too-large' ? 'error.range' : 'error.figures')}</p>{/if}
 		{#if !session.showVersionNotice}
 			<!-- Shown also without rows: the window buttons are the way out of a window that cannot be computed. -->
@@ -83,10 +94,15 @@
 				<DeltaPlot {session} rows={shown} {all} {axisMs} />
 				<EventTable rows={shown} {all} {clock} {zero} offset={reference.utcOffsetsMin[0]} />
 			{/if}
+			<HowWeKnow {bundle} topic="rows" />
 			<NoonPanel {session} />
+			<HowWeKnow bundle={session.bundle('annual:main')} topic="noon" />
 			<SundialView {session} />
+			<HowWeKnow bundle={session.bundle('snapshot:main')} topic="sundial" />
 			<AnalemmaView {session} />
+			<HowWeKnow bundle={session.bundle('analemma:main')} topic="analemma" />
 			<SiteComparison {session} />
+			<HowWeKnow bundle={session.bundle('annual:main')} topic="sites" />
 		{/if}
 	{/if}
 </main>

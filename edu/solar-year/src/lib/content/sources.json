@@ -1,0 +1,114 @@
+{
+	"sources": [
+		{
+			"id": "usno-api",
+			"title": "Astronomical Applications API: rise, set, transit and seasons data",
+			"author": "US Naval Observatory, Astronomical Applications Department",
+			"edition": "API 4.0.1",
+			"locator": "Saved reference tables, retrieved 2026-12-22",
+			"url": "https://aa.usno.navy.mil/data/api",
+			"license": "\"All information on this site is considered public information and may be distributed or copied unless otherwise specified. Use of appropriate byline/photo/image credits is requested.\" (https://aa.usno.navy.mil/about/PrivacyNotice)",
+			"accessed": "2026-12-25"
+		},
+		{
+			"id": "usno-eqtime",
+			"title": "The Equation of Time",
+			"author": "US Naval Observatory",
+			"edition": "Web page, undated",
+			"locator": "Paragraph on the winter solstice, earliest sunset and latest sunrise",
+			"url": "https://aa.usno.navy.mil/faq/eqtime",
+			"license": "Public information per the USNO Privacy and Security Notice; credit requested.",
+			"accessed": "2026-12-25"
+		},
+		{
+			"id": "jpl-horizons",
+			"title": "Horizons On-Line Ephemeris System",
+			"author": "Giorgini, J. D. and JPL Solar System Dynamics Group, NASA/JPL",
+			"edition": "API 1.2, ephemeris DE441",
+			"locator": "Saved reference tables, data retrieved 2026-12-22",
+			"url": "https://ssd.jpl.nasa.gov/horizons/",
+			"license": "No explicit data license was found. The manual asks for this citation, and the SSD API fair use policy limits how the API is called (https://ssd-api.jpl.nasa.gov/).",
+			"accessed": "2026-12-25"
+		},
+		{
+			"id": "astronomy-engine",
+			"title": "Astronomy Engine",
+			"author": "Don Cross",
+			"edition": "npm package 2.1.19",
+			"locator": "Sun position and sidereal time",
+			"url": "https://github.com/cosinekitty/astronomy",
+			"license": "MIT",
+			"accessed": "2026-12-22"
+		},
+		{
+			"id": "meeus",
+			"title": "Astronomical Algorithms",
+			"author": "Jean Meeus",
+			"edition": "2nd edition, 1998",
+			"locator": "Chapter 25, mean longitude of the Sun",
+			"url": "",
+			"license": "Copyrighted book; one formula is used and cited.",
+			"accessed": "2026-12-22"
+		},
+		{
+			"id": "celakovsky-1852",
+			"title": "Mudrosloví národu slovanského ve příslovích",
+			"author": "František Ladislav Čelakovský",
+			"edition": "Praha, 1852",
+			"locator": "Page 456, December: \"13. Lucie noci upije (a dne nepřidá).\"",
+			"url": "https://archive.org/stream/mudroslovnrodusl00cela/mudroslovnrodusl00cela_djvu.txt",
+			"license": "Public domain (the author died in 1852).",
+			"accessed": "2026-12-25"
+		}
+	],
+	"claims": [
+		{
+			"id": "st-lucy-sunset",
+			"type": "physical",
+			"statementKey": "claim.st-lucy.sunset",
+			"evidenceIds": ["usno-api", "usno-eqtime"],
+			"review": "documented",
+			"scope": "evenings"
+		},
+		{
+			"id": "st-lucy-day",
+			"type": "physical",
+			"statementKey": "claim.st-lucy.day",
+			"evidenceIds": ["usno-api", "usno-eqtime"],
+			"review": "documented",
+			"scope": "day-length"
+		},
+		{
+			"id": "st-lucy-sunrise",
+			"type": "physical",
+			"statementKey": "claim.st-lucy.sunrise",
+			"evidenceIds": ["usno-api", "usno-eqtime"],
+			"review": "documented",
+			"scope": "mornings"
+		},
+		{
+			"id": "st-lucy-printed",
+			"type": "historical",
+			"statementKey": "claim.st-lucy.printed",
+			"evidenceIds": ["celakovsky-1852"],
+			"review": "documented",
+			"scope": "wording"
+		},
+		{
+			"id": "st-lucy-exact-wording",
+			"type": "historical",
+			"statementKey": "claim.st-lucy.exact-wording",
+			"evidenceIds": [],
+			"review": "unresolved",
+			"scope": "wording"
+		},
+		{
+			"id": "st-lucy-origin",
+			"type": "historical",
+			"statementKey": "claim.st-lucy.origin",
+			"evidenceIds": [],
+			"review": "unresolved",
+			"scope": "origin"
+		}
+	]
+}

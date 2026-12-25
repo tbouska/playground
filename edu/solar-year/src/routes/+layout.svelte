@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { t, type MessageId } from '#lib/content/i18n.ts';
 	import { ui } from '#lib/content/lang.svelte.ts';
@@ -13,6 +14,8 @@
 		'/world-lab': 'screen.world-lab',
 		'/fieldwork': 'screen.fieldwork'
 	};
+
+	const DESTINATIONS = ['/calendar', '/light-time', '/world-lab', '/fieldwork'] as const;
 
 	let { children } = $props();
 	let mounted = $state(false);
@@ -32,6 +35,11 @@
 {#if mounted}
 	<header>
 		<LangSwitch title={screen} />
+		<nav aria-label={t(ui.lang, 'nav.label')}>
+			{#each DESTINATIONS as path (path)}
+				<a href={resolve(path)} aria-current={page.route.id === path ? 'page' : undefined}>{t(ui.lang, SCREENS[path])}</a>
+			{/each}
+		</nav>
 		<h1>{screen}</h1>
 	</header>
 	{@render children()}
@@ -44,6 +52,24 @@
 {/if}
 
 <style>
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		padding: 0 1rem;
+	}
+
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--size-target);
+		color: var(--color-action);
+	}
+
+	nav a[aria-current] {
+		font-weight: 600;
+	}
+
 	h1 {
 		margin: 0;
 		padding: 0 1rem;

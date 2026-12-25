@@ -13,7 +13,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check:content": "node scripts/check-content.ts",
-    "precheck":"npm run version:write",
+    "precheck": "npm run version:write",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run"
   },
@@ -31,6 +31,7 @@
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@types/node": "26.6.12",
+    "fake-indexeddb": "6.2.9",
     "svelte": "5.61.1",
     "svelte-check": "4.8.2",
     "typescript": "6.0.3",
