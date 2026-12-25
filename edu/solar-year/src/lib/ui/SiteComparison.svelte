@@ -127,8 +127,19 @@
 		white-space: nowrap;
 	}
 
+	/* Headings, buttons and notes wrap, so the table fits the page column. */
+	thead th,
+	small,
+	button,
 	.remark {
 		white-space: normal;
-		min-width: 14rem;
+	}
+
+	small {
+		display: block;
+	}
+
+	.remark:not(:empty) {
+		min-width: 8rem;
 	}
 </style>

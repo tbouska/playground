@@ -33,3 +33,14 @@ test('comparing_leaves_the_main_observer_until_the_learner_uses_one', async ({ p
 	await page.getByRole('button', { name: 'Use this observer: Ostrava' }).click();
 	await expect(place).toHaveValue('ostrava');
 });
+
+for (const lang of ['en', 'cs']) {
+	test(`the_table_fits_a_1000_px_window_${lang}`, async ({ page }) => {
+		await page.setViewportSize({ width: 1000, height: 800 });
+		await page.addInitScript((l) => localStorage.setItem('solar-year:prefs', `{"v":1,"lang":"${l}"}`), lang);
+		await page.reload();
+		const region = page.getByTestId('site-comparison').locator('.scroll');
+		await expect(region.locator('tbody tr')).toHaveCount(6);
+		expect(await region.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+	});
+}

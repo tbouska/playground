@@ -19,3 +19,4 @@
 ### Fixed
 
 - **solar-year**: no highest Sun at the poles, noon curves that hold near midnight, teaching labels that match the figures on screen, and a message where a year cannot be computed
+- **solar-year**: the comparison table fits a 1000 px window without sideways scrolling
